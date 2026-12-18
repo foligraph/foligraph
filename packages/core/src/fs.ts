@@ -27,6 +27,23 @@ export class FsNotFoundError extends Error {
   }
 }
 
+/**
+ * The text without the slashes at its end, in linear time. A regular expression such as /\/+$/ backtracks on a
+ * text with many slashes not at its end and takes time quadratic in its length (CodeQL js/polynomial-redos).
+ */
+export function trimTrailingSlashes(text: string): string {
+  let end = text.length;
+  while (end > 0 && text.charCodeAt(end - 1) === 47) end--;
+  return text.slice(0, end);
+}
+
+/** The text without the slashes at its start and its end, in linear time (see trimTrailingSlashes). */
+export function trimSlashes(text: string): string {
+  let start = 0;
+  while (start < text.length && text.charCodeAt(start) === 47) start++;
+  return trimTrailingSlashes(text.slice(start));
+}
+
 export function joinPath(...parts: string[]): string {
   const out: string[] = [];
   for (const part of parts) {

@@ -352,7 +352,7 @@ export function validateViews(
     const seen = new Set(way.slice(-1).filter((w) => w.endsWith('*')).map((w) => w.slice(0, -1)));
     for (const s of steps ?? []) {
       const here = [...way, s.relation];
-      const where = ` (step ${here.map((w) => w.replace('*', '')).join(' > ')})`;
+      const where = ` (step ${here.map((w) => (w.endsWith('*') ? w.slice(0, -1) : w)).join(' > ')})`;
       checkRelations(view, [s.relation], where);
       checkFields(view, s.fields, where);
       checkRules(view, s.where, where);

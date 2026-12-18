@@ -3,7 +3,7 @@
  * GitService and the Studio's browser mode (BrowserGit) both use it, so a
  * conflict is the same Conflict whichever of them merged.
  */
-import { stableJson } from '@foligraph/core';
+import { stableJson, trimTrailingSlashes } from '@foligraph/core';
 import type { Conflict } from './api.js';
 import { HelperError } from './errors.js';
 
@@ -116,7 +116,7 @@ export interface Stages {
 
 /** The content entry a file belongs to ("" if it is no entry's meta.json or index.md). */
 export function entryOf(contentDir: string, file: string): string {
-  const prefix = contentDir.replace(/\/+$/, '') + '/';
+  const prefix = trimTrailingSlashes(contentDir) + '/';
   if (!file.startsWith(prefix)) return '';
   const rest = file.slice(prefix.length);
   const i = rest.lastIndexOf('/');

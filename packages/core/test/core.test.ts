@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { trimSlashes, trimTrailingSlashes } from '../src/index.js';
 import { fileURLToPath } from 'node:url';
 import {
   MemoryFileSystem,
@@ -452,5 +453,23 @@ describe('the configuration file', () => {
     const both = await readConfig(new MemoryFileSystem({ 'foligraph.config.json': JSON.stringify({ contentDir: 'new' }), 'cms.config.json': JSON.stringify({ contentDir: 'old' }) }));
     expect(both.contentDir).toBe('new');
     expect(isConfigFile('cms.config.json') && isConfigFile('foligraph.config.json') && !isConfigFile('content/a/meta.json')).toBe(true);
+  });
+});
+
+describe('slashes trimmed from a path or a URL', () => {
+  it('drops the slashes at the end, or at both ends, and keeps those inside', () => {
+    expect(trimTrailingSlashes('content//')).toBe('content');
+    expect(trimTrailingSlashes('/a/b/')).toBe('/a/b');
+    expect(trimSlashes('//owner/repo.git/')).toBe('owner/repo.git');
+    expect(trimSlashes('///')).toBe('');
+    expect(trimSlashes('a')).toBe('a');
+  });
+
+  it('takes linear time on a text of many slashes not at its end, where /\\/+$/ takes quadratic time', () => {
+    const text = `${'/'.repeat(200_000)}x`;
+    const started = performance.now();
+    expect(trimTrailingSlashes(text)).toBe(text);
+    expect(trimSlashes(text)).toBe('x');
+    expect(performance.now() - started).toBeLessThan(100);
   });
 });

@@ -130,7 +130,7 @@ describe('every difference is marked', () => {
         for (const full of [false, true]) {
           const html = draw(createElement(Studio), { level, lens, full });
           for (const [id, sign] of differ) {
-            const cls = classOf(html, c.g.look(id).name.replace('&', '&amp;'));
+            const cls = classOf(html, c.g.look(id).name.replaceAll('&', '&amp;'));
             expect(cls.some((x) => x.includes(`is-${sign}`)), `${lens} ${full}: ${id} is ${sign}, not ${cls.join(' | ')}`).toBe(true);
           }
           expect(html).toContain('class="mk ');

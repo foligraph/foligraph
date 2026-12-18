@@ -7,6 +7,7 @@
 import { execFile } from 'node:child_process';
 import { promises as fsp } from 'node:fs';
 import { join } from 'node:path';
+import { trimTrailingSlashes } from '@foligraph/core';
 import type { Conflict } from './api.js';
 import { HelperError } from './errors.js';
 import { applyPicks, assertRepoPath, autoMerge, conflictsOfFile, validateChangeName } from './merge.js';
@@ -71,7 +72,7 @@ export class GitService {
     this.mainBranch = options.mainBranch ?? 'main';
     this.branchPrefix = options.branchPrefix ?? 'change/';
     this.remote = options.remote ?? 'origin';
-    this.contentDir = (options.contentDir ?? 'content').replace(/\/+$/, '');
+    this.contentDir = trimTrailingSlashes(options.contentDir ?? 'content');
     this.timeoutMs = options.timeoutMs ?? 120_000;
     this.gitBinary = options.gitBinary ?? 'git';
   }
