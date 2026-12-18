@@ -624,6 +624,12 @@
     "targetId": "dc532f7d-e076-4611-ba6d-7cbcbdeb0dde"
   },
   {
+    "id": "1476e3df-bb07-4fda-9944-3953870e8ebf",
+    "relationType": "satisfies",
+    "sourceId": "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+    "targetId": "648191cd-4156-4422-9393-110e962e32d1"
+  },
+  {
     "id": "149146e7-3dca-4e3b-bad1-e84b6d21e00b",
     "relationType": "implements",
     "sourceId": "9059fd6b-1e81-448f-976d-f6f04a4a45d1",
@@ -1596,6 +1602,13 @@
     "targetId": "f7be7e01-5b16-4146-9472-565750760fe6"
   },
   {
+    "id": "30e9aad8-15b8-43b4-9476-df5e2ea5991a",
+    "quote": "if it is the same, then on main do not run the tests again",
+    "relationType": "derives",
+    "sourceId": "2ab4562e-fd21-44e2-a4ee-93bd2a000115",
+    "targetId": "977e8b82-0ec1-4192-8599-bf8ba2a10690"
+  },
+  {
     "id": "30ff539a-482c-4d45-9004-f4aa01682409",
     "relationType": "constrains",
     "sourceId": "10612d4d-0fe9-4fe1-bbc5-c5f3c284d740",
@@ -2180,6 +2193,13 @@
     "relationType": "derives",
     "sourceId": "ce95ef18-3c15-4c47-a920-668efcf26ef6",
     "targetId": "58348ff0-c4ba-4f3a-a9da-b0d4b00f5b03"
+  },
+  {
+    "id": "432a61b3-75de-427d-9065-135c6e0f3d65",
+    "quote": "I do not want to test twice\nif it passed on the PR, you have to compare the git tree; if it is the same, then on main do not run the tests again",
+    "relationType": "derives",
+    "sourceId": "648191cd-4156-4422-9393-110e962e32d1",
+    "targetId": "977e8b82-0ec1-4192-8599-bf8ba2a10690"
   },
   {
     "id": "437577bf-b9e2-4d7c-9b57-8f34b45c512d",
@@ -7862,6 +7882,12 @@
     "relationType": "satisfies",
     "sourceId": "2dfbb02d-8eb3-4bc6-b8d0-be836d7fb888",
     "targetId": "4b157895-78ac-4fcb-8bff-b3c67f4dfd2c"
+  },
+  {
+    "id": "ee262c44-4df3-4847-b4f0-65d55dd515fc",
+    "relationType": "verifies",
+    "sourceId": "6527d182-48b9-43c3-aa22-72f50d80e3a7",
+    "targetId": "648191cd-4156-4422-9393-110e962e32d1"
   },
   {
     "actions": "commit and push the edits; restart the Check Run on the new branch head",
