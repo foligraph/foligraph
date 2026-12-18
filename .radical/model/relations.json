@@ -2058,6 +2058,12 @@
     "targetId": "601746ef-1b1b-4536-9789-923c2582a68c"
   },
   {
+    "id": "3e874fa8-e8f4-477d-bacf-b2e47718f6d6",
+    "relationType": "satisfies",
+    "sourceId": "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+    "targetId": "4b0934e3-7406-4c91-a9c0-908638a78b54"
+  },
+  {
     "id": "3e89298f-4f9d-42ea-9cff-ddce31be9911",
     "relationType": "performed-by",
     "sourceId": "b51125b4-8f0e-41b5-a374-cc88fce636da",
@@ -3075,6 +3081,13 @@
     "relationType": "verifies",
     "sourceId": "5eee3683-a976-4d28-a799-35334f8d9ebe",
     "targetId": "50d15759-6c8f-407a-8d56-466fb65a35e0"
+  },
+  {
+    "id": "5d7b5970-deac-46f9-88ab-c0797555daed",
+    "quote": "use squash\nadd squash to the pipeline too",
+    "relationType": "derives",
+    "sourceId": "4b0934e3-7406-4c91-a9c0-908638a78b54",
+    "targetId": "977e8b82-0ec1-4192-8599-bf8ba2a10690"
   },
   {
     "id": "5dc2eab4-8f2c-4bdd-83be-4d77c02dfa38",
@@ -7026,6 +7039,12 @@
     "relationType": "satisfies",
     "sourceId": "57e1e9d8-5b12-4f33-9292-01fdd996298f",
     "targetId": "5683bfd6-8e6b-4273-8bc8-28200079fc2a"
+  },
+  {
+    "id": "d3f997d8-bb46-48ba-b6c6-bcde20bdefa0",
+    "relationType": "verifies",
+    "sourceId": "d5702c9e-cb99-4006-8def-aa0ebea71254",
+    "targetId": "4b0934e3-7406-4c91-a9c0-908638a78b54"
   },
   {
     "id": "d4672897-c74a-44d2-a0f6-df499c4a5b50",

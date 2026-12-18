@@ -1179,6 +1179,10 @@
       "scripts/test/ci-tested-tree.test.ts › a push to main whose tree a pull request already passed › is not tested again when ci passed that very tree on a pull request of this repository",
       "scripts/test/ci-tested-tree.test.ts › a push to main whose tree a pull request already passed › is tested again when the tree differs, the run came from a fork, failed, was not ci on a pull request, or the record expired",
       "scripts/test/ci-tested-tree.test.ts › a push to main whose tree a pull request already passed › finds the run that passed among several records of the tree, each run asked once"
+    ] },
+    { "element": "d5702c9e-cb99-4006-8def-aa0ebea71254", "name": "Untyped PR title refused", "tests": [
+      "scripts/test/pr-title.test.ts › the title of a pull request, the subject of its squash commit on main › passes a Conventional Commit, with or without a scope and a breaking mark",
+      "scripts/test/pr-title.test.ts › the title of a pull request, the subject of its squash commit on main › refuses a title without a type, with an unknown type, or without a description"
     ] }
   ]
 }
