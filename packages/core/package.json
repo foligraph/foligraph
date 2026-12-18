@@ -1,6 +1,6 @@
 {
   "name": "@foligraph/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared core of Foligraph: content folder format, metamodel and view JSON Schemas, validation, view resolution and migration planning.",
   "license": "MIT",
   "type": "module",

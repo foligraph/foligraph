@@ -1,6 +1,6 @@
 {
   "name": "@foligraph/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Foligraph command line and pipeline engine: check, build and publish views, generate client types, collect orphaned assets, start the Studio.",
   "license": "MIT",
   "type": "module",

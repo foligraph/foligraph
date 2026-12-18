@@ -1,6 +1,6 @@
 {
   "name": "@foligraph/mcp-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "File-based MCP server of Foligraph: gives AI agents the Studio's operations on a local working copy.",
   "license": "MIT",
   "type": "module",

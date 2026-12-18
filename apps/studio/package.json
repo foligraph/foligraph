@@ -1,6 +1,6 @@
 {
   "name": "@foligraph/studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "The Foligraph Studio: browser application for editors (Next.js static export served by the Studio helper).",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@foligraph/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight client SDK: reads published Foligraph views from a static server (<= 10 kB min+gzip), with a client-side cache and retry.",
   "license": "MIT",
   "type": "module",

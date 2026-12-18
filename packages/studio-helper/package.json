@@ -1,6 +1,6 @@
 {
   "name": "@foligraph/studio-helper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local helper of the Foligraph Studio (loopback only): files of the working copy, git with the editor's own credentials, the git hosting's review requests and asset uploads.",
   "license": "MIT",
   "type": "module",
