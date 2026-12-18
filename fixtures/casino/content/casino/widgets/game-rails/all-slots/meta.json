@@ -1,0 +1,15 @@
+{
+  "type": "GameRail",
+  "order": 8,
+  "fields": {
+    "title": "All slots",
+    "layout": "grid",
+    "source": "most-played",
+    "filters": true
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/slots"
+    ]
+  }
+}

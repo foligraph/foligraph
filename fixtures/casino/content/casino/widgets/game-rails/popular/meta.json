@@ -1,0 +1,25 @@
+{
+  "type": "GameRail",
+  "order": 3,
+  "fields": {
+    "title": "Popular",
+    "layout": "grid",
+    "source": "most-played",
+    "maxItems": 8
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/slots",
+      "casino/categories/table-games"
+    ],
+    "shows": [
+      {
+        "to": "casino/games/slots/copper-canyon",
+        "badge": "hot"
+      },
+      "casino/games/slots/starfall-sevens",
+      "casino/games/table/european-roulette",
+      "casino/games/table/multihand-blackjack"
+    ]
+  }
+}

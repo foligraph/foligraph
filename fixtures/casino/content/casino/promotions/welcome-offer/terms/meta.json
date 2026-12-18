@@ -1,0 +1,9 @@
+{
+  "type": "BonusTerms",
+  "order": 3,
+  "fields": {
+    "title": "Welcome offer terms",
+    "version": "1.2",
+    "effectiveDate": "2026-01-01"
+  }
+}

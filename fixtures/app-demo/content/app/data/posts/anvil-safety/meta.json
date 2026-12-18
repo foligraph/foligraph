@@ -1,0 +1,16 @@
+{
+  "type": "Post",
+  "fields": {
+    "title": "Anvil safety tips",
+    "summary": "Anvil safety tips — read all about it.",
+    "date": "2026-05-11",
+    "tags": [
+      "news"
+    ]
+  },
+  "relations": {
+    "author": [
+      "app/data/authors/jane"
+    ]
+  }
+}

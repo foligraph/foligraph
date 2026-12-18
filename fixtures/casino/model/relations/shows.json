@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "shows",
+  "label": "Shows",
+  "description": "The games of a rail, in order, each with an optional badge.",
+  "many": true,
+  "inverse": "rails",
+  "inverseLabel": "Shown in",
+  "props": [
+    {
+      "name": "badge",
+      "type": "select",
+      "options": [
+        "new",
+        "hot",
+        "exclusive",
+        "jackpot"
+      ]
+    },
+    {
+      "name": "pinnedUntil",
+      "type": "date",
+      "description": "Keep the game at this place until then."
+    }
+  ],
+  "allow": [
+    {
+      "from": [
+        "GameRail"
+      ],
+      "to": [
+        "Game"
+      ]
+    }
+  ]
+}

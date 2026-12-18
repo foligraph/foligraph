@@ -1,0 +1,16 @@
+{
+  "type": "CategoryTiles",
+  "order": 1,
+  "fields": {
+    "title": "Browse games"
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/slots",
+      "casino/categories/jackpot-slots",
+      "casino/categories/live-roulette",
+      "casino/categories/live-blackjack",
+      "casino/categories/table-games"
+    ]
+  }
+}

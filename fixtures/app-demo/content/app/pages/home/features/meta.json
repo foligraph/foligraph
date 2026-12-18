@@ -1,0 +1,9 @@
+{
+  "type": "Section",
+  "order": 2,
+  "fields": {
+    "title": "Features",
+    "spacing": "lg",
+    "anchor": "features"
+  }
+}

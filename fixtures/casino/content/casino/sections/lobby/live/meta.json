@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 5,
+  "fields": {
+    "title": "Live casino"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/live-casino"
+    ]
+  }
+}

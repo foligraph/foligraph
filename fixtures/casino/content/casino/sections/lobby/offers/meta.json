@@ -1,0 +1,19 @@
+{
+  "type": "Section",
+  "order": 6,
+  "fields": {
+    "title": "Offers"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/lists/promotions-for-you",
+      "casino/widgets/lists/spin-race"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players",
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

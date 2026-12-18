@@ -1,0 +1,18 @@
+{
+  "type": "PaymentMethod",
+  "order": 4,
+  "fields": {
+    "name": "TopUp voucher",
+    "kind": "voucher",
+    "summary": "Pay in a shop. For deposits only.",
+    "logo": "ed878b192aef8d8cff2d3f3c07640025d257e0c6ba3071e42a0f0498fa6ae61b.svg"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn",
+        "launchDate": "2026-06-01"
+      }
+    ]
+  }
+}

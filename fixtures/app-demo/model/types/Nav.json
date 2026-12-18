@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Nav",
+  "label": "Navigation",
+  "description": "Shows a menu.",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "orientation",
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "Nav",
+  "order": 1,
+  "fields": {
+    "orientation": "vertical"
+  },
+  "relations": {
+    "menu": [
+      "app/menus/footer"
+    ]
+  }
+}

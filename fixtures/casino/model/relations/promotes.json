@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "promotes",
+  "label": "Promotes",
+  "inverse": "banners",
+  "inverseLabel": "Promoted by",
+  "allow": [
+    {
+      "from": [
+        "Banner"
+      ],
+      "to": [
+        "Page"
+      ]
+    },
+    {
+      "from": [
+        "CasinoBanner"
+      ],
+      "to": [
+        "Promotion",
+        "Tournament",
+        "Jackpot",
+        "Game"
+      ]
+    }
+  ]
+}

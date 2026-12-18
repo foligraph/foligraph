@@ -1,0 +1,10 @@
+{
+  "type": "BlockRef",
+  "order": 1,
+  "fields": {},
+  "relations": {
+    "block": [
+      "app/blocks/newsletter"
+    ]
+  }
+}

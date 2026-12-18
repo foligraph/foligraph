@@ -1,0 +1,8 @@
+{
+  "type": "Columns",
+  "order": 2,
+  "fields": {
+    "gap": "lg",
+    "stackBelow": "md"
+  }
+}

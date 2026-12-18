@@ -1,0 +1,8 @@
+{
+  "type": "TextBlock",
+  "order": 6,
+  "fields": {
+    "title": "What members get",
+    "width": "regular"
+  }
+}

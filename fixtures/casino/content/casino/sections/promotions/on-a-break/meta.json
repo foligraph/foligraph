@@ -1,0 +1,15 @@
+{
+  "type": "Section",
+  "order": 3,
+  "fields": {
+    "title": "In place of offers"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/texts/taking-a-break"
+    ],
+    "shownTo": [
+      "casino/audiences/on-a-break"
+    ]
+  }
+}

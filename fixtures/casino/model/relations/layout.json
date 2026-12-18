@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "layout",
+  "label": "Uses layout",
+  "description": "The layout a page is shown in. A layout may have many pages.",
+  "kind": "composition",
+  "required": true,
+  "inverse": "usedBy",
+  "inverseLabel": "Used by",
+  "allow": [
+    {
+      "from": [
+        "Page"
+      ],
+      "to": [
+        "Layout"
+      ]
+    }
+  ]
+}

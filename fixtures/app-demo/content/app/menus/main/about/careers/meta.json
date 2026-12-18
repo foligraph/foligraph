@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 1,
+  "fields": {
+    "label": "Careers"
+  },
+  "relations": {
+    "page": [
+      "app/pages/about/careers"
+    ]
+  }
+}

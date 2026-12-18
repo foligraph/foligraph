@@ -1,0 +1,18 @@
+{
+  "type": "Page",
+  "order": 9,
+  "fields": {
+    "title": "Help",
+    "route": "/help",
+    "seoTitle": "Help at Kestrel Lane"
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ],
+    "content": [
+      "casino/sections/help/questions",
+      "casino/sections/shared/stay-in-control"
+    ]
+  }
+}

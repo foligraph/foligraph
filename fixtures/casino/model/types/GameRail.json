@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "GameRail",
+  "label": "Game rail",
+  "description": "Games: chosen by hand (the edges of \"shows\", in order), or by a rule. Foligraph holds the rule; which games it gives a player is decided by the platform, and never kept here.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "layout",
+      "type": "select",
+      "options": [
+        "carousel",
+        "grid",
+        "list"
+      ],
+      "required": true
+    },
+    {
+      "name": "source",
+      "type": "select",
+      "options": [
+        "by-hand",
+        "newest",
+        "most-played",
+        "recently-played",
+        "recommended"
+      ],
+      "required": true,
+      "description": "By hand: the games of \"shows\". Otherwise a rule picks them from the categories it points at; games of \"shows\" come first."
+    },
+    {
+      "name": "maxItems",
+      "type": "number"
+    },
+    {
+      "name": "filters",
+      "type": "boolean",
+      "description": "Lets the player filter by provider, volatility and stake."
+    }
+  ]
+}

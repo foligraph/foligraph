@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "contains",
+  "label": "Contains",
+  "inverseLabel": "Belongs to",
+  "description": "The folder tree: where an entry is filed. Only what belongs to one entry alone is inside it: the items of a menu, the questions of a FAQ, the bonuses of a promotion.",
+  "kind": "containment",
+  "many": true,
+  "allow": [
+    {
+      "from": [
+        "Folder"
+      ],
+      "to": [
+        "*"
+      ]
+    },
+    {
+      "from": [
+        "Menu",
+        "MenuItem"
+      ],
+      "to": [
+        "MenuItem"
+      ]
+    },
+    {
+      "from": [
+        "FaqList"
+      ],
+      "to": [
+        "FaqItem"
+      ]
+    },
+    {
+      "from": [
+        "Promotion"
+      ],
+      "to": [
+        "Bonus",
+        "BonusTerms"
+      ]
+    }
+  ]
+}

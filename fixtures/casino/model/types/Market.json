@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Market",
+  "label": "Market",
+  "group": "compliance",
+  "description": "A jurisdiction the casino operates in: licence, age limit, currency and the help it must show.",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "code",
+      "type": "text",
+      "required": true,
+      "maxLength": 3
+    },
+    {
+      "name": "currency",
+      "type": "select",
+      "options": [
+        "EUR",
+        "GBP",
+        "USD"
+      ],
+      "required": true
+    },
+    {
+      "name": "locale",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "minAge",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "regulator",
+      "type": "text"
+    },
+    {
+      "name": "licenceNumber",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "type": "select",
+      "options": [
+        "live",
+        "planned",
+        "closed"
+      ],
+      "required": true
+    }
+  ]
+}

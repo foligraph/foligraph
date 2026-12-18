@@ -1,0 +1,25 @@
+{
+  "type": "App",
+  "fields": {
+    "title": "Acme",
+    "description": "Rockets, anvils and everything else.",
+    "locale": "en",
+    "theme": {
+      "colors": {
+        "primary": "#d9480f",
+        "surface": "#ffffff",
+        "text": "#1f2328"
+      },
+      "font": "system-ui",
+      "radius": 8
+    }
+  },
+  "relations": {
+    "defaultLayout": [
+      "app/layouts/default"
+    ],
+    "homePage": [
+      "app/pages/home"
+    ]
+  }
+}

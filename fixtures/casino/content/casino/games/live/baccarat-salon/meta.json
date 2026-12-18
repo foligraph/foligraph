@@ -1,0 +1,28 @@
+{
+  "type": "LiveTable",
+  "order": 3,
+  "fields": {
+    "title": "Baccarat Salon",
+    "slug": "baccarat-salon",
+    "gameId": "tidewater:baccarat-salon",
+    "summary": "Baccarat in a quiet salon.",
+    "thumbnail": "32357b335c7df7342e062a65603e139869ce57bc6b86677dfdaf1663f66cb7e3.svg",
+    "gameType": "baccarat"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/table-games"
+    ],
+    "provider": [
+      "casino/providers/tidewater"
+    ]
+  }
+}

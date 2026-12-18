@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "parts",
+  "label": "Contains",
+  "description": "What it is made of, in order: a layout of sections, a section of sections and widgets. A part may be used in several places.",
+  "kind": "composition",
+  "many": true,
+  "inverse": "partOf",
+  "inverseLabel": "Part of",
+  "allow": [
+    {
+      "from": [
+        "Layout"
+      ],
+      "to": [
+        "Section"
+      ]
+    },
+    {
+      "from": [
+        "Section"
+      ],
+      "to": [
+        "Section",
+        "Widget"
+      ]
+    },
+    {
+      "from": [
+        "HeroCarousel"
+      ],
+      "to": [
+        "Banner"
+      ]
+    }
+  ]
+}

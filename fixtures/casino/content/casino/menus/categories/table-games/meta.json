@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 7,
+  "fields": {
+    "label": "Table games"
+  },
+  "relations": {
+    "opens": [
+      "casino/categories/table-games"
+    ]
+  }
+}

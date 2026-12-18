@@ -1,0 +1,14 @@
+{
+  "type": "Nav",
+  "order": 7,
+  "fields": {
+    "title": "Legal",
+    "orientation": "vertical",
+    "showTitle": true
+  },
+  "relations": {
+    "menu": [
+      "casino/menus/footer-legal"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "AccountButtons",
+  "order": 9,
+  "fields": {
+    "title": "Log in / Register",
+    "loginLabel": "Log in",
+    "registerLabel": "Register",
+    "depositLabel": "Deposit",
+    "showBalance": true
+  }
+}

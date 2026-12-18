@@ -1,0 +1,12 @@
+{
+  "type": "Nav",
+  "order": 1,
+  "fields": {
+    "orientation": "horizontal"
+  },
+  "relations": {
+    "menu": [
+      "app/menus/main"
+    ]
+  }
+}

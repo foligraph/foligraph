@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "sites",
+  "title": "Sites",
+  "description": "Every site with its theme and its pages: their routes, titles and layouts, no content.",
+  "root": {
+    "type": "Site"
+  },
+  "follow": [
+    {
+      "relation": "pages"
+    }
+  ],
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

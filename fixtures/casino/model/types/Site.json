@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Site",
+  "label": "Site",
+  "description": "A site: its name, address, theme and language, and the pages it is made of. A page may be in several sites.",
+  "group": "site",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "address",
+      "type": "text",
+      "description": "The domain it is served at."
+    },
+    {
+      "name": "tagline",
+      "type": "text",
+      "maxLength": 90
+    },
+    {
+      "name": "locale",
+      "type": "text",
+      "required": true,
+      "description": "The language of the content, e.g. en."
+    },
+    {
+      "name": "supportEmail",
+      "type": "text"
+    },
+    {
+      "name": "theme",
+      "type": "json",
+      "description": "Design tokens: colours, fonts, radii."
+    }
+  ]
+}

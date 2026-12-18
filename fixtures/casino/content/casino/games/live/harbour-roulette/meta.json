@@ -1,0 +1,28 @@
+{
+  "type": "LiveTable",
+  "order": 1,
+  "fields": {
+    "title": "Harbour Roulette",
+    "slug": "harbour-roulette",
+    "gameId": "tidewater:harbour-roulette",
+    "summary": "Our own roulette table, by the window.",
+    "thumbnail": "607e7ec8f5f795dd5d6ba639af5c11305be7b7784845fcce022968e7711da4af.svg",
+    "gameType": "roulette"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/live-roulette"
+    ],
+    "provider": [
+      "casino/providers/tidewater"
+    ]
+  }
+}

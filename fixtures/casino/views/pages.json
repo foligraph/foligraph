@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "pages",
+  "title": "Pages",
+  "description": "Every page composed: its sections and nested sections in order, their widgets with the games, promotions and jackpots they show, and who sees what. One fragment per page.",
+  "root": {
+    "type": "Page"
+  },
+  "follow": [
+    {
+      "relation": "content",
+      "follow": [
+        {
+          "relation": "parts",
+          "deep": true,
+          "follow": [
+            {
+              "relation": "shows",
+              "follow": [
+                {
+                  "relation": "provider"
+                },
+                {
+                  "relation": "jackpot"
+                }
+              ]
+            },
+            {
+              "relation": "fromCategory"
+            },
+            {
+              "relation": "lists",
+              "follow": [
+                {
+                  "relation": "shownTo"
+                }
+              ]
+            },
+            {
+              "relation": "promotes"
+            },
+            {
+              "relation": "contains"
+            },
+            {
+              "relation": "shownTo"
+            },
+            {
+              "relation": "onlyIn"
+            }
+          ]
+        },
+        {
+          "relation": "shownTo"
+        },
+        {
+          "relation": "onlyIn"
+        }
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

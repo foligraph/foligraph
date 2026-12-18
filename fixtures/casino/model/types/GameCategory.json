@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "GameCategory",
+  "label": "Game category",
+  "description": "What players browse by: slots, jackpots, live roulette… A game may be in several.",
+  "group": "game-data",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "slug",
+      "type": "text",
+      "required": true,
+      "role": "slug"
+    },
+    {
+      "name": "icon",
+      "type": "select",
+      "options": [
+        "slots",
+        "live",
+        "table",
+        "jackpot",
+        "star"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "TableGame",
+  "label": "Table game",
+  "description": "A digital table game. Its rules' numbers come from the platform.",
+  "group": "games",
+  "extends": "Game",
+  "fields": [
+    {
+      "name": "variant",
+      "type": "text"
+    }
+  ]
+}

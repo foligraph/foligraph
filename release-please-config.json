@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": false,
+  "include-component-in-tag": true,
+  "include-v-in-tag": true,
+  "tag-separator": "-",
+  "separate-pull-requests": false,
+  "pull-request-title-pattern": "chore: release ${version}",
+  "changelog-sections": [
+    { "type": "feat", "section": "Features" },
+    { "type": "fix", "section": "Bug Fixes" },
+    { "type": "perf", "section": "Performance Improvements" },
+    { "type": "deps", "section": "Dependencies" },
+    { "type": "revert", "section": "Reverts" },
+    { "type": "docs", "section": "Documentation", "hidden": true },
+    { "type": "refactor", "section": "Code Refactoring", "hidden": true },
+    { "type": "test", "section": "Tests", "hidden": true },
+    { "type": "build", "section": "Build System", "hidden": true },
+    { "type": "ci", "section": "Continuous Integration", "hidden": true },
+    { "type": "chore", "section": "Miscellaneous Chores", "hidden": true }
+  ],
+  "packages": {
+    "packages/core": { "component": "core" },
+    "packages/cli": { "component": "cli" },
+    "packages/sdk": { "component": "sdk" },
+    "packages/studio-helper": { "component": "studio-helper" },
+    "packages/mcp-server": { "component": "mcp-server" },
+    "apps/studio": { "component": "studio" }
+  },
+  "plugins": [
+    { "type": "node-workspace" },
+    {
+      "type": "linked-versions",
+      "groupName": "foligraph",
+      "components": ["core", "cli", "sdk", "studio-helper", "mcp-server", "studio"]
+    }
+  ]
+}

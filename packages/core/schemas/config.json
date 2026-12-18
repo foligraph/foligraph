@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://foligraph.com/schemas/config.json",
+  "title": "Foligraph repository configuration (foligraph.config.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "contentDir": {
+      "type": "string"
+    },
+    "typesDir": {
+      "type": "string"
+    },
+    "relationsDir": {
+      "type": "string"
+    },
+    "viewsDir": {
+      "type": "string"
+    },
+    "branchPrefix": {
+      "type": "string"
+    },
+    "mainBranch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "store": {
+          "type": "string"
+        },
+        "gracePeriodDays": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "preview": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

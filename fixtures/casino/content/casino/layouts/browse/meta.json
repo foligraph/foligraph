@@ -1,0 +1,17 @@
+{
+  "type": "Layout",
+  "order": 2,
+  "fields": {
+    "title": "Browse games",
+    "description": "As Standard, with the categories beside the games.",
+    "maxWidth": "xl"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/frame/header",
+      "casino/sections/frame/with-sidebar",
+      "casino/sections/frame/footer",
+      "casino/sections/frame/tab-bar"
+    ]
+  }
+}

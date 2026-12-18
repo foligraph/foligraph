@@ -1,0 +1,28 @@
+{
+  "type": "TableGame",
+  "order": 2,
+  "fields": {
+    "title": "Multihand Blackjack",
+    "slug": "multihand-blackjack",
+    "gameId": "copperline:multihand-blackjack",
+    "summary": "Up to five hands at once.",
+    "thumbnail": "d0fd8f7d18361e2b48e6bd3a41e72a68f98e1f0e0fb7f60bf3ed09a2c39c564f.svg",
+    "variant": "five hands"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/table-games"
+    ],
+    "provider": [
+      "casino/providers/copperline"
+    ]
+  }
+}

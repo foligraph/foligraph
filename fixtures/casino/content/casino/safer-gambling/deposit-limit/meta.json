@@ -1,0 +1,9 @@
+{
+  "type": "SaferGamblingTool",
+  "order": 1,
+  "fields": {
+    "name": "Deposit limit",
+    "kind": "deposit-limit",
+    "summary": "Cap what you can deposit per day, week or month."
+  }
+}

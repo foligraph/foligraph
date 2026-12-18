@@ -1,0 +1,9 @@
+{
+  "type": "Audience",
+  "order": 2,
+  "fields": {
+    "title": "New players",
+    "rule": "registered-no-deposit",
+    "marketingAllowed": true
+  }
+}

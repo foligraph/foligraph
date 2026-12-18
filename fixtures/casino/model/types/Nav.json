@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Nav",
+  "label": "Navigation",
+  "description": "Shows a menu.",
+  "group": "widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "orientation",
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "description": "Shows the title over the menu, as in a footer."
+    }
+  ]
+}

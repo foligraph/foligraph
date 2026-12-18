@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 2,
+  "fields": {
+    "title": "Signs and help"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/questions/signs"
+    ]
+  }
+}

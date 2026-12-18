@@ -1,0 +1,14 @@
+{
+  "type": "Section",
+  "order": 8,
+  "fields": {
+    "title": "Game sidebar",
+    "device": "desktop"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/search",
+      "casino/widgets/frame/categories-menu"
+    ]
+  }
+}

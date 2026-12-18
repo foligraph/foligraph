@@ -1,0 +1,29 @@
+{
+  "description": "Licences the dependencies of Foligraph (MIT) may carry: what the published packages, the Studio and the website are built from (pnpm licenses list --prod). ADR \"Renovate merges patch and minor updates on its own\", node scripts/licenses.mjs.",
+  "allowed": [
+    "MIT",
+    "MIT-0",
+    "ISC",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "0BSD",
+    "CC0-1.0",
+    "Unlicense",
+    "BlueOak-1.0.0",
+    "Python-2.0",
+    "OFL-1.1",
+    "CC-BY-4.0"
+  ],
+  "notes": {
+    "OFL-1.1": "Fonts (@fontsource-variable/*) built into the Studio and the website: the SIL Open Font License allows bundling them with any software.",
+    "CC-BY-4.0": "caniuse-lite: browser data Next.js reads at build time; nothing of it ships."
+  },
+  "exceptions": [
+    {
+      "package": "@img/sharp-libvips-*",
+      "license": "LGPL-3.0-or-later",
+      "reason": "libvips, an optional native dependency of next (sharp) for image optimisation, which the static exports turn off (images.unoptimized); it is installed on build machines, never shipped."
+    }
+  ]
+}

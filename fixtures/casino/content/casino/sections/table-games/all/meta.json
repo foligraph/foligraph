@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Table games and their rules"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/all-table-games",
+      "casino/widgets/texts/learn-the-rules"
+    ]
+  }
+}

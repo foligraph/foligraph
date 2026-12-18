@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "CategoryTiles",
+  "label": "Category tiles",
+  "description": "A row of tiles, each opening a game category.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": []
+}

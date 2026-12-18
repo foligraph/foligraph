@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "App",
+  "label": "App",
+  "description": "The application: its title, default layout, home page and theme. Its folders hold layouts, pages, blocks, menus and data.",
+  "group": "app",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "description",
+      "type": "text"
+    },
+    {
+      "name": "locale",
+      "type": "text"
+    },
+    {
+      "name": "theme",
+      "type": "json",
+      "description": "Design tokens: colors, fonts, radii."
+    }
+  ]
+}

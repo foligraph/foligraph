@@ -1,0 +1,21 @@
+{
+  "type": "Page",
+  "order": 6,
+  "fields": {
+    "title": "Promotions",
+    "route": "/promotions",
+    "seoTitle": "Promotions at Kestrel Lane",
+    "seoDescription": "Current offers and their terms. 18+. Terms apply. Play responsibly."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ],
+    "content": [
+      "casino/sections/promotions/new-players",
+      "casino/sections/promotions/players",
+      "casino/sections/promotions/on-a-break",
+      "casino/sections/promotions/questions"
+    ]
+  }
+}

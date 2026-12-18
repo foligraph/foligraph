@@ -1,0 +1,990 @@
+/*
+ * foligraph.com: the colours and the type of the brand (brand/README.md).
+ * Ink and leaf for the dark parts, a pale ground for the six features.
+ */
+:root {
+  --ink: #1b343e;
+  --ink-deep: #12262e;
+  --ink-2: #244550;
+  --ink-line: #33616d;
+  --leaf: #ffc931;
+  --light: #eaf2f3;
+  --light-mute: #a9bfc6;
+  --ground: #f4f7f7;
+  --paper: #ffffff;
+  --text: #0f2027;
+  --text-2: #3b525b;
+  --line: #dae1e3;
+  --accent: #0a6576;
+  --accent-soft: #dceef1;
+  --ok: #0f7a4a;
+  --text-font: var(--font-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: var(--font-display), var(--text-font);
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  margin: 0;
+  font: 17px/1.6 var(--text-font);
+  color: var(--text);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+.points a {
+  color: var(--accent);
+  font-weight: 600;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0;
+}
+code {
+  font: 0.88em var(--mono);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.wrap {
+  width: min(1180px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* ---------- the bar at the top ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--ink) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.home {
+  text-decoration: none;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--light);
+  font: 700 24px/1 var(--display);
+  letter-spacing: -0.02em;
+}
+.logo svg {
+  width: 30px;
+  height: 30px;
+  color: var(--leaf);
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.top nav a {
+  color: var(--light-mute);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+.top nav a:hover {
+  color: var(--light);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: var(--ink-deep);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.top nav a.btn,
+.btn:hover {
+  color: var(--ink-deep);
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -8px rgb(255 201 49 / 0.7);
+}
+.btn.small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--light);
+  box-shadow: inset 0 0 0 1.5px var(--ink-line);
+}
+.btn.ghost:hover {
+  box-shadow: inset 0 0 0 1.5px var(--light-mute);
+  color: var(--light);
+}
+
+/* ---------- the opening ---------- */
+.hero {
+  background: radial-gradient(1000px 520px at 85% 10%, var(--ink-2), transparent 70%), var(--ink);
+  color: var(--light);
+  padding: 72px 0 96px;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgb(255 201 49 / 0.12);
+  color: var(--leaf);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.hero h1 {
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 800;
+}
+.hl {
+  color: var(--leaf);
+}
+.hero-lede {
+  margin: 26px 0 34px;
+  max-width: 34em;
+  font-size: 19px;
+  color: var(--light-mute);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- the six, in a row ---------- */
+.strip {
+  background: var(--ink-deep);
+  border-top: 1px solid rgb(255 255 255 / 0.05);
+}
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.strip a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 18px 24px;
+  color: var(--light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  border-left: 1px solid rgb(255 255 255 / 0.06);
+  transition: background 0.15s;
+}
+.strip a:last-child {
+  border-right: 1px solid rgb(255 255 255 / 0.06);
+}
+.strip a:hover {
+  background: rgb(255 255 255 / 0.04);
+}
+.strip .num {
+  color: var(--leaf);
+  font: 700 13px var(--mono);
+}
+
+/* ---------- a feature ---------- */
+.feature {
+  padding: 112px 0;
+}
+.feature + .feature {
+  border-top: 1px solid var(--line);
+}
+.feature.flip {
+  background: var(--paper);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: center;
+}
+.feature.flip .feature-text {
+  order: 2;
+}
+/* A long line of code scrolls in its box; it does not widen the column. */
+.hero-grid > *,
+.feature-grid > *,
+.start-grid > * {
+  min-width: 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.kicker .num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--leaf);
+  font: 700 13px var(--mono);
+  letter-spacing: 0;
+}
+.feature h2 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 800;
+}
+.lede {
+  color: var(--text-2);
+  font-size: 18px;
+}
+.lede p {
+  margin: 22px 0 0;
+}
+.points {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.points li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--text-2);
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--leaf);
+  box-shadow: 0 0 0 4px rgb(255 201 49 / 0.22);
+}
+.stack {
+  display: grid;
+  gap: 22px;
+}
+
+/* ---------- code ---------- */
+.code {
+  margin: 0;
+  border-radius: var(--radius);
+  background: var(--ink-deep);
+  color: #d6e4e8;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -30px rgb(5 20 26 / 0.55);
+}
+.code figcaption {
+  padding: 12px 20px;
+  font: 13px var(--mono);
+  color: var(--light-mute);
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  background: rgb(255 255 255 / 0.03);
+}
+.code pre {
+  margin: 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  font: 13px/1.65 var(--mono);
+}
+.code pre:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: -2px;
+}
+.code code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.c-key {
+  color: #9fe0ec;
+}
+.c-str {
+  color: #ffd76a;
+}
+.c-num {
+  color: #ffab9f;
+}
+.c-kw {
+  color: #c7a8ff;
+}
+.c-com {
+  /* 5:1 on the code's background (WCAG 1.4.3 asks 4.5:1). */
+  color: #7a979f;
+  font-style: italic;
+}
+
+/* ---------- drawings ---------- */
+.art {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--text-font);
+}
+.feature .art {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgb(15 40 50 / 0.08), 0 0 0 1px rgb(15 40 50 / 0.06);
+  padding: 18px;
+}
+.feature.flip .art {
+  background: var(--ground);
+}
+.arrowhead {
+  fill: var(--ink-line);
+}
+.kindhead {
+  fill: var(--paper);
+  stroke: var(--ink-line);
+  stroke-width: 1.4;
+}
+
+/* The graph in the opening, on ink. */
+.art-graph .card rect {
+  fill: var(--ink-2);
+  stroke: var(--ink-line);
+  stroke-width: 1.2;
+}
+.art-graph .card.mark rect {
+  stroke: var(--leaf);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 14px rgb(255 201 49 / 0.25));
+}
+.art-graph .t-type {
+  fill: var(--light-mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.art-graph .t-name {
+  fill: var(--light);
+  font-size: 15px;
+  font-weight: 700;
+}
+.art-graph .edge path {
+  fill: none;
+  stroke: #4d7c88;
+  stroke-width: 1.6;
+}
+.art-graph .arrowhead {
+  fill: #4d7c88;
+}
+.art-graph .edge rect {
+  fill: var(--ink);
+  stroke: var(--ink-line);
+}
+.art-graph .edge text {
+  fill: var(--light);
+  font-size: 12px;
+  font-weight: 600;
+}
+.art-graph .flow {
+  fill: var(--leaf);
+}
+.art-graph .note text {
+  fill: var(--leaf);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* The change in git. */
+.art-git .lane {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.art-git .lane.main {
+  stroke: var(--ink);
+}
+.art-git .lane.change {
+  stroke: var(--leaf);
+}
+.art-git .lane.publish {
+  stroke: var(--ink-line);
+  stroke-width: 2;
+}
+.art-git .commit {
+  stroke-width: 4;
+  fill: var(--paper);
+}
+.art-git .commit.main {
+  stroke: var(--ink);
+}
+.art-git .commit.change {
+  stroke: #e0a800;
+}
+.art-git .lane-name {
+  font: 600 14px var(--mono);
+  fill: var(--ink);
+}
+.art-git .lane-name.change {
+  fill: #a87b00;
+}
+.art-git .small,
+.art-kinds .small {
+  fill: var(--text-2);
+  font-size: 13px;
+}
+.art-git .pill {
+  fill: var(--ink);
+}
+.art-git .pill-t {
+  fill: var(--light);
+  font-size: 14px;
+  font-weight: 700;
+}
+.art-git .pill.ok {
+  fill: #e2f4ea;
+  stroke: #b3dfc6;
+}
+.art-git .pill-t.ok {
+  fill: var(--ok);
+  font-size: 13px;
+}
+.art-git .pub {
+  fill: var(--leaf);
+}
+.art-git .pub-t {
+  fill: var(--ink-deep);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Kinds of a type, and the pages. */
+.art-kinds .type rect,
+.art-proto .page > rect {
+  fill: var(--paper);
+  stroke: #c5d1d4;
+  stroke-width: 1.3;
+}
+.feature.flip .art-proto .page > rect {
+  fill: var(--paper);
+}
+.art-kinds .type.abstract rect {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+}
+.art-kinds .type.faint {
+  opacity: 0.55;
+}
+.art-kinds .type.faint rect {
+  stroke-dasharray: 5 4;
+}
+.art-kinds .t-name,
+.art-proto .p-title {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+.art-kinds .t-field {
+  fill: var(--text-2);
+  font: 12.5px var(--mono);
+}
+.art-kinds .t-field.inherited {
+  fill: #8fa3a9;
+}
+.t-tag {
+  fill: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.art .rel,
+.art .kindline {
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 1.6;
+}
+.art .kindline {
+  stroke-dasharray: 6 4;
+}
+.art .kindline.faint {
+  opacity: 0.5;
+}
+.art .lbl {
+  fill: var(--paper);
+  stroke: #c5d1d4;
+}
+.art .lbl-t {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.art-proto .sec {
+  fill: var(--accent-soft);
+  stroke: #a9d2da;
+}
+.art-proto .sec.from {
+  fill: #eef3f4;
+  stroke: #d5dfe1;
+  stroke-dasharray: 5 4;
+}
+.art-proto .sec.own {
+  fill: #fff6d6;
+  stroke: #e6b422;
+  stroke-width: 1.8;
+}
+.art-proto .sec-t {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.art-proto .sec-t.from {
+  fill: #7f959b;
+}
+.art-proto .sec-n {
+  fill: #7f959b;
+  font-size: 11px;
+}
+
+/* The question of the Studio, under the pages. */
+.ask {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--light);
+  box-shadow: 0 24px 60px -30px rgb(5 20 26 / 0.55);
+}
+.ask p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+.ask-leaf {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--leaf);
+}
+.ask-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ask .btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+.btn.ghost-dark {
+  background: transparent;
+  color: var(--light);
+  box-shadow: inset 0 0 0 1.5px var(--ink-line);
+}
+
+/* Writes and reads. */
+.art-split .band.write {
+  fill: #eef3f4;
+}
+.art-split .band.read {
+  fill: #fff6d6;
+}
+.feature .art-split {
+  padding: 0;
+  overflow: hidden;
+}
+.art-split .band-t {
+  fill: var(--text-2);
+  font: 700 11px var(--mono);
+  letter-spacing: 0.08em;
+}
+.art-split .node rect {
+  fill: var(--paper);
+  stroke: #c5d1d4;
+  stroke-width: 1.3;
+}
+.art-split .node.bridge rect {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.art-split .node.bridge .n-t {
+  fill: var(--leaf);
+}
+.art-split .node.bridge .n-s {
+  fill: var(--light-mute);
+}
+.art-split .n-t {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.art-split .n-s {
+  fill: var(--text-2);
+  font-size: 11.5px;
+}
+
+/* The numbers of the SDK. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.stats div {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--ground);
+  box-shadow: 0 0 0 1px rgb(15 40 50 / 0.06);
+}
+.stats b {
+  display: block;
+  font: 800 34px/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+.stats span {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+/* ---------- views at any scale: a dark band after the fifth ---------- */
+.scale {
+  background: radial-gradient(900px 500px at 10% 0%, var(--ink-2), transparent 70%), var(--ink);
+  color: var(--light);
+  padding: 112px 0;
+}
+.scale .kicker {
+  color: var(--leaf);
+}
+.scale .kicker .num {
+  background: var(--leaf);
+  color: var(--ink-deep);
+}
+.scale h2 {
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 800;
+  max-width: 18em;
+}
+.scale h3 {
+  margin: 0 0 10px;
+  font: 700 21px/1.2 var(--display);
+  letter-spacing: -0.01em;
+}
+.scale code {
+  background: rgb(255 255 255 / 0.08);
+  color: #9fe0ec;
+}
+.scale-lede {
+  max-width: 46em;
+  margin: 24px 0 0;
+  font-size: 19px;
+  color: var(--light-mute);
+}
+.scale-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 56px;
+}
+.pillar {
+  padding: 26px 26px 28px;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.pillar h3 {
+  color: var(--leaf);
+}
+.pillar p {
+  margin: 0;
+  color: var(--light-mute);
+  font-size: 16px;
+}
+.scale-art {
+  margin-top: 26px;
+  padding: 26px 24px 14px;
+  border-radius: var(--radius);
+  background: var(--ink-deep);
+}
+.art-fan .fan-node rect {
+  fill: var(--ink-2);
+  stroke: var(--ink-line);
+}
+.art-fan .fan-node.origin rect {
+  fill: var(--leaf);
+  stroke: var(--leaf);
+}
+.art-fan .fan-node.origin .n-t,
+.art-fan .fan-node.origin .n-s {
+  fill: var(--ink-deep);
+}
+.art-fan .n-t {
+  fill: var(--light);
+  font-size: 14px;
+  font-weight: 700;
+}
+.art-fan .edge .n-t {
+  font-size: 12.5px;
+}
+.art-fan .n-s {
+  fill: var(--light-mute);
+  font-size: 11.5px;
+}
+.art-fan .fan-line {
+  fill: none;
+  stroke: #4d7c88;
+  stroke-width: 1.6;
+}
+.art-fan .fan-line.thin {
+  stroke-dasharray: 3 4;
+}
+.art-fan .arrowhead {
+  fill: #4d7c88;
+}
+.art-fan .user {
+  fill: var(--leaf);
+  opacity: 0.35;
+  animation: read 2.4s ease-in-out infinite;
+}
+@keyframes read {
+  50% {
+    opacity: 1;
+  }
+}
+.art-fan .fan-cap {
+  fill: var(--light-mute);
+  font-size: 12.5px;
+}
+.scale-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  margin-top: 64px;
+}
+.scale-cols > * {
+  min-width: 0;
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 48px;
+  color: var(--light-mute);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: var(--ink-deep);
+  font: 800 14px var(--display);
+}
+.steps b {
+  color: var(--light);
+}
+.vs {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.vs th,
+.vs td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.vs thead th {
+  color: var(--light-mute);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.vs thead th:last-child {
+  color: var(--leaf);
+}
+.vs tbody th {
+  color: var(--light);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.vs td {
+  color: var(--light-mute);
+}
+.vs td:last-child {
+  color: var(--light);
+  background: rgb(255 201 49 / 0.07);
+}
+.scale-note {
+  margin: 20px 0 0;
+  color: var(--light-mute);
+  font-size: 15px;
+}
+
+/* ---------- the start, and the foot ---------- */
+.start {
+  background: var(--ink);
+  color: var(--light);
+  padding: 104px 0;
+}
+.start-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.start h2 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 800;
+  margin-top: 18px;
+}
+.start .lede {
+  color: var(--light-mute);
+  margin-top: 18px;
+}
+.start-leaf {
+  width: 46px;
+  height: 46px;
+  color: var(--leaf);
+}
+.foot {
+  background: var(--ink-deep);
+  color: var(--light-mute);
+  padding: 28px 0;
+  font-size: 14px;
+}
+.foot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.foot .logo {
+  font-size: 20px;
+}
+.foot .logo svg {
+  width: 24px;
+  height: 24px;
+}
+.foot p {
+  margin: 0;
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 960px) {
+  .hero-grid,
+  .feature-grid,
+  .start-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .feature.flip .feature-text {
+    order: 0;
+  }
+  .strip-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .scale-grid,
+  .scale-cols {
+    grid-template-columns: 1fr;
+  }
+  .scale {
+    padding: 80px 0;
+  }
+  .strip a:nth-child(3n) {
+    border-right: 1px solid rgb(255 255 255 / 0.06);
+  }
+  .feature {
+    padding: 80px 0;
+  }
+}
+@media (max-width: 620px) {
+  .top nav a:not(.btn) {
+    display: none;
+  }
+  .strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .foot-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Three columns in a 320 px window (400% zoom) without scrolling sideways (WCAG 1.4.10). */
+  .vs {
+    font-size: 14px;
+  }
+  .vs th,
+  .vs td {
+    padding: 10px 6px;
+  }
+  .vs tbody th {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .art-graph .flow {
+    display: none;
+  }
+  .art-fan .user {
+    animation: none;
+    opacity: 0.8;
+  }
+  .btn {
+    transition: none;
+  }
+}

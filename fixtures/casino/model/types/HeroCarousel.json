@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "HeroCarousel",
+  "label": "Hero carousel",
+  "description": "Large banners, one at a time.",
+  "group": "widgets",
+  "extends": "Widget",
+  "arrange": "row",
+  "fields": [
+    {
+      "name": "autoplaySeconds",
+      "type": "number"
+    },
+    {
+      "name": "height",
+      "type": "select",
+      "options": [
+        "compact",
+        "regular",
+        "tall"
+      ]
+    }
+  ]
+}

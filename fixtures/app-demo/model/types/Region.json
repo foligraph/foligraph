@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Region",
+  "label": "Region",
+  "description": "A named area of a layout holding widgets.",
+  "group": "app",
+  "fields": [
+    {
+      "name": "name",
+      "type": "select",
+      "options": [
+        "header",
+        "sidebar",
+        "main",
+        "aside",
+        "footer"
+      ],
+      "required": true
+    },
+    {
+      "name": "sticky",
+      "type": "boolean"
+    }
+  ]
+}

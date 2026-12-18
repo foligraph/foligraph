@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "CasinoBanner",
+  "label": "Casino banner",
+  "description": "A banner that promotes a game, a jackpot, a campaign or a tournament.",
+  "group": "casino-widgets",
+  "extends": "Banner",
+  "fields": [
+    {
+      "name": "showSaferGamblingNote",
+      "type": "boolean",
+      "description": "Show the 18+ and safer-gambling line under the banner."
+    }
+  ]
+}

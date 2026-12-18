@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Tournament",
+  "label": "Tournament",
+  "description": "A competition on a set of games, as it is announced. The ranking is live: the site gets it from the platform.",
+  "group": "promotions",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "tournamentId",
+      "type": "text",
+      "required": true,
+      "description": "The key of the tournament in the platform. The site asks the platform for everything live by it."
+    },
+    {
+      "name": "startsAt",
+      "type": "datetime",
+      "required": true
+    },
+    {
+      "name": "endsAt",
+      "type": "datetime",
+      "required": true
+    },
+    {
+      "name": "image",
+      "type": "asset"
+    },
+    {
+      "name": "prizes",
+      "type": "text",
+      "description": "The prizes as announced, e.g. €5,000 shared by the first 50.",
+      "maxLength": 90
+    },
+    {
+      "name": "scoring",
+      "type": "select",
+      "options": [
+        "highest-win-multiplier",
+        "total-wagered",
+        "most-spins"
+      ],
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "PaymentLogos",
+  "order": 10,
+  "fields": {
+    "title": "Payment methods"
+  },
+  "relations": {
+    "lists": [
+      "casino/payments/card",
+      "casino/payments/paynest",
+      "casino/payments/bank-transfer",
+      "casino/payments/topup-voucher"
+    ]
+  }
+}

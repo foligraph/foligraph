@@ -1,0 +1,9 @@
+{
+  "type": "Page",
+  "order": 3,
+  "fields": {
+    "title": "Careers",
+    "route": "/about/careers",
+    "seoDescription": "Join the team that builds the impossible."
+  }
+}

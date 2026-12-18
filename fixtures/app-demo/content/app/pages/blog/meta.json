@@ -1,0 +1,8 @@
+{
+  "type": "Page",
+  "order": 4,
+  "fields": {
+    "title": "Blog",
+    "route": "/blog"
+  }
+}

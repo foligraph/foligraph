@@ -1,0 +1,4 @@
+.next/
+out/
+public/demo-snapshot.json
+*.tsbuildinfo

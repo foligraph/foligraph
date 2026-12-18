@@ -1,0 +1,8 @@
+{
+  "type": "Columns",
+  "order": 1,
+  "fields": {
+    "gap": "lg",
+    "align": "stretch"
+  }
+}

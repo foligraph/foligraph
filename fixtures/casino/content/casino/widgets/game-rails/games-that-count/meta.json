@@ -1,0 +1,16 @@
+{
+  "type": "GameRail",
+  "order": 13,
+  "fields": {
+    "title": "Games that count",
+    "layout": "grid",
+    "source": "by-hand"
+  },
+  "relations": {
+    "shows": [
+      "casino/games/slots/frost-fortune",
+      "casino/games/slots/copper-canyon",
+      "casino/games/slots/starfall-sevens"
+    ]
+  }
+}

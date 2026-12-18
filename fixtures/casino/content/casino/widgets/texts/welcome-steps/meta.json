@@ -1,0 +1,8 @@
+{
+  "type": "TextBlock",
+  "order": 5,
+  "fields": {
+    "title": "How it works",
+    "width": "narrow"
+  }
+}

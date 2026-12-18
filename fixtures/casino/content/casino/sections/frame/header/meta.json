@@ -1,0 +1,16 @@
+{
+  "type": "Header",
+  "order": 1,
+  "fields": {
+    "title": "Header",
+    "sticky": true
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/logo",
+      "casino/widgets/frame/main-menu",
+      "casino/widgets/frame/search",
+      "casino/widgets/frame/account"
+    ]
+  }
+}

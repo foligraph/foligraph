@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Hero",
+  "label": "Hero",
+  "description": "A large opening banner with a call to action; may hold extra buttons.",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "subtitle",
+      "type": "text"
+    },
+    {
+      "name": "image",
+      "type": "asset"
+    },
+    {
+      "name": "ctaLabel",
+      "label": "Button text",
+      "type": "text"
+    },
+    {
+      "name": "align",
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "PromotionList",
+  "order": 3,
+  "fields": {
+    "title": "Promotions for you",
+    "layout": "cards"
+  },
+  "relations": {
+    "lists": [
+      "casino/promotions/welcome-offer",
+      "casino/promotions/weekend-cashback",
+      "casino/promotions/winter-reload"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players",
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

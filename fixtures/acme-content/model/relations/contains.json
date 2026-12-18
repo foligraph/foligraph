@@ -1,0 +1,20 @@
+{
+  "name": "contains",
+  "label": "Contains",
+  "inverseLabel": "Belongs to",
+  "description": "The folder tree: an entry holds its child entries as subfolders.",
+  "kind": "containment",
+  "many": true,
+  "allow": [
+    {
+      "from": [
+        "Page"
+      ],
+      "to": [
+        "Page",
+        "Article",
+        "Author"
+      ]
+    }
+  ]
+}

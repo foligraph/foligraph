@@ -1,0 +1,13 @@
+{
+  "type": "Nav",
+  "order": 2,
+  "fields": {
+    "title": "Main menu",
+    "orientation": "horizontal"
+  },
+  "relations": {
+    "menu": [
+      "casino/menus/main"
+    ]
+  }
+}

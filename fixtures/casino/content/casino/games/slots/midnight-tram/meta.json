@@ -1,0 +1,28 @@
+{
+  "type": "Slot",
+  "order": 8,
+  "fields": {
+    "title": "Midnight Tram",
+    "slug": "midnight-tram",
+    "gameId": "copperline:midnight-tram",
+    "summary": "The last tram through a neon city.",
+    "thumbnail": "46273891bab29dc9dd2d52193557197ab3c7bfac5e41dc9c2820d80702b68165.svg",
+    "theme": "city"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/slots"
+    ],
+    "provider": [
+      "casino/providers/copperline"
+    ]
+  }
+}

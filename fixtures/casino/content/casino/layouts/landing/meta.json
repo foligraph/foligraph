@@ -1,0 +1,16 @@
+{
+  "type": "Layout",
+  "order": 3,
+  "fields": {
+    "title": "Campaign landing",
+    "description": "No menu, so that one offer is the only choice.",
+    "maxWidth": "lg"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/frame/compact-header",
+      "casino/sections/frame/page-content",
+      "casino/sections/frame/legal-footer"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "homePage",
+  "label": "Has home page",
+  "inverseLabel": "Home page of",
+  "allow": [
+    {
+      "from": [
+        "App"
+      ],
+      "to": [
+        "Page"
+      ]
+    }
+  ],
+  "required": true
+}

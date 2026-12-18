@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Footer",
+  "label": "Footer",
+  "description": "The end of a layout.",
+  "group": "sections",
+  "extends": "Section",
+  "fields": []
+}

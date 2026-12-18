@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Jackpots"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/lists/jackpots",
+      "casino/widgets/texts/how-jackpots-work"
+    ]
+  }
+}

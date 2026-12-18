@@ -1,0 +1,12 @@
+{
+  "type": "Article",
+  "fields": {
+    "title": "New rockets",
+    "date": "2026-04-02"
+  },
+  "relations": {
+    "author": [
+      "home/authors/jane"
+    ]
+  }
+}

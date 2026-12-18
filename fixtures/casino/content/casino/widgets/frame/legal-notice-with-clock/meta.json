@@ -1,0 +1,14 @@
+{
+  "type": "LegalNotice",
+  "order": 12,
+  "fields": {
+    "title": "Licences, age limit and the session clock",
+    "showClock": true
+  },
+  "relations": {
+    "licences": [
+      "casino/markets/nordhavn",
+      "casino/markets/westmere"
+    ]
+  }
+}

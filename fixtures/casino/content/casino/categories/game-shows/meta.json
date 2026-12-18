@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 6,
+  "fields": {
+    "title": "Game shows",
+    "slug": "game-shows",
+    "icon": "live"
+  }
+}

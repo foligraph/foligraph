@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Slot",
+  "label": "Slot",
+  "description": "A slot. Its return to player, stakes and reels come from the platform.",
+  "group": "games",
+  "extends": "Game",
+  "fields": [
+    {
+      "name": "theme",
+      "type": "select",
+      "options": [
+        "adventure",
+        "classic",
+        "nature",
+        "myth",
+        "city"
+      ]
+    }
+  ]
+}

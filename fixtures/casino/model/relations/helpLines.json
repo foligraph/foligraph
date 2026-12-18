@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "helpLines",
+  "label": "Refers to",
+  "many": true,
+  "inverse": "servesMarkets",
+  "inverseLabel": "Serves",
+  "allow": [
+    {
+      "from": [
+        "Market"
+      ],
+      "to": [
+        "HelpOrganisation"
+      ]
+    }
+  ]
+}

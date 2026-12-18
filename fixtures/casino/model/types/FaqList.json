@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "FaqList",
+  "label": "FAQ",
+  "description": "Questions and answers that open on a click.",
+  "group": "widgets",
+  "extends": "Widget",
+  "fields": []
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "pages",
+  "description": "Every page composed: its sections and nested widgets, its layout with regions and widgets, the blocks and menus they show; links to pages carry the page's title and route. One fragment per page.",
+  "root": {
+    "type": "Page"
+  },
+  "relations": [
+    "contains",
+    "layout",
+    "block",
+    "menu",
+    "page",
+    "ctaPage",
+    "link"
+  ],
+  "depth": 12,
+  "referenceDepth": 3,
+  "referenceChildren": {
+    "layout": 8,
+    "block": 8,
+    "menu": 4
+  },
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

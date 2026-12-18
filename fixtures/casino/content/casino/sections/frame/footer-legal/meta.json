@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 5,
+  "fields": {
+    "title": "Payments and licences"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/payment-logos",
+      "casino/widgets/frame/legal-notice"
+    ]
+  }
+}

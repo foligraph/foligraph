@@ -1,0 +1,13 @@
+{
+  "type": "MenuItem",
+  "order": 5,
+  "fields": {
+    "label": "Help",
+    "icon": "help"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/help"
+    ]
+  }
+}

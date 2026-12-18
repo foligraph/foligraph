@@ -1,0 +1,107 @@
+# Releases of the npm packages from main (ADRs "Release notes generated from Conventional Commits", "Semantic
+# versions", "Signed provenance verified on publish"). release-please keeps a release pull request open from the
+# Conventional Commits on main; merging it tags each package <component>-v<version> and makes its GitHub release.
+# Then each package is built and packed once, in the job pack, and that very tarball is published by the job
+# publish, with npm provenance, through npm's trusted publishing: GitHub's OIDC token, no npm token stored.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      released: ${{ steps.release.outputs.releases_created }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  pack:
+    needs: release-please
+    if: needs.release-please.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Versions, changelogs and SECURITY.md agree
+        run: node scripts/check-release.mjs
+      - name: Each tarball holds only what is meant to ship
+        run: node scripts/check-tarballs.mjs
+      - name: Pack each package once, with its CycloneDX SBOM
+        run: node scripts/pack.mjs release-artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-artifacts
+          path: release-artifacts/
+          if-no-files-found: error
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-artifacts
+          path: release-artifacts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+      - name: Publish the packed tarballs, dependencies first, with provenance
+        run: |
+          jq -r '.[].tarball' release-artifacts/release.json | while read -r tarball; do
+            npm publish "release-artifacts/$tarball" --provenance --access public
+          done
+      - name: Keep each package's SBOM with its GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -r '.[] | "\(.tag) \(.sbom)"' release-artifacts/release.json | while read -r tag sbom; do
+            gh release upload "$tag" "release-artifacts/$sbom" --repo "$GITHUB_REPOSITORY" --clobber
+          done
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-artifacts
+          path: release-artifacts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: The published versions install and carry verified registry signatures and provenance
+        run: |
+          mkdir -p "$RUNNER_TEMP/verify" && cd "$RUNNER_TEMP/verify" && npm init -y > /dev/null
+          npm install --ignore-scripts $(jq -r '.[] | "\(.name)@\(.version)"' "$GITHUB_WORKSPACE/release-artifacts/release.json")
+          npm audit signatures

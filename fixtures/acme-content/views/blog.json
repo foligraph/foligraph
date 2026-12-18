@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "blog",
+  "description": "Every article, with its author embedded.",
+  "root": { "type": "Article" },
+  "relations": ["author"],
+  "depth": 0,
+  "variants": {
+    "summary": { "fields": ["title", "summary", "date"] },
+    "list": { "fields": ["title", "date"], "relations": [] }
+  },
+  "fragments": [{ "by": "fields", "groups": { "teaser": ["title", "summary"], "body": ["body"] } }]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "MenuItem",
+  "label": "Menu item",
+  "description": "A menu item: to a page or an address; may hold sub-items.",
+  "group": "reuse",
+  "fields": [
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "href",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "categories",
+  "title": "Game categories",
+  "description": "Every game category with its games, for the pages players browse by.",
+  "root": {
+    "type": "GameCategory"
+  },
+  "follow": [
+    {
+      "relation": "gamesInIt",
+      "follow": [
+        {
+          "relation": "provider"
+        }
+      ]
+    }
+  ]
+}

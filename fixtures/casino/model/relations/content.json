@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "content",
+  "label": "Contains",
+  "description": "The sections of a page, in order. They go into the page content of its layout. A section may be on several pages.",
+  "kind": "composition",
+  "many": true,
+  "into": "layout",
+  "inverse": "onPages",
+  "inverseLabel": "Placed on",
+  "allow": [
+    {
+      "from": [
+        "Page"
+      ],
+      "to": [
+        "Section"
+      ]
+    }
+  ]
+}

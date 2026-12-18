@@ -1,0 +1,7 @@
+{
+  "type": "PageContent",
+  "order": 10,
+  "fields": {
+    "title": "The sections of the page"
+  }
+}

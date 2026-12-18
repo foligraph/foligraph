@@ -1,0 +1,19 @@
+{
+  "type": "Page",
+  "order": 5,
+  "fields": {
+    "title": "Jackpots",
+    "route": "/jackpots",
+    "seoTitle": "Jackpot slots at Kestrel Lane",
+    "seoDescription": "Progressive and daily jackpots and the slots linked to them. 18+. Play responsibly."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ],
+    "content": [
+      "casino/sections/shared/jackpots",
+      "casino/sections/jackpots/games"
+    ]
+  }
+}

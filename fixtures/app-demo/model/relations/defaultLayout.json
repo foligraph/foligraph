@@ -1,0 +1,16 @@
+{
+  "name": "defaultLayout",
+  "label": "Uses by default",
+  "inverseLabel": "Default of",
+  "allow": [
+    {
+      "from": [
+        "App"
+      ],
+      "to": [
+        "Layout"
+      ]
+    }
+  ],
+  "required": true
+}

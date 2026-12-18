@@ -1,0 +1,8 @@
+{
+  "type": "Layout",
+  "fields": {
+    "title": "Default",
+    "grid": "single",
+    "maxWidth": "lg"
+  }
+}

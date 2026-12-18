@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 1,
+  "fields": {
+    "title": "Slots",
+    "slug": "slots",
+    "icon": "slots"
+  }
+}

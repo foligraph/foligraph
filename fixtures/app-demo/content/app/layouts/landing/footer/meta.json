@@ -1,0 +1,7 @@
+{
+  "type": "Region",
+  "order": 2,
+  "fields": {
+    "name": "footer"
+  }
+}

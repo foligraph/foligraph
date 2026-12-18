@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Page",
+  "label": "Page",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "maxLength": 120,
+      "role": "title"
+    },
+    {
+      "name": "summary",
+      "type": "text"
+    },
+    {
+      "name": "image",
+      "type": "asset"
+    }
+  ]
+}

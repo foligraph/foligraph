@@ -1,0 +1,15 @@
+{
+  "type": "GameRail",
+  "order": 12,
+  "fields": {
+    "title": "All table games",
+    "layout": "grid",
+    "source": "most-played",
+    "filters": true
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/table-games"
+    ]
+  }
+}

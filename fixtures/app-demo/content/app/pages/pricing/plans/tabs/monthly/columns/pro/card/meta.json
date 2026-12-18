@@ -1,0 +1,9 @@
+{
+  "type": "Card",
+  "order": 1,
+  "fields": {
+    "title": "Pro",
+    "subtitle": "$49 / month",
+    "variant": "elevated"
+  }
+}

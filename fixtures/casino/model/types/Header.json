@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Header",
+  "label": "Header",
+  "description": "The top of a layout: its parts stand side by side.",
+  "group": "sections",
+  "extends": "Section",
+  "arrange": "row",
+  "fields": [
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "description": "Stays in view when the page scrolls."
+    }
+  ]
+}

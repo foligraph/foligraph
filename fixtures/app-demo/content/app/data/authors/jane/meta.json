@@ -1,0 +1,7 @@
+{
+  "type": "Author",
+  "fields": {
+    "name": "Jane Doe",
+    "role": "Editor"
+  }
+}

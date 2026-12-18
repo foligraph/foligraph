@@ -1,0 +1,13 @@
+{
+  "type": "MenuItem",
+  "order": 1,
+  "fields": {
+    "label": "Casino",
+    "icon": "home"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/lobby"
+    ]
+  }
+}

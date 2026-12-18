@@ -1,0 +1,31 @@
+{
+  "type": "Slot",
+  "order": 3,
+  "fields": {
+    "title": "Lantern Festival",
+    "slug": "lantern-festival",
+    "gameId": "aurora:lantern-festival",
+    "summary": "A calm classic on three reels.",
+    "thumbnail": "c0bcf6aeac631b8057b865c7be69f25bf686cd48db63079fbc40f6d995592f4e.svg",
+    "theme": "classic"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn",
+        "launchDate": "2026-05-20"
+      }
+    ],
+    "category": [
+      "casino/categories/slots",
+      "casino/categories/classic-slots",
+      "casino/categories/jackpot-slots"
+    ],
+    "jackpot": [
+      "casino/jackpots/daily-drop"
+    ],
+    "provider": [
+      "casino/providers/aurora"
+    ]
+  }
+}

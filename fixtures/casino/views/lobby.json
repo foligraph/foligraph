@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "lobby",
+  "title": "Lobby",
+  "description": "The lobby page alone, composed as in \"pages\". The variant \"rails\" has only its sections, their parts and the games in them.",
+  "root": {
+    "entry": "casino/pages/lobby"
+  },
+  "follow": [
+    {
+      "relation": "content",
+      "follow": [
+        {
+          "relation": "parts",
+          "deep": true,
+          "follow": [
+            {
+              "relation": "shows",
+              "follow": [
+                {
+                  "relation": "provider"
+                },
+                {
+                  "relation": "jackpot"
+                }
+              ]
+            },
+            {
+              "relation": "fromCategory"
+            },
+            {
+              "relation": "lists",
+              "follow": [
+                {
+                  "relation": "shownTo"
+                }
+              ]
+            },
+            {
+              "relation": "promotes"
+            },
+            {
+              "relation": "contains"
+            },
+            {
+              "relation": "shownTo"
+            },
+            {
+              "relation": "onlyIn"
+            }
+          ]
+        },
+        {
+          "relation": "shownTo"
+        },
+        {
+          "relation": "onlyIn"
+        }
+      ]
+    }
+  ],
+  "variants": {
+    "rails": {
+      "fields": [
+        "title",
+        "route"
+      ],
+      "relations": [
+        "content",
+        "parts",
+        "shows"
+      ]
+    }
+  }
+}

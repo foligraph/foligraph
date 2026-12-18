@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 2,
+  "fields": {
+    "title": "Where to start"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/lists/categories",
+      "casino/widgets/game-rails/continue-playing"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Bonus",
+  "label": "Bonus",
+  "group": "promotions",
+  "description": "What a player gets, in words: its name, its conditions in short and, by \"terms\", the whole text. The numbers the platform calculates with are in the bonus engine, found by the code.",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "bonusCode",
+      "type": "text",
+      "required": true,
+      "description": "The key of the bonus in the platform. The site asks the platform for everything live by it."
+    },
+    {
+      "name": "kind",
+      "type": "select",
+      "options": [
+        "deposit-match",
+        "reload",
+        "free-spins",
+        "cashback",
+        "no-deposit"
+      ],
+      "required": true
+    },
+    {
+      "name": "conditions",
+      "type": "text",
+      "required": true,
+      "description": "The conditions in short, shown beside the offer.",
+      "maxLength": 200
+    }
+  ]
+}

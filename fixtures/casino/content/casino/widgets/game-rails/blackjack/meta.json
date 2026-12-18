@@ -1,0 +1,14 @@
+{
+  "type": "GameRail",
+  "order": 10,
+  "fields": {
+    "title": "Blackjack",
+    "layout": "carousel",
+    "source": "most-played"
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/live-blackjack"
+    ]
+  }
+}

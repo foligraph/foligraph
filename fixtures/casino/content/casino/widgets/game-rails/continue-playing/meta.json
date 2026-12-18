@@ -1,0 +1,16 @@
+{
+  "type": "GameRail",
+  "order": 1,
+  "fields": {
+    "title": "Continue playing",
+    "layout": "carousel",
+    "source": "recently-played",
+    "maxItems": 12
+  },
+  "relations": {
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "Tournament",
+  "order": 4,
+  "fields": {
+    "title": "Spring spin race",
+    "image": "a0fa722e202286af9abe0352acac89a5b48470584e525014a1d51c19214b995a.svg",
+    "tournamentId": "spring-spin-race-2027",
+    "startsAt": "2027-04-01T10:00:00Z",
+    "endsAt": "2027-04-14T22:00:00Z",
+    "prizes": "€5,000 shared by the first 50 places",
+    "scoring": "highest-win-multiplier"
+  },
+  "relations": {
+    "eligibleGames": [
+      "casino/games/slots/frost-fortune",
+      "casino/games/slots/deep-harbour",
+      "casino/games/slots/lantern-festival"
+    ],
+    "terms": [
+      "casino/promotions/tournament-terms"
+    ]
+  }
+}

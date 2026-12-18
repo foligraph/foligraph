@@ -1,0 +1,14 @@
+{
+  "type": "Section",
+  "order": 2,
+  "fields": {
+    "title": "Tables"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/roulette",
+      "casino/widgets/game-rails/blackjack",
+      "casino/widgets/game-rails/all-live-tables"
+    ]
+  }
+}

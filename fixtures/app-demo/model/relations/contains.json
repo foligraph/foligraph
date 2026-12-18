@@ -1,0 +1,97 @@
+{
+  "name": "contains",
+  "label": "Contains",
+  "inverseLabel": "Belongs to",
+  "description": "The folder tree: an entry holds its child entries as subfolders.",
+  "kind": "containment",
+  "many": true,
+  "allow": [
+    {
+      "from": [
+        "App"
+      ],
+      "to": [
+        "Folder"
+      ]
+    },
+    {
+      "from": [
+        "Block",
+        "Card",
+        "Column",
+        "Section",
+        "Tab"
+      ],
+      "to": [
+        "@widgets"
+      ]
+    },
+    {
+      "from": [
+        "Columns"
+      ],
+      "to": [
+        "Column"
+      ]
+    },
+    {
+      "from": [
+        "Folder"
+      ],
+      "to": [
+        "*"
+      ]
+    },
+    {
+      "from": [
+        "Hero"
+      ],
+      "to": [
+        "Button"
+      ]
+    },
+    {
+      "from": [
+        "Layout"
+      ],
+      "to": [
+        "Region"
+      ]
+    },
+    {
+      "from": [
+        "Menu",
+        "MenuItem"
+      ],
+      "to": [
+        "MenuItem"
+      ]
+    },
+    {
+      "from": [
+        "Page"
+      ],
+      "to": [
+        "Section",
+        "Page"
+      ]
+    },
+    {
+      "from": [
+        "Region"
+      ],
+      "to": [
+        "@widgets",
+        "Slot"
+      ]
+    },
+    {
+      "from": [
+        "Tabs"
+      ],
+      "to": [
+        "Tab"
+      ]
+    }
+  ]
+}

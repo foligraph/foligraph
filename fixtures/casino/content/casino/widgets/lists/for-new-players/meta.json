@@ -1,0 +1,17 @@
+{
+  "type": "PromotionList",
+  "order": 4,
+  "fields": {
+    "title": "For new players",
+    "layout": "cards"
+  },
+  "relations": {
+    "lists": [
+      "casino/promotions/welcome-offer"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players"
+    ]
+  }
+}

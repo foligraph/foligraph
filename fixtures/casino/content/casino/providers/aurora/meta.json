@@ -1,0 +1,10 @@
+{
+  "type": "GameProvider",
+  "order": 1,
+  "fields": {
+    "name": "Aurora Reels Studio",
+    "website": "https://aurora.example",
+    "founded": 2011,
+    "logo": "49d8a953732fea51b12f6fb0b943958ec504385b77b0883e30c0c57d1bb8ca3e.svg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Game",
+  "label": "Game",
+  "description": "What every game has: its words, its picture and its key. Each kind of game extends it.",
+  "group": "games",
+  "abstract": true,
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "slug",
+      "type": "text",
+      "required": true,
+      "role": "slug"
+    },
+    {
+      "name": "gameId",
+      "type": "text",
+      "required": true,
+      "description": "The key of the game in the platform. The site asks the platform for everything live by it."
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "description": "One line for the game's tile and for search engines.",
+      "maxLength": 140
+    },
+    {
+      "name": "thumbnail",
+      "type": "asset"
+    }
+  ]
+}

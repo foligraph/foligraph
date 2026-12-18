@@ -1,0 +1,13 @@
+{
+  "type": "JackpotTicker",
+  "order": 2,
+  "fields": {
+    "title": "Jackpots now"
+  },
+  "relations": {
+    "lists": [
+      "casino/jackpots/northern-lights",
+      "casino/jackpots/daily-drop"
+    ]
+  }
+}

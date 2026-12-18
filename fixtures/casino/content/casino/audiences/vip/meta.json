@@ -1,0 +1,9 @@
+{
+  "type": "Audience",
+  "order": 4,
+  "fields": {
+    "title": "VIP members",
+    "rule": "vip",
+    "marketingAllowed": true
+  }
+}

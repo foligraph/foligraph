@@ -1,0 +1,19 @@
+{
+  "type": "PromotionList",
+  "order": 5,
+  "fields": {
+    "title": "For you",
+    "layout": "cards"
+  },
+  "relations": {
+    "lists": [
+      "casino/promotions/weekend-cashback",
+      "casino/promotions/winter-reload",
+      "casino/promotions/spring-spin-race"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

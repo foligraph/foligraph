@@ -1,0 +1,27 @@
+{
+  "name": "foligraph",
+  "private": true,
+  "description": "Open-source, git-based headless CMS: content in git, lifecycle through branches and review requests, denormalized views on a static server.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" run build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r run typecheck",
+    "size": "pnpm --filter @foligraph/sdk run size",
+    "demo": "node scripts/demo.mjs",
+    "website": "pnpm --filter @foligraph/website dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "lighthouse": "^13.9.0",
+    "typescript": "^5.7.2",
+    "vite": "^8",
+    "vitest": "^5.1.2"
+  }
+}

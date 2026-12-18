@@ -1,0 +1,1179 @@
+{
+  "implements": [
+    { "element": "f28f8398-da0e-4467-ae19-dd545ce0d2ee", "name": "Foligraph", "paths": ["packages", "apps", "templates"] },
+    { "element": "814f9a5c-ed1f-4190-8c5b-72393a186b10", "name": "Core Package", "paths": ["packages/core"] },
+    { "element": "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3", "name": "CLI", "paths": ["packages/cli", "templates"] },
+    { "element": "309dad25-ab42-4635-bf62-d5daf5515ec5", "name": "Client SDK", "paths": ["packages/sdk"] },
+    { "element": "57e1e9d8-5b12-4f33-9292-01fdd996298f", "name": "Studio Helper", "paths": ["packages/studio-helper"] },
+    { "element": "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a", "name": "MCP Server", "paths": ["packages/mcp-server"] },
+    { "element": "61267752-aabe-4f7e-bb35-9d23efd08249", "name": "Studio", "paths": ["apps/studio"] },
+    { "element": "04220e6a-c870-48e2-ad78-4c5a63f489b6", "name": "Content Repository", "paths": ["fixtures/app-demo", "fixtures/acme-content"] }
+  ],
+  "verifies": [
+    { "element": "f472923c-3d78-44f3-8351-a1a6de9f1d35", "name": "Pages and subpages as folders", "tests": [
+      "packages/core/test/core.test.ts › content folder format › reads pages and subpages as folders with index.md and meta.json"
+    ] },
+    { "element": "78222892-5f2d-41fb-ae70-ef335df3b13f", "name": "Entry kept once in graph", "tests": [
+      "packages/core/test/core.test.ts › content folder format › keeps an entry once in the graph: changing an author changes only its meta.json"
+    ] },
+    { "element": "357a3189-9d58-4cb0-84ad-a88cc84945de", "name": "Broken link blocks merge", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › reports a broken link with the entry, the field and the missing entry",
+      "packages/cli/test/cli.test.ts › foligraph publish › refuses to publish content that fails its checks"
+    ] },
+    { "element": "2a00e378-0137-4a34-8655-486b2a3c0939", "name": "Invalid metamodel rejected", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › rejects a metamodel field with an unknown data type at the path of the field"
+    ] },
+    { "element": "00a74011-fe7c-4c39-a14d-5ecc4430286a", "name": "View definition accepted", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › accepts a view definition and rejects one naming an unknown field"
+    ] },
+    { "element": "50befe6a-c46b-4c37-9aba-ebe7199c844c", "name": "View with unknown field", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › accepts a view definition and rejects one naming an unknown field"
+    ] },
+    { "element": "ecbd3a84-b7f6-4bf5-b418-cd4cfd9d38b1", "name": "Unmigrated content blocks merge", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › reports a field the content type does not define (unmigrated content)"
+    ] },
+    { "element": "e06c4a21-6c27-4450-bc64-c7d9895cdabc", "name": "Committed binary rejected", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › rejects a committed binary file",
+      "packages/cli/test/cli.test.ts › foligraph check › fails on a committed binary and names it"
+    ] },
+    { "element": "3ce0bc11-a91b-4ec5-99b6-c556f872beb2", "name": "Whole tree in one view", "tests": [
+      "packages/core/test/core.test.ts › view resolution › holds the whole tree in one view and embeds the author the relation points at, with the edge's properties"
+    ] },
+    { "element": "80dbe0e5-1928-411e-9bef-a809243b37ad", "name": "Full, summary, list variants", "tests": [
+      "packages/core/test/core.test.ts › view resolution › builds one file per variant and one fragment per child subtree"
+    ] },
+    { "element": "e31bf025-cb15-44d3-a47d-a3d6640b0629", "name": "Fragments by subtree", "tests": [
+      "packages/core/test/core.test.ts › view resolution › builds one file per variant and one fragment per child subtree"
+    ] },
+    { "element": "c2a0431c-bacc-45c2-b395-6c29b4b1f867", "name": "Fragments by depth and fields", "tests": [
+      "packages/core/test/core.test.ts › view resolution › fragments by field groups with a structure fragment",
+      "packages/core/test/core.test.ts › view resolution › splits a tree into one fragment per depth level"
+    ] },
+    { "element": "d8282ea1-e522-4697-84bc-5ebf1a41b89d", "name": "Incremental publish in 1 minute", "tests": [
+      "packages/core/test/core.test.ts › incremental publication › rebuilds only the views whose projection includes the changed entry",
+      "packages/cli/test/cli.test.ts › foligraph publish › publishes main and then only the views a change affects",
+      "packages/core/test/core.test.ts › incremental publication › plans the publication of a merge on 10,000 entries within 1 minute, rebuilding only the views that read the changed entry"
+    ] },
+    { "element": "9cab273f-e562-409f-ba57-c76ef5279287", "name": "Renamed field migrated", "tests": [
+      "packages/core/test/core.test.ts › migration on metamodel change › proposes renaming a renamed field in every affected entry and applies it"
+    ] },
+    { "element": "a050d9a5-8015-4925-b732-c715fe3cbc20", "name": "SDK reads variant in 1 request", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › reads a variant in 1 request once the pointer is known"
+    ] },
+    { "element": "7dbb740a-8b32-4bef-8e0c-90276514522c", "name": "Read without an API", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › reads the whole tree of a view, with the entries its relations point at embedded"
+    ] },
+    { "element": "18bc47c0-2d32-4184-bf39-cf840ac55b27", "name": "Content delivered as data", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › reads the whole tree of a view, with the entries its relations point at embedded"
+    ] },
+    { "element": "a0ea58cf-60c6-4cae-ab67-a6c38d2ba49c", "name": "SDK fetches chosen fragments", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › fetches the manifest and only the chosen fragments: 1 + N requests"
+    ] },
+    { "element": "eb06516e-9a92-4457-a5f5-c0d6dadf61ca", "name": "Missing view not found", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › returns a typed not-found error for a missing view and no partial tree"
+    ] },
+    { "element": "8971fd82-167b-4a7d-9774-7c899b41ba58", "name": "Missing fragment not found", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › returns a typed not-found error naming a fragment the server lost"
+    ] },
+    { "element": "e86dd78c-1a2d-417e-aea5-fe5007c75076", "name": "SDK retries and caches", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › retries a 503 and answers a second read from its cache"
+    ] },
+    { "element": "2b8290d6-e938-44bf-b00c-ee182b718fb6", "name": "Live preview of a branch", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › reads a preview prefix instead of main",
+      "packages/cli/test/cli.test.ts › foligraph publish › makes no preview when live preview is disabled, and one under preview/<change> when enabled"
+    ] },
+    { "element": "5d59c348-4bbd-42b6-baee-797217c395a1", "name": "No preview when disabled", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › makes no preview when live preview is disabled, and one under preview/<change> when enabled"
+    ] },
+    { "element": "893763fa-5bf4-4f60-b098-205f4cef93ed", "name": "Merge publishes views", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › publishes main and then only the views a change affects"
+    ] },
+    { "element": "4b363873-9fcd-446b-8976-1b9c6ceb7290", "name": "Views land on S3", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › publishes main and then only the views a change affects"
+    ] },
+    { "element": "31f36709-1bde-466f-94ff-cfd079db18f3", "name": "Publication switched atomically", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › keeps the previous Publication active when the upload fails halfway"
+    ] },
+    { "element": "eb8ef914-adc2-4a73-8c70-278168e67389", "name": "Failed upload keeps old content", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › keeps the previous Publication active when the upload fails halfway"
+    ] },
+    { "element": "96c93e1b-7957-4d00-bc1f-314d9a429185", "name": "Client types regenerated", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph types › generates the type of a content type added to the metamodel"
+    ] },
+    { "element": "a40187fa-3846-4c3f-9b92-658a54586eb0", "name": "Orphaned asset deleted", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph assets gc › deletes an orphaned asset past the grace period and keeps referenced or fresh ones"
+    ] },
+    { "element": "80d1f181-237e-4ca8-8969-9c3e4edaab12", "name": "Referenced or fresh asset kept", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph assets gc › deletes an orphaned asset past the grace period and keeps referenced or fresh ones"
+    ] },
+    { "element": "757448e7-e619-42b7-8aa8-3f19b8aa8a98", "name": "Checks run on Review Request", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph check › passes on valid content"
+    ] },
+    { "element": "e15a440b-e94b-4668-a255-db298da22f42", "name": "SDK request count", "tests": [
+      "packages/sdk/test/sdk.test.ts › SDK › reads a variant in 1 request once the pointer is known",
+      "packages/sdk/test/sdk.test.ts › SDK › fetches the manifest and only the chosen fragments: 1 + N requests"
+    ] },
+    { "element": "17336a1b-3510-4d49-b18e-ee2adf52956f", "name": "Incremental build scope", "tests": [
+      "packages/core/test/core.test.ts › incremental publication › rebuilds only the views whose projection includes the changed entry"
+    ] },
+    { "element": "94fd5dd1-2ab9-4b7e-99e9-2f3429b5de7f", "name": "No binaries in git", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph check › fails on a committed binary and names it"
+    ] },
+    { "element": "1d9224ce-44d7-42ad-9bb9-48b32526552a", "name": "Content folder format", "tests": [
+      "packages/core/test/core.test.ts › content folder format › reports a file other than index.md and meta.json in a content folder"
+    ] },
+    { "element": "1e6ec24f-f767-45a7-83e5-b862036e7688", "name": "Published views consistent", "tests": [
+      "packages/core/test/core.test.ts › incremental publication › publishes incrementally exactly what a full rebuild publishes"
+    ] },
+    { "element": "684db7ac-261d-4209-9d97-ccd6076537bf", "name": "Children listed by order", "tests": [
+      "packages/core/test/core.test.ts › ordered children › orders siblings by \"order\" in meta.json, then by name",
+      "packages/core/test/core.test.ts › ordered children › keeps an entry's order when it is saved without one"
+    ] },
+    { "element": "5a3aeb35-42f3-403c-833b-ada3f60d1f31", "name": "Referenced block embedded whole", "tests": [
+      "packages/core/test/core.test.ts › embedded referenced subtrees (\"referenceChildren\") › embeds only the fields of a referenced entry by default",
+      "packages/core/test/core.test.ts › embedded referenced subtrees (\"referenceChildren\") › embeds the children of referenced entries down to the levels given per relation",
+      "packages/core/test/core.test.ts › embedded referenced subtrees (\"referenceChildren\") › applies a number to every relation and stops at a reference cycle"
+    ] },
+    { "element": "4ec8116f-6f35-43fa-81bf-ebdb9acb704e", "name": "Pricing page composed", "tests": [
+      "packages/core/test/core.test.ts › composable app demo › passes the check and composes a page from its layout, sections, nested widgets and blocks"
+    ] },
+    { "element": "0da8ef94-2154-4a2e-8ba3-d97e076edd7e", "name": "Subpage moved with its links", "tests": [
+      "packages/core/test/core.test.ts › structural edits from the diagrams › refuses a move the new parent's type does not allow and a move into itself",
+      "packages/core/test/core.test.ts › structural edits from the diagrams › renumbers siblings in the order given, writing only what changed",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › an entry kept under another name: leaves the content valid, and is undone to the letter"
+    ] },
+    { "element": "2cb086f6-47be-4860-8d12-ada04cc98c0b", "name": "Widgets allowed as a group", "tests": [
+      "packages/core/test/core.test.ts › groups of content types › reports a child of a type outside the group and a group no type belongs to"
+    ] },
+    { "element": "f9b0f60f-d30e-449e-aafb-81688178fe49", "name": "Screens share one visual system", "tests": [
+      "apps/studio/test/ui.test.ts"
+    ] },
+    { "element": "fb100b56-34c1-47aa-9736-b15a1e7a114d", "name": "Relation types checked", "tests": [
+      "packages/core/test/relations.test.ts › relation types and edges › checks the relation types: one containment, names and inverses unique, known types"
+    ] },
+    { "element": "e1448da2-1f23-4294-8ccf-8a36dbe84788", "name": "Edges in meta.json", "tests": [
+      "packages/core/test/relations.test.ts › relation types and edges › checks the edges of an entry against the relation types",
+      "packages/core/test/relations.test.ts › relation types and edges › follows a relation backwards by its inverse name, with the edges' properties",
+      "packages/core/test/relations.test.ts › relation types and edges › sets and removes an entry's edges, keeps them when the entry is saved, and finds them from the target",
+      "packages/core/test/relations.test.ts › relation types and edges › gives the target paths of a relation the view does not follow but names among its fields",
+      "packages/studio-helper/test/git.test.ts › GitService › merges edges relation by relation: different relations without asking, the same one as a conflict"
+    ] },
+    { "element": "828714e2-1625-41f0-9a7e-724704ba3c9a", "name": "Containment as a relation", "tests": [
+      "packages/core/test/steps.test.ts › views as steps with rules › follows parts as deep as they go and other relations from them, and counts each entry once a step",
+      "packages/core/test/core.test.ts › ordered children › orders siblings by \"order\" in meta.json, then by name"
+    ] },
+    { "element": "14880f3d-a332-4fe0-a4ec-27b386f095a8", "name": "Old format migrated", "tests": [
+      "packages/core/test/relations.test.ts › relation migration (foligraph migrate relations) › reports the old format, then makes relation types, the containment and edges of it, and the check passes",
+      "packages/core/test/relations.test.ts › relation types and edges › proposes renaming a removed relation to an added one, and moves the edges"
+    ] },
+    { "element": "cf80114b-937c-4b18-98b7-e10a536dd4e8", "name": "Casino example checks", "tests": [
+      "packages/core/test/casino.test.ts"
+    ] },
+    { "element": "9947ba4c-a0ac-4a05-9b15-1f69448fa254", "name": "No reference fields left", "tests": [
+      "packages/core/test/relations.test.ts › relation migration (foligraph migrate relations) › reports the old format, then makes relation types, the containment and edges of it, and the check passes",
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › passes the check: its types in ten groups, no findings"
+    ] },
+    { "element": "fd87493e-4617-4fe5-8de0-ac5f32110d3c", "name": "Section made in its place", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › puts a new part where it was asked for, and a moved entry is followed by its links",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a new section in a page: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › links an entry once"
+    ] },
+    { "element": "c724e68f-d2e8-4311-add4-f58d8a4fbc29", "name": "Section taken out of the lobby", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a link taken out: leaves the content valid, and is undone to the letter"
+    ] },
+    { "element": "9f0f0880-646d-4da7-a4ef-12b71915c4c8", "name": "Lobby in its layout", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › composes the frame once: the header and the footer with their menus, shared by the layouts",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has the lobby in its casino, with its sections in their order and its layout"
+    ] },
+    { "element": "e44e646e-5d47-44a0-8c14-363c6446c7f1", "name": "Offers hidden on a break", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › shows nothing that promotes play to players on a break"
+    ] },
+    { "element": "e4f9671f-c825-423c-be0e-c73b2f20b6d7", "name": "Jackpot without an amount", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › keeps no live data: a key to the platform in place of amounts, stakes, rankings and limits"
+    ] },
+    { "element": "7c0679cc-71ab-467b-a5f1-6b3b3059eb7b", "name": "No live data in the example", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › keeps no live data: a key to the platform in place of amounts, stakes, rankings and limits"
+    ] },
+    { "element": "402c8369-ddb7-4f46-92fb-d13dda585462", "name": "Bonus without numbers", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › keeps a bonus as text and a code: its conditions beside the offer, its terms, and no numbers"
+    ] },
+    { "element": "83aea974-abe5-4ec4-8f66-e3d53d798c5f", "name": "Section not for everyone", "tests": [
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › says in words who sees an entry"
+    ] },
+    { "element": "644b4e05-d3e7-4839-82e7-b29b7267e5e4", "name": "Games with their pictures", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › holds its pictures as drawings in its folder, each named by the hash of its content, all of them used"
+    ] },
+    { "element": "7a260842-83c6-4da0-8fbd-a58133cc60ee", "name": "Asset read by its key only", "tests": [
+      "packages/studio-helper/test/server.test.ts › Studio helper server › serves a stored picture by its key only, with the token, and never lets a script in it run"
+    ] },
+    { "element": "96d294f8-6248-4009-83f5-a8594d9eb54e", "name": "Only English in the settings", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › names one language, the one its content is written in"
+    ] },
+    { "element": "7457bdce-93ab-4543-bc85-6a842f73a7c1", "name": "Folder store stays safe", "tests": [
+      "packages/studio-helper/test/assets.test.ts › asset store: reading and folders › refuses a key that is no content hash, and a file that is not what its name says",
+      "packages/studio-helper/test/assets.test.ts › asset store: reading and folders › takes no binary file into a folder of the repository; one outside it takes any"
+    ] },
+    { "element": "30df81e6-0213-43a7-a615-ee911bbee5b2", "name": "No known condition names", "tests": [
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › limits an entry by nothing else"
+    ] },
+    { "element": "c1208b1a-cd9a-4983-babf-44b03ed947de", "name": "Game rail is a widget", "tests": [
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › let a type be used wherever its parent may be",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › check the fields an entry has from its parents",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › keep an abstract type without entries of its own",
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › goes from a site down to a widget: site, page, layout, section, section in a section, widget"
+    ] },
+    { "element": "7f5119b3-aca9-48f9-afde-a42edde1af0b", "name": "Help page in two sites", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › is a graph: the help page is in two sites, a layout in several pages",
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › is a site with extras for a casino"
+    ] },
+    { "element": "511e441e-8b41-4bfc-963f-4462b206c62c", "name": "Section inside itself", "tests": [
+      "packages/core/test/hierarchy.test.ts › entries composed of parts › report an entry that is a part of itself",
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › does not offer a whole as a part of its own part"
+    ] },
+    { "element": "30cd6fd0-4611-4a4c-bb3b-ce4f92d52fa2", "name": "Lobby nested in its site", "tests": [
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has the lobby in its casino, with its sections in their order and its layout",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has a place for every entry and every type of casino",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has a place for every entry and every type of app-demo",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has a place for every entry and every type of acme-content",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › draws each box in its own, beside the others, and large enough to read (1400 × 900)",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › draws each box in its own, beside the others, and large enough to read (900 × 600)",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › draws each box in its own, beside the others, and large enough to read (340 × 600)"
+    ] },
+    { "element": "dd07ba7c-23a3-44a7-894e-fa657639ab88", "name": "Subtypes fit where their parent does", "tests": [
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › check the fields an entry has from its parents",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › give a view of a type the entries of the types that extend it, and rebuild it when one changes",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › let a type be used wherever its parent may be",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › propose a migration for the entries of every type a changed parent has",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › report an unknown parent, a circle and a field defined twice",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a new kind of widget: leaves the content valid, and is undone to the letter",
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › give a type the fields and the relations of its parent"
+    ] },
+    { "element": "ffd917eb-ba54-435f-8c3f-42d0043f8077", "name": "Parts form no circle", "tests": [
+      "packages/core/test/hierarchy.test.ts › entries composed of parts › report an entry that is a part of itself",
+      "packages/core/test/hierarchy.test.ts › entries composed of parts › keep a shared part once and give it in each whole, with its text"
+    ] },
+    { "element": "3ebf7646-766a-4486-89ff-4d1ec45e78a6", "tests": [
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › begins with what the sites are, and ends at anything",
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › shows everything a node is tied to once, with what it may still be given",
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › walks the metamodel the same way"
+    ] },
+    { "element": "2a57271f-c715-4902-864b-9ca7d901337c", "tests": [
+      "apps/studio/test/studio.test.ts › addresses › come back to the same place",
+      "apps/studio/test/studio.test.ts › addresses › do not open what does not belong together",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has the lobby in its casino, with its sections in their order and its layout",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › nests a view by its steps",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › gives what a deep step leaves out to the box around it",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has types in what they are parts of, and kinds in what they are kinds of"
+    ] },
+    { "element": "892ac065-138c-4918-959d-365c277cc8a1", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a game deleted with the links to it: leaves the content valid, and is undone to the letter"
+    ] },
+    { "element": "3920d2f3-f693-48c9-8d47-90d3f17a747b", "tests": [
+      "packages/core/test/steps.test.ts › views as steps with rules › keeps the entries that pass every rule: on a field, a type, a relation either way, and turned round",
+      "packages/core/test/steps.test.ts › views as steps with rules › follows parts as deep as they go and other relations from them, and counts each entry once a step",
+      "packages/core/test/steps.test.ts › views as steps with rules › rebuilds a view when an entry its rules left out changes",
+      "packages/core/test/steps.test.ts › views as steps with rules › reports unknown names, a rule on a missing entry, a relation followed twice and the two formats mixed",
+      "packages/core/test/steps.test.ts › the casino views › holds only what its rules keep: the games of one market, the offers for new players"
+    ] },
+    { "element": "6bb3a858-db1b-4aa0-b28c-97ab69d1bc26", "tests": [
+      "apps/studio/test/studio.test.ts › a view as a recipe › offers only rules some of the entries pass, and says how many each keeps",
+      "apps/studio/test/studio.test.ts › a view as a recipe › offers only steps that lead somewhere, and takes one out with what follows it",
+      "apps/studio/test/studio.test.ts › a view as a recipe › turns a rule round, and reads it out"
+    ] },
+    { "element": "8f0e03f7-ec12-4c26-b232-bb6d226cfe48", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a value: leaves the content valid, and is undone to the letter"
+    ] },
+    { "element": "90cf521f-3585-43ae-9426-f51aa422036f", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a view: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › a view as a recipe › gives a view a free file name from its title"
+    ] },
+    { "element": "8fd7e2e6-20c3-4174-a120-879c78af3d85", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a field: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a link to a new type: leaves the content valid, and is undone to the letter"
+    ] },
+    { "element": "93126133-2a3f-41b0-91a2-0c67f7a03d8a", "tests": [
+      "packages/core/test/steps.test.ts › views as steps with rules › says a view of the older format in steps that reach the same entries",
+      "packages/core/test/steps.test.ts › views as steps with rules › rebuilds a view when an entry its rules left out changes",
+      "apps/studio/test/studio.test.ts › a view as a recipe › shows a view of the older format in steps that reach the same"
+    ] },
+    { "element": "7d069f90-592f-47d6-a33d-d65d86f461aa", "name": "Every node can be reached", "tests": [
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › begins with what the sites are, and ends at anything",
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › reads acme-content, which knows no composition of its own kind",
+      "apps/studio/test/studio.test.ts › the graph the Studio walks › reads app-demo, which knows no composition of its own kind",
+      "apps/studio/test/workbench.test.ts › where things are › has every entry of every example in the list on the left, box by box, and opens it in a document that holds it"
+    ] },
+    { "element": "014bc320-94a0-4858-8241-2bbb588952d5", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a field: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a game deleted with the links to it: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a link taken out: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a link to a new type: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a new kind of widget: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a new section in a page: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a value: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › a view: leaves the content valid, and is undone to the letter",
+      "apps/studio/test/studio.test.ts › edits, and taking them back › an entry kept under another name: leaves the content valid, and is undone to the letter"
+    ] },
+    { "element": "797c8976-dd9a-4bdc-83de-c5d1d7c9fc5d", "name": "Title under another name", "tests": [
+      "packages/core/test/roles.test.ts › what a field is to its entry › is said by its role, not by its name, and taken over by the types that extend it",
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › names an entry by the field with the role, whatever it is called",
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › fills a new entry by the roles, and makes up nothing"
+    ] },
+    { "element": "5d611687-658f-4054-bc83-2bd55385efa1", "name": "Two titles refused", "tests": [
+      "packages/core/test/roles.test.ts › what a field is to its entry › is one text, once in a type and those it extends",
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › gives a role to one field of a type"
+    ] },
+    { "element": "037f668a-0668-4e95-87ab-53e2b04ae642", "name": "No look in the metamodel", "tests": [
+      "packages/core/test/roles.test.ts › a headless metamodel › has no word for how content looks"
+    ] },
+    { "element": "c30f9b02-df82-4219-987e-dc89a1c035f2", "name": "Names and looks not guessed", "tests": [
+      "packages/core/test/roles.test.ts › what a field is to its entry › is said by its role, not by its name, and taken over by the types that extend it",
+      "packages/core/test/roles.test.ts › a headless metamodel › has no word for how content looks",
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › names an entry by the field with the role, whatever it is called",
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › fills a new entry by the roles, and makes up nothing",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › guesses no arrangement: without the marks parts stand under each other, the layout as the last of them"
+    ] },
+    { "element": "8091d88f-6977-4972-b6e9-a004274ccf6b", "name": "Lobby arranged as its page", "tests": [
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › arranges a page as its parts stand: under each other, and side by side where the metamodel says so",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › puts a page in its layout where folders say what is in what, and what it does not say is left as it is",
+      "packages/core/test/roles.test.ts › where parts stand › is said by a type, and taken over by the types that extend it",
+      "packages/core/test/roles.test.ts › where parts stand › is one of two words",
+      "apps/studio/test/studio.test.ts › what the metamodel says of its fields › says once how parts stand"
+    ] },
+    { "element": "fb2685b9-ce8f-4e0a-9d68-7e12b942fc9d", "name": "Types without arrangement", "tests": [
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › guesses no arrangement: without the marks parts stand under each other, the layout as the last of them"
+    ] },
+    { "element": "e2bd6b4a-8b9a-46be-a123-a3906606c1c7", "name": "Panels folded and resized", "tests": [
+      "apps/studio/test/workbench.test.ts › the parts around the document › fold, are resized within their limits, and are found again as they were left",
+      "apps/studio/test/workbench.test.ts › the parts around the document › fold away when dragged far in, and come back as wide as they were"
+    ] },
+    { "element": "9451eead-c220-418e-80a9-304111f8090d", "name": "Section chosen on the left", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › opens the page of a section chosen on the left, with the section chosen, and the address brings both back"
+    ] },
+    { "element": "83333724-a53b-45b9-8a35-f5eba394d2fc", "name": "One section open", "tests": [
+      "apps/studio/test/workbench.test.ts › the details › have one section open, the same one for the next entry that has it"
+    ] },
+    { "element": "17108206-a0c7-4578-9451-1636a8857a8c", "name": "Filter of a view on the right", "tests": [
+      "apps/studio/test/workbench.test.ts › the details › of a view begin with its filter, and the list on the left has only names and counts"
+    ] },
+    { "element": "a094bca9-af4b-448a-8613-9b5c13b07a90", "name": "Reel shows its games", "tests": [
+      "apps/studio/test/workbench.test.ts › what a box with nothing in it shows › is the pictures of what it points at, else their names, with no type known by name"
+    ] },
+    { "element": "2d97e7f7-2011-49ed-afd8-9fb70c16b328", "name": "Casino as a graph", "tests": [
+      "apps/studio/test/workbench.test.ts › a typical graph › has every entry once, one line between any two that are tied, and no node over another, its name with it",
+      "apps/studio/test/workbench.test.ts › a typical graph › keeps a node where it was dragged, also when it is seen again, until it is arranged again",
+      "apps/studio/test/workbench.test.ts › a typical graph › draws no more than can be laid out, the most tied first, and says how many are left out"
+    ] },
+    { "element": "301dca9e-ab2e-47a1-88be-da5d0e6022a7", "name": "View and page as graphs", "tests": [
+      "apps/studio/test/workbench.test.ts › a typical graph › of a view holds what the view comes to and nothing else; of a page also what it is tied to"
+    ] },
+    { "element": "536cf2f9-bcb4-496b-95be-3ae6f52aedcc", "name": "Graph library in one file", "tests": [
+      "apps/studio/test/workbench.test.ts › a typical graph › knows WebCola in one file, at one version, and loads it when a graph is first seen"
+    ] },
+    { "element": "eb11af1e-586a-4736-9715-c27c54d00a65", "name": "Graph kept everywhere", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › keeps the way of seeing from one document to the next: one for the content and its views, one for the model"
+    ] },
+    { "element": "6d47444b-5682-4cc6-ae59-c83423dd970f", "name": "Change seen as a graph", "tests": [
+      "apps/studio/test/compare.test.ts › two versions as one graph › puts what was removed back where it stood, and keeps the layout a page stands in now",
+      "apps/studio/test/change.test.ts › a change as a document › has an address of its own, for its content and its model, and is seen in the way that was chosen last"
+    ] },
+    { "element": "2a724350-4e2c-46ab-89dd-3b9b162346c3", "name": "Neighbours, then everything", "tests": [
+      "apps/studio/test/compare.test.ts › only what changed › is what changed, what it is tied to and the way to it",
+      "apps/studio/test/compare.test.ts › only what changed › is the same for the model: a new field, a link that went, a type that was removed",
+      "apps/studio/test/change.test.ts › a change as a document › says beside the drawing how much is shown and what the signs mean"
+    ] },
+    { "element": "45f35ab4-36c7-4eb3-86d0-145e50946e7c", "name": "Differences listed and found", "tests": [
+      "apps/studio/test/change.test.ts › the list of what changed › has each entry, type and view with its sign, and the other changes to look at"
+    ] },
+    { "element": "4c606dad-c591-408d-b8ab-f4db77147848", "name": "Was and is, field by field", "tests": [
+      "apps/studio/test/compare.test.ts › what was and what is › tells fields, words, the order of parts and what is said on a link",
+      "apps/studio/test/change.test.ts › the details of a change › say what was and what is, and nothing in them can be edited",
+      "apps/studio/test/change.test.ts › the details of a change › show the order of parts: where each one stood and where it stands"
+    ] },
+    { "element": "67eab9b9-9b9e-4e61-9f89-88adbb10a126", "name": "Another change looked at", "tests": [
+      "packages/studio-helper/test/git.test.ts › Workspace changes › reads another change and where it left main from git, and leaves the working copy alone"
+    ] },
+    { "element": "f41c420b-e0d0-4201-8287-bc5fabf3500d", "name": "Discarded change asked for", "tests": [
+      "packages/studio-helper/test/git.test.ts › Workspace changes › says that a discarded change can no longer be shown",
+      "apps/studio/test/change.test.ts › a change as a document › says what is the matter when there is nothing to draw"
+    ] },
+    { "element": "cff73bbe-5c9a-40e8-9e6c-35cd6fdba358", "name": "Every difference is marked", "tests": [
+      "apps/studio/test/compare.test.ts › two versions as one graph › marks every difference, and counts what no sign tells",
+      "apps/studio/test/change.test.ts › every difference is marked › in each way of seeing, with a colour and with a sign, at both levels",
+      "apps/studio/test/change.test.ts › every difference is marked › in the boxes: wherever it is drawn, or counted by the box that is shut",
+      "apps/studio/test/change.test.ts › every difference is marked › in the graph, also where there are too many to draw them all"
+    ] },
+    { "element": "c4653cbb-c41c-4a3d-8cc2-70b210e0d6ee", "name": "Type moved to another group", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › lists the content by the groups of the model, and a type moved to another group with them"
+    ] },
+    { "element": "86bb0f97-eca9-4ccd-a09e-3fcd9519a727", "name": "Section inside the layout", "tests": [
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has types in what they are parts of, and kinds in what they are kinds of",
+      "apps/studio/test/studio.test.ts › the hierarchy as nested boxes › has the lobby in its casino, with its sections in their order and its layout"
+    ] },
+    { "element": "498bcbb1-d93c-4151-999a-f6b4229c8498", "name": "Layout without page content", "tests": [
+      "packages/core/test/hierarchy.test.ts › content types that extend one another › put the parts of a page into the place its layout has for them, and say where there is none"
+    ] },
+    { "element": "35c5d307-c93a-450c-8878-76d282bbba68", "name": "No section outside layouts", "tests": [
+      "packages/core/test/casino.test.ts › example 2: the site of an online casino as a graph of relation types › has no section outside a layout: those of a page go into the place its layout has for them"
+    ] },
+    { "element": "2b423f92-2117-49b4-bee7-16e2b062c7b6", "name": "Nested casino in groups", "tests": [
+      "apps/studio/test/studio.test.ts › the groups of the model in the nested view › are boxes around what is in nothing else, in the order they have in the lists, each thing once",
+      "apps/studio/test/studio.test.ts › the groups of the model in the nested view › hold in the casino what is not in the site"
+    ] },
+    { "element": "0f80669f-d1f2-4f96-8a33-dde81837ad94", "name": "Section: parts and kinds", "tests": [
+      "apps/studio/test/studio.test.ts › the kinds of a type in the nested view › have a field of their own in its box, apart from its parts"
+    ] },
+    { "element": "60abb5b6-ffd6-42cb-9c9b-ef58bb592004", "name": "Site contains its pages", "tests": [
+      "apps/studio/test/workbench.test.ts › the names of relations › read \"Contains\" from the site to its lobby and \"Part of\" from the lobby back",
+      "apps/studio/test/workbench.test.ts › the names of relations › are said from both ends in every example, and no entry has two of one name"
+    ] },
+    { "element": "e32f9c84-8fdb-48ff-966c-46a20df99e07", "name": "Type read in details", "tests": [
+      "apps/studio/test/workbench.test.ts › a type in the details › is only read there: it is edited on the graph of the model"
+    ] },
+    { "element": "0faa142e-0315-45ef-89f5-657c5903fcb1", "name": "Verb said once", "tests": [
+      "apps/studio/test/chart.test.ts › a type given another › says a verb the type already has once, and tells a second one of that name by where it leads",
+      "apps/studio/test/chart.test.ts › a type given another › calls a link in the words it is given; without them it reads \"Links to\", each one its own"
+    ] },
+    { "element": "8222ab25-4d11-4944-a54c-95afb5e3b2f4", "name": "Nothing covered on graph", "tests": [
+      "apps/studio/test/chart.test.ts › the model as a graph › covers nothing with anything, and leads no line through a card, however it is folded",
+      "apps/studio/test/chart.test.ts › the model as a graph › writes names only where they cover nothing",
+      "apps/studio/test/chart.test.ts › the model as a graph › keeps a card where it is put, and the others make room",
+      "apps/studio/test/chart.test.ts › the model as a graph › is not arranged anew when a type or a relation is added"
+    ] },
+    { "element": "536c5437-f467-42bc-a7d1-048fc44df3cc", "name": "Page and group folded", "tests": [
+      "apps/studio/test/chart.test.ts › the model as a graph › keeps the lines of a folded group at its node, and says how many types are in it",
+      "apps/studio/test/chart.test.ts › the graph of the content folds › holds in an entry what is in it alone; what is shared stays outside",
+      "apps/studio/test/chart.test.ts › the graph of the content folds › keeps the lines of what is folded at the node it is folded into, with how many are in it"
+    ] },
+    { "element": "f172fbc4-55bc-4ef1-9077-05711dad69e4", "name": "First types and relation", "tests": [
+      "apps/studio/test/chart.test.ts › a model begun from nothing › is drawn at every step, whichever relation comes first",
+      "apps/studio/test/workbench.test.ts › where things are › begins with the model when there is no type, and with the content once there is one"
+    ] },
+    { "element": "2219ee08-a491-468e-9db7-2145a05cffda", "name": "Contains and Holds", "tests": [
+      "apps/studio/test/chart.test.ts › a type given another › holds what belongs to it in the one containment, and keeps the parts it may share apart from it"
+    ] },
+    { "element": "9effd71e-5711-4723-8e94-89f101a7069a", "name": "Configuration outside its layout", "tests": [
+      "apps/studio/test/own.test.ts › what belongs to one entry › lives only there when nothing but Holds leads to its type",
+      "apps/studio/test/own.test.ts › what belongs to one entry › leaves a tree of one type, and folders that only file, as they were",
+      "apps/studio/test/own.test.ts › what belongs to one entry › is no part of another entry"
+    ] },
+    { "element": "e63f9e2d-d410-49c8-bbc9-9acab27be129", "name": "Configuration shared and given back", "tests": [
+      "apps/studio/test/own.test.ts › what belongs to one entry › is shared by taking it out: both have it then, and one can go without the other",
+      "apps/studio/test/own.test.ts › where entries are put › is not in the folder of one that would own what is shared",
+      "apps/studio/test/own.test.ts › where entries are put › is not in another entry as long as the model says nothing of it",
+      "apps/studio/test/own.test.ts › where entries are put › follows the model: the first Holds leaves nothing in a folder that may not have it",
+      "apps/studio/test/own.test.ts › where entries are put › follows the model: without Contains, what one entry had goes into it, and what two had is left to the person",
+      "apps/studio/test/own.test.ts › where entries are put › follows the model: what others share does not become the own of the folder it was filed in",
+      "apps/studio/test/own.test.ts › where entries are put › is put right by hand where it was wrong before"
+    ] },
+    { "element": "940908f1-31ac-4ad6-bb65-b68c39cf4a03", "name": "Kind with the same title", "tests": [
+      "apps/studio/test/studio.test.ts › edits, and taking them back › makes a type a kind of one that has the same fields, and a type of its own again"
+    ] },
+    { "element": "8b2908ae-c632-4d61-b6dd-31e666663c02", "name": "Plus on a chosen level", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › can make an entry of every kind of every type",
+      "apps/studio/test/workbench.test.ts › where things are › offers as new only what fits where the person is"
+    ] },
+    { "element": "305107c4-5b49-46e7-a372-7c54329fc390", "name": "Site before shared shelves", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › lists what is built first, then what is shared, and what belongs to one entry only there"
+    ] },
+    { "element": "fc9cf61e-b37a-4b80-a3c8-9c1f377108dd", "name": "Item belongs to menu", "tests": [
+      "apps/studio/test/chart.test.ts › a type given another › holds what belongs to it in the one containment, and keeps the parts it may share apart from it"
+    ] },
+    { "element": "73379d79-736b-479d-9af2-10305cca35e7", "name": "One layout, many sections", "tests": [
+      "apps/studio/test/own.test.ts › how many › is said of two types: where their relation joins others too, they get one of their own, and their links go along"
+    ] },
+    { "element": "f6da0d08-f185-45c7-9f48-945d28387c05", "name": "Site that is full", "tests": [
+      "apps/studio/test/own.test.ts › how many › is said for each pair of Holds, and a full entry gets no more"
+    ] },
+    { "element": "0cf29622-f363-4d9e-be1c-4555790710fe", "name": "Too many or none held", "tests": [
+      "apps/studio/test/own.test.ts › how many › is checked where there are too many or none"
+    ] },
+    { "element": "ae99c075-0dbd-4514-85f0-6fae5a8461d3", "name": "Existing part attached", "tests": [
+      "apps/studio/test/own.test.ts › what exists can be attached › by a link, also what another entry has, and not what is there already"
+    ] },
+    { "element": "bf0b0ed9-d817-4555-a89d-68f4081ef2d1", "name": "Existing own part moved", "tests": [
+      "apps/studio/test/own.test.ts › what exists can be attached › by moving in what lives in one entry only"
+    ] },
+    { "element": "86f7062c-bc7a-4e98-abc9-104037e8a762", "name": "Type made by its role", "tests": [
+      "apps/studio/test/chart.test.ts › a type given another › is told by one of four answers what the other is to it, said once"
+    ] },
+    { "element": "1678ffc9-8757-4a7f-bce8-517677dbaaec", "name": "Sections inside their page", "tests": [
+      "apps/studio/test/workbench.test.ts › a typical graph › has every entry once, one line between any two that are tied, and no node over another, its name with it"
+    ] },
+    { "element": "64fd602e-6d64-474b-a2fc-ec359a37d836", "name": "Prototype is not delivered", "tests": [
+      "packages/core/test/based.test.ts › what applications get › is whole, without what is only a base",
+      "apps/studio/test/based.test.ts › where a base shows › is in no view when it is only a base, and is in one again when it is more"
+    ] },
+    { "element": "e419f7fd-c767-43ec-a11d-72b212ea2330", "name": "Own Header on one page", "tests": [
+      "apps/studio/test/based.test.ts › a page based on another › changes the inside of a section for itself alone: one based on that section stands in its place"
+    ] },
+    { "element": "519cf9b5-0d95-490a-961a-2fda4a19ad9f", "name": "New section of the base", "tests": [
+      "apps/studio/test/based.test.ts › a page based on another › gets a new section of the base at once, and can hide it"
+    ] },
+    { "element": "6a967cea-14dd-44b8-8e80-e5b3362ac951", "name": "Locked part is kept", "tests": [
+      "packages/core/test/based.test.ts › checks of a base › finds what is changed though the base locks it",
+      "apps/studio/test/based.test.ts › what a base locks › cannot be changed, hidden or replaced in what is based on it"
+    ] },
+    { "element": "1ed158a7-baef-463a-982d-3b3226b744dd", "name": "Late lock asks first", "tests": [
+      "apps/studio/test/based.test.ts › what a base locks › asks first where it was changed already"
+    ] },
+    { "element": "8228a736-54b9-4300-a6c2-66c6e1869d19", "name": "Only differences are kept", "tests": [
+      "packages/core/test/based.test.ts › an entry based on another › is the same whether it is written from the list or read into it",
+      "packages/core/test/based.test.ts › what applications get › is built again when the base changes, and the same as a full build",
+      "apps/studio/test/based.test.ts › a page based on another › keeps only what differs, whatever is done to it"
+    ] },
+    { "element": "afa3d7b9-b764-4116-a3dc-bf26738ae821", "name": "Prototype taken out of site", "tests": [
+      "apps/studio/test/based.test.ts › a prototype of what lives only in an owner › is taken out of its site, and what is based on it stays there"
+    ] },
+    { "element": "cfca79d1-38e0-48cb-af6a-f568b6e8af6d", "name": "Prototype put in a site", "tests": [
+      "apps/studio/test/based.test.ts › a prototype of what lives only in an owner › goes into a site again when it is one no more",
+      "apps/studio/test/based.test.ts › a prototype of what lives only in an owner › can be made as one, and a page based on it in any site"
+    ] },
+    { "element": "4b1ad0d9-9c54-4434-b528-7fa70b6ab22c", "name": "Second site has the pages", "tests": [
+      "apps/studio/test/based.test.ts › a site based on another › has the pages of that one at once, but not its prototypes, and no files for them",
+      "apps/studio/test/based.test.ts › a site based on another › may have pages of its own, after those",
+      "packages/core/test/held.test.ts › what a base holds › is held by the one based on it too, without files, and without the prototypes",
+      "packages/core/test/held.test.ts › the pages of a site based on another, published › are built again when those they come from change, and the same as in a full build"
+    ] },
+    { "element": "616e9687-8bde-49bf-91f1-3bf3eb6cee4a", "name": "Page changed in one site", "tests": [
+      "apps/studio/test/based.test.ts › a site based on another › keeps only what is changed in its page, and the rest still comes from the other",
+      "packages/mcp-server/test/mcp.test.ts › MCP tools on a working copy › reads, changes and hides what an entry holds because its base does"
+    ] },
+    { "element": "68175176-b4f8-4805-a0ea-b20301fd6c11", "name": "Page hidden in one site", "tests": [
+      "apps/studio/test/based.test.ts › a site based on another › can hide a page, and show it again"
+    ] },
+    { "element": "0a5e7c2d-9202-4957-80c8-aa94870631b8", "name": "Button names its target", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › says what the new thing goes to before it is made"
+    ] },
+    { "element": "2ad92fc0-cb85-41cc-8e8c-ea370f630cd8", "name": "Old link to the map", "tests": [
+      "apps/studio/test/workbench.test.ts › where things are › keeps the way of seeing from one document to the next: one for the content and its views, one for the model"
+    ] },
+    { "element": "e85df89f-5e39-403c-af49-039156df94ad", "name": "Number said with the answer", "tests": [
+      "apps/studio/test/chart.test.ts › a type given another › says how many in the same edit, for these two alone"
+    ] },
+    { "element": "542a47c6-3f6c-48dc-8601-5b4b9586adbc", "name": "Section changed only on the page", "tests": [
+      "apps/studio/test/based.test.ts › a change of what a document has from its base › is told apart from one of its own: a part the page shares with its prototype is the one of the prototype",
+      "apps/studio/test/based.test.ts › a change of what a document has from its base › is made only in the page by a version of its own, and the prototype stays as it was",
+      "apps/studio/test/based.test.ts › a change of what a document has from its base › is the page of the other site, for one that a site holds because its base does, and what is in it"
+    ] },
+    { "element": "f108894c-1a5e-472c-8c2a-c684f5ba79a8", "name": "Prototype deleted with its page kept", "tests": [
+      "apps/studio/test/based.test.ts › a deletion › says first what it does: what goes with it, where it is taken out, and what was based on it",
+      "apps/studio/test/based.test.ts › a deletion › deletes a prototype that pages are based on: they keep all they had from it"
+    ] },
+    { "element": "aee647ef-9e9f-40a2-8b13-ca7e7630f952", "name": "Old configuration still read", "tests": [
+      "packages/core/test/core.test.ts › the configuration file › is read under its name, foligraph.config.json, and under the working name it had before, cms.config.json"
+    ] },
+    { "element": "4016e7c8-1d8c-40dc-b640-6958876e3063", "name": "Six features on the page", "tests": [
+      "apps/website/test/site.test.ts"
+    ] },
+    { "element": "8da6b50d-5bda-444f-b067-30a4dd1206b8", "name": "Views cost and scale shown", "tests": [
+      "apps/website/test/site.test.ts › the website › says more of the views: that they are cheap to serve, scale with the CDN and serve any number of readers"
+    ] },
+    { "element": "006b77b2-8f89-4b46-8111-ec69fea64629", "name": "Optional SDK shown", "tests": [
+      "apps/website/test/site.test.ts › the website › says that the SDK is optional, shows a read without it, and names what it gives"
+    ] },
+    { "element": "2ee59d75-d3ad-45af-9087-eb15640a4de5", "name": "Misspelled view does not compile", "tests": [
+      "packages/sdk/test/types.test.ts"
+    ] },
+    { "element": "6d2beeee-5d4d-4010-bf69-351a9b8536c3", "name": "Change through the API", "tests": [
+      "packages/studio-helper/test/browser-git.test.ts"
+    ] },
+    { "element": "65508a13-d771-4fbc-b3b2-c7eface755fa", "name": "Same merge as the helper", "tests": [
+      "packages/studio-helper/test/browser-git.test.ts"
+    ] },
+    { "element": "06786d4a-77f7-46ce-926d-9cc1c9304c92", "name": "Agent creates entry via MCP", "tests": [
+      "packages/mcp-server/test/mcp.test.ts › MCP tools on a working copy › creates content/home/news with index.md and meta.json (Agent creates entry via MCP)"
+    ] },
+    { "element": "dcc9ae0e-cb6a-4d81-9d47-30d02a03be6f", "name": "Agent submits change via MCP", "tests": [
+      "packages/mcp-server/test/mcp.test.ts › Agent submits change via MCP › starts \"agent-edit\", edits home, commits, pushes and opens a review request to main"
+    ] },
+    { "element": "b6c34213-c5dc-4ea2-8039-04a19afc231c", "name": "Asset kept out of git", "tests": [
+      "packages/studio-helper/test/git.test.ts › Workspace changes › commits an uploaded drawing with the entry that refers to it, when the assets are a folder of the repository",
+      "apps/studio/e2e/studio.spec.ts › views and assets › uploads a picture into the asset folder under the key of its content hash and puts the key in the entry",
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › rejects a committed binary file"
+    ] },
+    { "element": "765e9a76-489a-4c17-8bb4-ef52148cceb6", "name": "Branch deleted after merge", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › merges an approved change: it lands on main and its branch is deleted",
+      "packages/studio-helper/test/review.test.ts › Review requests of changes › submits, discards (and refuses to reopen), reopens a closed one and merges"
+    ] },
+    { "element": "3ed4de88-f173-4dc1-819a-2eae9095d00e", "name": "Campaign groups entries", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › keeps the edits of three entries as commits on one change"
+    ] },
+    { "element": "1d98643b-1562-485d-8095-cd340504335b", "name": "CLI runs in pipeline", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph check › passes on valid content",
+      "packages/cli/test/cli.test.ts › foligraph publish › publishes main and then only the views a change affects"
+    ] },
+    { "element": "afcfc9c2-78ac-4eb2-9fdf-d55a68c3bc36", "name": "Create entry in Studio", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › creates the entry \"news\" of the type Page under \"home\" as a folder with index.md and meta.json"
+    ] },
+    { "element": "1a98f434-78c9-44e2-bc61-d636089652de", "name": "Discard a change", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › discards a change in review: the review request is closed, the branch deleted, and it cannot be reopened",
+      "packages/studio-helper/test/review.test.ts › Review requests of changes › submits, discards (and refuses to reopen), reopens a closed one and merges"
+    ] },
+    { "element": "b9145d13-f3cd-4754-ad87-8152c7ac87d5", "name": "Discarded change stays closed", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › discards a change in review: the review request is closed, the branch deleted, and it cannot be reopened",
+      "packages/studio-helper/test/git.test.ts › Workspace changes › says that a discarded change can no longer be shown"
+    ] },
+    { "element": "86c1b923-12fd-4be9-b83e-8b971e328011", "name": "Draft edit committed", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › writes an edit of \"home\" into content/home/meta.json and commits it on the change through the helper",
+      "packages/studio-helper/test/git.test.ts › GitService › starts a change, commits and pushes it"
+    ] },
+    { "element": "1a279c2b-ee58-4215-beea-4f49c5e69717", "name": "Edit on main", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › on main, the first edit asks for the name of a change and is made on it"
+    ] },
+    { "element": "cf411885-c54b-4e92-ac84-65b5a296cc0a", "name": "Frost Fortune pointed at", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › makes Frost Fortune and what it is tied to stand out under the pointer, and dims the rest"
+    ] },
+    { "element": "edd1df0b-1307-4a1b-86db-0147123b97eb", "name": "Metamodel read from JSON", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the model › offers the content type \"Article\" with the fields \"title\" and \"teaser\" that its JSON file in the repository defines"
+    ] },
+    { "element": "e47f2f7c-bb5a-4355-ab84-4c7ea2007d04", "name": "No login in Studio", "tests": [
+      "packages/studio-helper/test/server.test.ts › Studio helper server › binds loopback only and puts the token in the URL fragment",
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › shows the content tree read from the folders of the working copy"
+    ] },
+    { "element": "0f267975-f7d6-4522-989f-b80e9e6211f9", "name": "Push denied by git hosting", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › says that the git hosting rejected the push of a change it was refused",
+      "packages/studio-helper/test/git.test.ts › GitService › refuses to push main and reports a push the hosting denies with its message"
+    ] },
+    { "element": "1669307f-be4b-4a2a-85dc-7652c7831889", "name": "Reopen a closed change", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › reopens a review request closed in the git hosting while its branch is still there",
+      "packages/studio-helper/test/hosting.test.ts › HostingClient on GitHub › finds the review request of a branch, merges, closes and reopens"
+    ] },
+    { "element": "6441e7f9-10e8-4f3b-8c3c-c1ed7a51a909", "name": "Resolve conflict in Studio", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › shows the conflict on home / title with both values after main changed it, and resolves it",
+      "packages/studio-helper/test/git.test.ts › GitService › turns a conflict on content/home/meta.json into a field conflict and resolves it"
+    ] },
+    { "element": "56962ad8-1909-44f1-9986-110cb582d4db", "name": "Review Request status in Studio", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › shows the approval, the comment and the failed check with the entry and field it concerns",
+      "packages/studio-helper/test/hosting.test.ts › HostingClient on GitHub › maps reviews, comments, checks and missing approvals"
+    ] },
+    { "element": "36b68bf4-5d8f-48ee-ad12-960c974728b6", "name": "Same finding in Studio and CI", "tests": [
+      "packages/core/test/core.test.ts › validation (same findings in Studio, MCP and CI) › reports a broken link with the entry, the field and the missing entry",
+      "packages/mcp-server/test/mcp.test.ts › MCP tools on a working copy › validate reports a broken link with entry and relation",
+      "packages/studio-helper/test/hosting.test.ts › parseCheckFindings › reads findings as JSON or in a fenced block, else nothing"
+    ] },
+    { "element": "ff8af1bd-20b7-4715-9938-5de7ad5bff61", "name": "Saved entry is a commit", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › writes an edit of \"home\" into content/home/meta.json and commits it on the change through the helper",
+      "packages/studio-helper/test/git.test.ts › GitService › starts a change, commits and pushes it"
+    ] },
+    { "element": "78da17e7-3389-41cf-8f47-05f494f9fdfe", "name": "Saved without a button", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › saves an edit without a button: \"1 edit, saved\", a commit named after it, and the main button sends the change for review"
+    ] },
+    { "element": "7a730828-d650-4bbc-9a41-8247321b779e", "name": "SDK within 10 kB", "tests": [
+      "packages/sdk/test/size.test.ts › the SDK as it is released › is at most 10 kB minified and gzipped, with its cache and retry"
+    ] },
+    { "element": "b94bd34f-c9e6-4c71-81f2-e369a355f282", "name": "Start a change", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › writes an edit of \"home\" into content/home/meta.json and commits it on the change through the helper",
+      "packages/studio-helper/test/git.test.ts › GitService › starts a change, commits and pushes it"
+    ] },
+    { "element": "cdadd0a7-8848-4a02-acdb-5e23bb5dd459", "name": "Studio built with Next.js", "tests": [
+      "apps/studio/test/build.test.ts › the Studio as it is built for release › is a React and Next.js application, exported as static files, from TypeScript in strict mode"
+    ] },
+    { "element": "7ea4bef0-dc5b-4db2-a282-dd9b74446ce8", "name": "Studio in browser with helper", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › writes an edit of \"home\" into content/home/meta.json and commits it on the change through the helper",
+      "packages/studio-helper/test/server.test.ts › Studio helper server › serves the Studio with MIME types, .html routes, SPA fallback and no traversal"
+    ] },
+    { "element": "cb214e3c-ee95-4f97-8144-17448500793a", "name": "Studio opens working copy", "tests": [
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › shows the content tree read from the folders of the working copy",
+      "packages/studio-helper/test/server.test.ts › Studio helper server › reads a whole folder tree in one snapshot request"
+    ] },
+    { "element": "c13b6421-c997-4b18-b7b5-868f40d47a2c", "name": "Studio without layout shift", "tests": [
+      "apps/studio/e2e/studio.spec.ts › views and assets › moves nothing on the screen while the details of \"home\" load, in a working copy of 10,000 entries"
+    ] },
+    { "element": "5f9edb32-dbbb-4ede-8ae6-c604c847b3b5", "name": "Submit change for review", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › sends a draft change for review: the branch is pushed and a pull request to main is opened",
+      "packages/studio-helper/test/hosting.test.ts › HostingClient on GitHub › opens a pull request from the change branch to main"
+    ] },
+    { "element": "04042ebb-c971-401b-a79a-d9b5c9f4f2bf", "name": "Submit on GitLab", "tests": [
+      "packages/studio-helper/test/hosting.test.ts › HostingClient on GitLab › opens a merge request and maps approvals, notes and statuses",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the gitlab API › opens the review request, and after the merge main has the change"
+    ] },
+    { "element": "5b27f9e0-061e-4b4b-91c7-5b487b37db9c", "name": "Submit with local credentials", "tests": [
+      "packages/studio-helper/test/hosting.test.ts › findHostingToken › takes the environment first, then the gh / glab CLI",
+      "packages/studio-helper/test/git.test.ts › GitService › starts a change, commits and pushes it"
+    ] },
+    { "element": "ea6d76ca-fbad-415f-a86b-56dc592600ed", "name": "Upload asset in Studio", "tests": [
+      "packages/studio-helper/test/assets.test.ts › AssetUploader › uploads a new asset with its content type",
+      "packages/studio-helper/test/assets.test.ts › AssetUploader › keys an asset by the SHA-256 of its content and its lower-case extension",
+      "apps/studio/e2e/studio.spec.ts › views and assets › uploads a picture into the asset folder under the key of its content hash and puts the key in the entry"
+    ] },
+    { "element": "6685b5f1-d49d-4b17-a17b-70596d4df7fa", "name": "View previewed on branch", "tests": [
+      "apps/studio/e2e/studio.spec.ts › views and assets › shows the view \"home\" of the change \"home-view\" as the denormalized data of that branch"
+    ] },
+    { "element": "00dfb67c-e413-4b52-8c62-56bcb1cc3410", "name": "Merge after approval", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › merges an approved change: it lands on main and its branch is deleted"
+    ] },
+    { "element": "fdf71941-b715-4b3f-a8fc-e6d27da28573", "name": "Merge blocked without approval", "tests": [
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › shows the approval, the comment and the failed check with the entry and field it concerns",
+      "packages/studio-helper/test/hosting.test.ts › HostingClient on GitHub › passes the hosting's refusal on as detail"
+    ] },
+    { "element": "ebbcc100-24e2-46ec-acdc-ab3057db6533", "name": "Check finds no coverage gap", "tests": [
+      "scripts/test/model-coverage.test.ts › the model of Foligraph › has no accepted ADR without a fitness function, and no fitness function or scenario that nothing checks"
+    ] },
+    { "element": "3bd92816-b9d0-4adb-98ad-4c5c14c13d41", "name": "Main only via approved PR", "tests": [
+      "packages/studio-helper/test/git.test.ts › GitService › refuses to push main and reports a push the hosting denies with its message",
+      "apps/studio/e2e/studio.spec.ts › the Studio on a working copy › on main, the first edit asks for the name of a change and is made on it",
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › shows the approval, the comment and the failed check with the entry and field it concerns",
+      "apps/studio/e2e/studio.spec.ts › changes and their review requests › merges an approved change: it lands on main and its branch is deleted"
+    ] },
+    { "element": "12957a49-e6de-4f87-8ebf-a60b6fa2af48", "name": "Outage drill: refused cleanly", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › against a git hosting › refuses a commit while the git hosting is down, changes nothing there and keeps the edits",
+      "packages/studio-helper/test/resilience.test.ts › the helper while the git hosting is down › answers 503 with Retry-After and the code \"hosting-unavailable\"",
+      "packages/cli/test/cli.test.ts › foligraph publish › keeps the previous Publication active when the upload fails halfway"
+    ] },
+    { "element": "b2a7e193-979c-404f-a3fd-ffa04b6fe3a8", "name": "Retries bounded and jittered", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › retries a 503 and succeeds on the first retry",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › gives up after 3 retries against a hosting that always answers 503, waiting a random part of a doubling backoff",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › does not retry a 400: the hosting refused the call itself",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › waits at least as long as a 429 asks with Retry-After",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › refuses at once when Retry-After asks for longer than the deadline leaves, and passes it on",
+      "packages/sdk/test/sdk.test.ts › requests to the static server › waits as long as Retry-After asks before retrying a 429, and stops at 3 retries of a 503"
+    ] },
+    { "element": "638a02e7-f551-4328-9e30-a9c9f7606d39", "name": "Slow calls cut off", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › cuts an attempt off at its timeout of 10 s and ends the whole call within its deadline of 30 s",
+      "packages/sdk/test/sdk.test.ts › requests to the static server › gives a request that does not answer up after its timeout and retries it"
+    ] },
+    { "element": "c02b69b5-cfda-4564-9a15-59ce5df95de2", "name": "Changes made once", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › does not open a pull request twice when the answer to opening it is lost",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › against a git hosting › moves a branch once when the answer to moving it is lost: the ref update is repeated, the commit is not made twice"
+    ] },
+    { "element": "e7fc449a-7fb8-4000-979d-1e561b3c0045", "name": "Slow hosting cut off", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › cuts an attempt off at its timeout of 10 s and ends the whole call within its deadline of 30 s",
+      "packages/sdk/test/sdk.test.ts › requests to the static server › gives a request that does not answer up after its timeout and retries it"
+    ] },
+    { "element": "0f31ec5a-ff7b-483c-8c5d-0af0d074f394", "name": "Review request opened once", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › does not open a pull request twice when the answer to opening it is lost",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › against a git hosting › moves a branch once when the answer to moving it is lost: the ref update is repeated, the commit is not made twice"
+    ] },
+    { "element": "996feb30-a439-47b0-8ac6-fb41136a9c82", "name": "Clean refusal", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › against a git hosting › refuses a commit while the git hosting is down, changes nothing there and keeps the edits",
+      "packages/studio-helper/test/resilience.test.ts › the helper while the git hosting is down › answers 503 with Retry-After and the code \"hosting-unavailable\""
+    ] },
+    { "element": "f3f49de0-71d0-4de3-b8a4-f2e6e9eeda13", "name": "Brief failure absorbed", "tests": [
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › retries a 503 and succeeds on the first retry",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › gives up after 3 retries against a hosting that always answers 503, waiting a random part of a doubling backoff",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › does not retry a 400: the hosting refused the call itself",
+      "packages/studio-helper/test/resilience.test.ts › calls to the git hosting › waits at least as long as a 429 asks with Retry-After",
+      "packages/sdk/test/sdk.test.ts › requests to the static server › waits as long as Retry-After asks before retrying a 429, and stops at 3 retries of a 503"
+    ] },
+    { "element": "0aec65a3-be3f-48f4-a6c3-1d4b9ef465be", "name": "Undeclared dependency found", "tests": [
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reports a package imported without being declared in package.json, naming both packages",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › finds no undeclared dependency, no deep import and no cycle among the packages of this repository"
+    ] },
+    { "element": "630ecc08-5a42-4398-b50d-5a89dafd6b07", "name": "Internal access refused", "tests": [
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reports an import of a file that is not an entry point, and a relative path into another package",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reads the imports of the code, not module names written in strings or comments",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › finds no undeclared dependency, no deep import and no cycle among the packages of this repository"
+    ] },
+    { "element": "4540239e-64b2-431f-a326-8081870e8178", "name": "Cycle refused", "tests": [
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reports a cycle between packages with every package on it, and none once one side is removed",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › finds no undeclared dependency, no deep import and no cycle among the packages of this repository"
+    ] },
+    { "element": "e5d5c9a2-bd58-4fdb-9ba5-1a58646e4cfb", "name": "Only published entry points used", "tests": [
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reports an import of a file that is not an entry point, and a relative path into another package",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › finds no undeclared dependency, no deep import and no cycle among the packages of this repository"
+    ] },
+    { "element": "de3c41f5-c83d-4ca1-95d7-4ba1f03d42b7", "name": "No dependency cycles", "tests": [
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reports a cycle between packages with every package on it, and none once one side is removed",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › finds no undeclared dependency, no deep import and no cycle among the packages of this repository"
+    ] },
+    { "element": "80b19206-a46f-42da-8ab0-fe29db149003", "name": "Only declared dependencies", "tests": [
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › reports a package imported without being declared in package.json, naming both packages",
+      "scripts/test/boundaries.test.ts › the part boundaries (scripts/check-boundaries.mjs) › finds no undeclared dependency, no deep import and no cycle among the packages of this repository"
+    ] },
+    { "element": "c53e7868-a923-4981-ab15-4aaeaf606174", "name": "Concurrent edits merge by field", "tests": [
+      "packages/studio-helper/test/git.test.ts › GitService › merges fields changed on one side each without asking",
+      "packages/studio-helper/test/git.test.ts › GitService › turns a conflict on content/home/meta.json into a field conflict and resolves it",
+      "packages/studio-helper/test/git.test.ts › GitService › merges edges relation by relation: different relations without asking, the same one as a conflict",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the github API › merges main into the change field by field and asks only about the field changed on both sides",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the gitlab API › merges main into the change field by field and asks only about the field changed on both sides"
+    ] },
+    { "element": "e8738b1c-0d68-492b-86cb-728d8d3b00ac", "name": "Second writer gets a conflict", "tests": [
+      "packages/studio-helper/test/git.test.ts › GitService › refuses a push when another editor pushed to the change first, keeping both commits",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the github API › refuses a commit when the branch moved on in the git hosting, and leaves the other commit alone",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the gitlab API › refuses a commit when the branch moved on in the git hosting, and leaves the other commit alone"
+    ] },
+    { "element": "8b245cc4-d957-49ce-939c-ae1dc397beed", "name": "Only publish switches the pointer", "tests": [
+      "scripts/test/runtime-rules.test.ts › who writes Publications › only \"foligraph publish\" switches the pointer of a Publication",
+      "scripts/test/runtime-rules.test.ts › who writes Publications › only the CLI's store and the helper's asset upload talk to S3"
+    ] },
+    { "element": "990f4cf0-152a-4eb6-aa1a-b04ccc7596d6", "name": "Publications of commits only", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › refuses to publish edits that are not committed, and a commit other than the one checked out",
+      "packages/cli/test/cli.test.ts › foligraph publish › keeps the previous Publication active when the upload fails halfway",
+      "packages/cli/test/cli.test.ts › foligraph publish › refuses to publish content that fails its checks"
+    ] },
+    { "element": "92b8488a-9369-4d49-abce-71aaea3c3d6d", "name": "Publication follows commit", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › refuses to publish edits that are not committed, and a commit other than the one checked out",
+      "packages/cli/test/cli.test.ts › foligraph publish › keeps the previous Publication active when the upload fails halfway"
+    ] },
+    { "element": "c031ddd0-b2ff-4bea-8821-9e01f157438e", "name": "Concurrent edits", "tests": [
+      "packages/studio-helper/test/git.test.ts › GitService › refuses a push when another editor pushed to the change first, keeping both commits",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the github API › refuses a commit when the branch moved on in the git hosting, and leaves the other commit alone",
+      "packages/studio-helper/test/browser-git.test.ts › The Studio in the browser through the gitlab API › refuses a commit when the branch moved on in the git hosting, and leaves the other commit alone"
+    ] },
+    { "element": "add7ab1c-3dfc-41a0-8eca-8e54757cbd97", "name": "Coverage under the floor fails", "tests": [
+      "scripts/test/pyramid.test.ts › the coverage floor (vitest.config.ts, coverage.thresholds) › fails a run whose tests leave the code under the floor, and passes it once the code is covered"
+    ] },
+    { "element": "3a07343f-19f7-4909-9142-e1ab9c5e5681", "name": "Test refused past loopback", "tests": [
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › lets a test fetch from a server on 127.0.0.1 and on localhost",
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › refuses a fetch to a host that is not loopback before anything is sent",
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › refuses a raw socket to a named host on the internet",
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › tells loopback addresses from the others"
+    ] },
+    { "element": "5f685a15-fa75-4c51-a382-0ffbe12a5214", "name": "Change is tested in time", "tests": [
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a test job without a time limit of at most 10 minutes",
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a gate that leaves a job out or is skipped when a job fails",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows"
+    ] },
+    { "element": "775d2ab9-f6a2-47a0-b96e-3de37d8fe36b", "name": "Coverage does not fall", "tests": [
+      "scripts/test/pyramid.test.ts › the coverage floor (vitest.config.ts, coverage.thresholds) › fails a run whose tests leave the code under the floor, and passes it once the code is covered"
+    ] },
+    { "element": "9cfab6c8-b47b-425e-8550-acb5a8ddf317", "name": "Tests stay on loopback and few are end-to-end", "tests": [
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › lets a test fetch from a server on 127.0.0.1 and on localhost",
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › refuses a fetch to a host that is not loopback before anything is sent",
+      "scripts/test/pyramid.test.ts › tests reach loopback only (scripts/vitest/loopback-only.ts) › refuses a raw socket to a named host on the internet"
+    ] },
+    { "element": "53127db8-4751-4a62-a07e-789bbcc7d6ab", "name": "Pull-request tests in time", "tests": [
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a test job without a time limit of at most 10 minutes",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows"
+    ] },
+    { "element": "19ebd97a-fa9c-4a2e-8b62-aa5ed2b2fc2b", "name": "No stale copies kept", "tests": [
+      "scripts/test/runtime-rules.test.ts › copies of content › no code imports a cache library or a cache server client, and no package depends on one",
+      "packages/sdk/test/sdk.test.ts › what the SDK keeps › sees a new Publication once the pointer has aged pointerTtl, never a mix of the two, and asks again for no object it has",
+      "packages/sdk/test/sdk.test.ts › what the SDK keeps › forgets the pointer on refresh(), so the next read sees a new Publication at once"
+    ] },
+    { "element": "aa9e5f76-c330-44ed-8e39-e83a6f5a4560", "name": "Cache-Control right on every file", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › marks objects and Publication records immutable for every cache, and the pointer to be revalidated before each use",
+      "packages/studio-helper/test/cache-headers.test.ts › Cache-Control of the Studio helper › every GET route of the API says no-store, but an asset named by its content, which is private and immutable",
+      "packages/studio-helper/test/cache-headers.test.ts › Cache-Control of the Studio helper › the Studio's hashed build files are immutable and its pages revalidated"
+    ] },
+    { "element": "66f2c308-9ebf-4d73-9b1a-3345cf373e56", "name": "Cache-Control per file and route", "tests": [
+      "packages/cli/test/cli.test.ts › foligraph publish › marks objects and Publication records immutable for every cache, and the pointer to be revalidated before each use",
+      "packages/studio-helper/test/cache-headers.test.ts › Cache-Control of the Studio helper › every GET route of the API says no-store, but an asset named by its content, which is private and immutable",
+      "packages/studio-helper/test/cache-headers.test.ts › Cache-Control of the Studio helper › the Studio's hashed build files are immutable and its pages revalidated"
+    ] },
+    { "element": "fc75cb98-f29b-4f5f-bae3-225774d5704c", "name": "New Publication seen in time", "tests": [
+      "packages/sdk/test/sdk.test.ts › what the SDK keeps › sees a new Publication once the pointer has aged pointerTtl, never a mix of the two, and asks again for no object it has",
+      "packages/sdk/test/sdk.test.ts › what the SDK keeps › forgets the pointer on refresh(), so the next read sees a new Publication at once",
+      "scripts/test/runtime-rules.test.ts › copies of content › no code imports a cache library or a cache server client, and no package depends on one"
+    ] },
+    { "element": "37689f1a-3b3c-4800-b0d0-f749f0ccf8bb", "name": "Copyleft dependency refused", "tests": [
+      "scripts/test/supply-chain.test.ts › open-source licences (scripts/licenses.mjs) › reports a GPL dependency as a violation and lets a recorded exception through with its reason",
+      "scripts/test/supply-chain.test.ts › open-source licences (scripts/licenses.mjs) › allows the permissive licences and an OR that offers one, and refuses a copyleft one",
+      "scripts/test/supply-chain.test.ts › open-source licences (scripts/licenses.mjs) › finds no licence violation among the production dependencies of this repository"
+    ] },
+    { "element": "1c068979-5bd5-427f-98a0-9801f4e37ae2", "name": "Open-source licenses", "tests": [
+      "scripts/test/supply-chain.test.ts › open-source licences (scripts/licenses.mjs) › reports a GPL dependency as a violation and lets a recorded exception through with its reason",
+      "scripts/test/supply-chain.test.ts › open-source licences (scripts/licenses.mjs) › finds no licence violation among the production dependencies of this repository"
+    ] },
+    { "element": "9059fd6b-1e81-448f-976d-f6f04a4a45d1", "name": "Content schemas only widen", "tests": [
+      "packages/core/test/contract.test.ts › the JSON Schemas of the content files › break nothing that was valid under the released 0.1.0 schemas",
+      "packages/core/test/contract.test.ts › the JSON Schemas of the content files › name a removed property, a new required one, a narrowed type and a removed enum value as breaks, and an added optional property as none",
+      "packages/core/test/contract.test.ts › the JSON Schemas of the content files › are published with @foligraph/core as the code makes them"
+    ] },
+    { "element": "3705d918-9093-4daa-970d-ed836b4c744b", "name": "Two Publication formats at most", "tests": [
+      "packages/sdk/test/sdk.test.ts › the format of a Publication › reads the format the core writes, and a pointer written before the format was named as format 1",
+      "packages/sdk/test/sdk.test.ts › the format of a Publication › refuses a newer format with a typed error naming it, rather than misreading it",
+      "packages/sdk/test/sdk.test.ts › the format of a Publication › reads at most two formats, among them the one the core writes",
+      "packages/cli/test/cli.test.ts › foligraph publish › writes the format of the Publication into its pointer, and builds a pointer of another format again in full"
+    ] },
+    { "element": "1332f1e8-b9ac-4b0b-82a7-635f84694a35", "name": "Deprecated names warn with a release", "tests": [
+      "packages/cli/test/cli.test.ts › the old name of the configuration, cms.config.json › is still read, and every check warns with the new name and the release that stops reading it"
+    ] },
+    { "element": "7d6b5976-91d0-4927-8baf-94ce997d8ec4", "name": "SDK reads every fixture", "tests": [
+      "packages/sdk/test/fixtures.test.ts › the SDK reading a Publication of acme-content › reads every view and variant as published, and every fragment through a selective read",
+      "packages/sdk/test/fixtures.test.ts › the SDK reading a Publication of casino › reads every view and variant as published, and every fragment through a selective read",
+      "packages/sdk/test/fixtures.test.ts › the SDK reading a Publication of app-demo › reads every view and variant as published, and every fragment through a selective read"
+    ] },
+    { "element": "84ced07c-19d9-4cf7-8d73-ef6244c41443", "name": "Breaking change refused", "tests": [
+      "packages/core/test/contract.test.ts › the JSON Schemas of the content files › name a removed property, a new required one, a narrowed type and a removed enum value as breaks, and an added optional property as none",
+      "packages/core/test/contract.test.ts › the JSON Schemas of the content files › break nothing that was valid under the released 0.1.0 schemas"
+    ] },
+    { "element": "a9efff0f-429c-4756-97b0-26bce76add34", "name": "Newer format refused", "tests": [
+      "packages/sdk/test/sdk.test.ts › the format of a Publication › reads the format the core writes, and a pointer written before the format was named as format 1",
+      "packages/sdk/test/sdk.test.ts › the format of a Publication › refuses a newer format with a typed error naming it, rather than misreading it",
+      "packages/sdk/test/sdk.test.ts › the format of a Publication › reads at most two formats, among them the one the core writes",
+      "packages/cli/test/cli.test.ts › foligraph publish › writes the format of the Publication into its pointer, and builds a pointer of another format again in full"
+    ] },
+    { "element": "66aeaa9c-bd8e-443e-8f77-c3f4cc7abce6", "name": "Old configuration name warns", "tests": [
+      "packages/cli/test/cli.test.ts › the old name of the configuration, cms.config.json › is still read, and every check warns with the new name and the release that stops reading it"
+    ] },
+    { "element": "9873c11d-3052-4f9c-a79d-1a2842121082", "name": "Published schemas are the code's", "tests": [
+      "packages/core/test/contract.test.ts › the JSON Schemas of the content files › are published with @foligraph/core as the code makes them"
+    ] },
+    { "element": "4ba1f5b3-4f7c-4632-8023-d5b2c68c79a8", "name": "Every fixture read back", "tests": [
+      "packages/sdk/test/fixtures.test.ts › the SDK reading a Publication of acme-content › reads every view and variant as published, and every fragment through a selective read",
+      "packages/sdk/test/fixtures.test.ts › the SDK reading a Publication of casino › reads every view and variant as published, and every fragment through a selective read",
+      "packages/sdk/test/fixtures.test.ts › the SDK reading a Publication of app-demo › reads every view and variant as published, and every fragment through a selective read"
+    ] },
+    { "element": "9b9bf3c8-d534-40d9-92c6-1de30099ab7a", "name": "Minor update merges itself", "tests": [
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › merges a minor update of a stable package once it is 3 days old, and leaves a major one labelled for a person",
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › leaves every update of a 0.x package for a person, and never touches the workspace packages"
+    ] },
+    { "element": "37fe708b-6b5b-4926-b2a9-ac0cd4bb3c98", "name": "Drifted lockfile fails", "tests": [
+      "scripts/test/dependencies.test.ts › installs take the committed lockfile (scripts/check-lockfile.mjs) › fails when a manifest changed without the lockfile, naming the package, and when there is no lockfile",
+      "scripts/test/dependencies.test.ts › installs take the committed lockfile (scripts/check-lockfile.mjs) › finds the committed pnpm-lock.yaml of this repository in step with every package.json",
+      "scripts/test/workflows.test.ts › installs take the committed lockfile › refuses a pnpm install that may change pnpm-lock.yaml, and passes one with --frozen-lockfile"
+    ] },
+    { "element": "063e173b-abe2-408e-b0df-0a2d21bcbe3f", "name": "Checks never skipped", "tests": [
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › never skips the checks: an update merges only through its pull request, once the required checks passed",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows"
+    ] },
+    { "element": "7d9de09e-c10d-4bf4-a383-95b0a82b8219", "name": "Updates merged only with green checks", "tests": [
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › never skips the checks: an update merges only through its pull request, once the required checks passed",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows",
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a gate that leaves a job out or is skipped when a job fails"
+    ] },
+    { "element": "9e480389-b785-4768-a3fd-1dab6b5df5bb", "name": "Renovate automerges only safe updates", "tests": [
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › merges a minor update of a stable package once it is 3 days old, and leaves a major one labelled for a person",
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › leaves every update of a 0.x package for a person, and never touches the workspace packages",
+      "scripts/test/dependencies.test.ts › Renovate merges patch and minor updates on its own (renovate.json) › finds an automerge rule that reaches majors or 0.x packages, a shorter release age and no weekly lockfile refresh"
+    ] },
+    { "element": "c54b7d7e-ca40-41db-9b01-96045b67ba88", "name": "Install refuses lockfile drift", "tests": [
+      "scripts/test/dependencies.test.ts › installs take the committed lockfile (scripts/check-lockfile.mjs) › passes a lockfile that matches every manifest",
+      "scripts/test/dependencies.test.ts › installs take the committed lockfile (scripts/check-lockfile.mjs) › fails when a manifest changed without the lockfile, naming the package, and when there is no lockfile",
+      "scripts/test/dependencies.test.ts › installs take the committed lockfile (scripts/check-lockfile.mjs) › finds the committed pnpm-lock.yaml of this repository in step with every package.json",
+      "scripts/test/workflows.test.ts › installs take the committed lockfile › refuses a pnpm install that may change pnpm-lock.yaml, and passes one with --frozen-lockfile"
+    ] },
+    { "element": "3002fe38-4ff6-4c7a-8ae4-0099f913c152", "name": "Broken workflow refused", "tests": [
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a job that needs a job the workflow does not have, naming the file and the job",
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a gate that leaves a job out or is skipped when a job fails",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows"
+    ] },
+    { "element": "32eeae2d-c02b-4498-9937-e10433c0df35", "name": "Publish job cannot rebuild", "tests": [
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › refuses a publish job that builds and publishes its folder, without provenance, outside release.yml",
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › publishes in release.yml the tarballs of the job pack, with provenance, through OIDC"
+    ] },
+    { "element": "1dce5aa1-7f26-44cc-8470-ace84d8ec822", "name": "Stored key found", "tests": [
+      "scripts/test/workflows.test.ts › no stored cloud keys, tight trust › refuses a stored AWS key and an npm token, and a sign-in without OIDC",
+      "scripts/test/workflows.test.ts › no stored cloud keys, tight trust › gives the OIDC token only to the jobs of the content-repository template that reach AWS, each with a role to assume"
+    ] },
+    { "element": "893b8f87-0a15-48d7-9219-033d0c57416b", "name": "Publish takes the packed tarball", "tests": [
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › refuses a publish job that builds and publishes its folder, without provenance, outside release.yml",
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › publishes in release.yml the tarballs of the job pack, with provenance, through OIDC"
+    ] },
+    { "element": "70e64cb5-f775-41ab-9a49-3a72e1035d7d", "name": "The gate is required on main", "tests": [
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › passes a gate that runs always, needs every other job and requires all of them to succeed",
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a gate that leaves a job out or is skipped when a job fails",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows"
+    ] },
+    { "element": "176aced0-6b02-4b55-872b-0e1c6cd69e2e", "name": "Workflows are valid", "tests": [
+      "scripts/test/workflows.test.ts › the gate job of ci.yml › refuses a job that needs a job the workflow does not have, naming the file and the job",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows",
+      "scripts/test/workflows.test.ts › the YAML reader of the checks (scripts/lib/yaml.mjs) › reads mappings, sequences, flow collections, quoted keys, comments and block scalars"
+    ] },
+    { "element": "1075a35e-2dac-4dba-a10e-33cb8efdb948", "name": "No stored cloud keys, tight trust", "tests": [
+      "scripts/test/workflows.test.ts › no stored cloud keys, tight trust › refuses a stored AWS key and an npm token, and a sign-in without OIDC",
+      "scripts/test/workflows.test.ts › no stored cloud keys, tight trust › gives the OIDC token only to the jobs of the content-repository template that reach AWS, each with a role to assume"
+    ] },
+    { "element": "21dff378-bca8-4b3f-93f9-12c60784b935", "name": "Bundle over budget refused", "tests": [
+      "scripts/test/frontend.test.ts › the JavaScript a page loads › counts the scripts of the first view, not the noModule polyfills a modern browser skips",
+      "scripts/test/frontend.test.ts › the JavaScript a page loads › measures a route that loads 200,000 B of JavaScript that does not compress as over 200 KB, over the website's budget of 150 KB"
+    ] },
+    { "element": "72f22c62-a430-49ad-bc1f-8769f98fd228", "name": "Second framework refused", "tests": [
+      "scripts/test/frontend.test.ts › only React › refuses a package.json that adds Vue beside React, naming the package",
+      "scripts/test/frontend.test.ts › only React › no package.json of the repository declares a UI framework other than React"
+    ] },
+    { "element": "9d2f7f5c-46f7-4403-9efc-7619df288a22", "name": "End of support ahead", "tests": [
+      "scripts/test/frontend.test.ts › end of support › finds Next.js 15 ending on 2027-01-31, 44 days after 2026-12-18: within 180 days",
+      "scripts/test/frontend.test.ts › end of support › finds Next.js 16 with 308 days left, a cycle with no end announced, and a cycle not listed"
+    ] },
+    { "element": "7fadf90e-c49d-4372-975f-d4e1e251568a", "name": "Only React", "tests": [
+      "scripts/test/frontend.test.ts › only React › no package.json of the repository declares a UI framework other than React",
+      "scripts/test/frontend.test.ts › only React › refuses a package.json that adds Vue beside React, naming the package",
+      "scripts/test/frontend.test.ts › only React › both front ends are built with React 19 and Next.js 16"
+    ] },
+    { "element": "249ed3f0-abd8-434c-bf38-d6bdb82acd87", "name": "Studio zero layout shift", "tests": [
+      "apps/studio/e2e/studio.spec.ts › views and assets › moves nothing on the screen while the details of \"home\" load, in a working copy of 10,000 entries"
+    ] },
+    { "element": "8a70bfbe-ae71-4c2b-b1e1-771a5ac32bdf", "name": "Affected versions listed", "tests": [
+      "scripts/test/supply-chain.test.ts › the SBOM of every released version (scripts/sbom.mjs) › lists the released versions an advisory reaches from their SBOMs alone",
+      "scripts/test/supply-chain.test.ts › the SBOM of every released version (scripts/sbom.mjs) › writes CycloneDX 1.5 with every installed package, its purl and licence, and the dependency graph",
+      "scripts/test/supply-chain.test.ts › the SBOM of every released version (scripts/sbom.mjs) › describes a package of this repository with the workspace packages and libraries it installs"
+    ] },
+    { "element": "10ec2aaa-0103-4bcb-bd97-7b273f4261d1", "name": "Publish without provenance refused", "tests": [
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › refuses a publish job that builds and publishes its folder, without provenance, outside release.yml",
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › publishes in release.yml the tarballs of the job pack, with provenance, through OIDC"
+    ] },
+    { "element": "5dcf9521-6c19-4936-baa6-405f71d6b784", "name": "Stray file kept out", "tests": [
+      "scripts/test/supply-chain.test.ts › the tarballs hold only what is meant to ship (scripts/check-tarballs.mjs) › finds a stray source file, a test, an install script and a folder other than dist in a tarball, naming each",
+      "scripts/test/supply-chain.test.ts › the tarballs hold only what is meant to ship (scripts/check-tarballs.mjs) › packs every published Foligraph package with its build output and schemas only, and no install script"
+    ] },
+    { "element": "faa3e2b8-1df2-4642-a64f-98c6966e9232", "name": "Vulnerable upgrade blocked", "tests": [
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › blocks a critical advisory with a fixed version, and only warns of a low one or one without a fix"
+    ] },
+    { "element": "2d895df1-2604-4187-9143-2de5ef14ca31", "name": "Critical fixed in time", "tests": [
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › counts a critical advisory open 8 days and a high one open 31 days as past their deadline, not younger ones",
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › takes an advisory with a reviewed not-affected statement out of the blocking and overdue ones"
+    ] },
+    { "element": "f1618ea2-e539-4df4-bd4c-26af610b69a1", "name": "Unpinned action refused", "tests": [
+      "scripts/test/workflows.test.ts › actions, images and downloads pinned › refuses an action used by its tag, an image by its tag and a download piped into a shell, naming each",
+      "scripts/test/workflows.test.ts › actions, images and downloads pinned › asks for the version beside the SHA, and a checksum for a download"
+    ] },
+    { "element": "df394759-68bb-45f5-9aff-687716503dff", "name": "Pages reflow, targets large enough", "tests": [
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at 320 CSS px",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at iPhone 15",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at Pixel 7",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at 1280 px desktop",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at 320 CSS px",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at iPhone 15",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at Pixel 7",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at 1280 px desktop",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › counts a 16 × 16 CSS px icon button beside another button as a small target",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › measures a block 500 CSS px wide in a window 320 CSS px wide as 180 px of sideways scrolling",
+      "apps/studio/e2e/layout.spec.ts › the Studio in a window 1024 × 768 CSS px › no main screen scrolls sideways"
+    ] },
+    { "element": "7058980d-e469-4ed1-8907-60afd6e34943", "name": "Phone screenshots unchanged", "tests": [
+      "apps/website/e2e/screens.spec.ts › the website on phones looks as approved › the home page looks as approved",
+      "apps/website/e2e/screens.spec.ts › the website on phones looks as approved › the page of an address that does not exist looks as approved",
+      "apps/website/e2e/screens.spec.ts › the website on phones looks as approved › a block wider than the phone makes the home page differ from its approved screenshot"
+    ] },
+    { "element": "73e4b8a0-4437-4ff9-9899-9c9fb3dd7b95", "name": "No sideways scrolling", "tests": [
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at 320 CSS px",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at iPhone 15",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at Pixel 7",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › no page scrolls sideways at 1280 px desktop",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › measures a block 500 CSS px wide in a window 320 CSS px wide as 180 px of sideways scrolling",
+      "apps/studio/e2e/layout.spec.ts › the Studio in a window 1024 × 768 CSS px › no main screen scrolls sideways"
+    ] },
+    { "element": "64c196eb-6770-4c67-9b5d-d02131e5bf25", "name": "Tarballs hold only what ships", "tests": [
+      "scripts/test/supply-chain.test.ts › the tarballs hold only what is meant to ship (scripts/check-tarballs.mjs) › finds a stray source file, a test, an install script and a folder other than dist in a tarball, naming each",
+      "scripts/test/supply-chain.test.ts › the tarballs hold only what is meant to ship (scripts/check-tarballs.mjs) › packs every published Foligraph package with its build output and schemas only, and no install script"
+    ] },
+    { "element": "b25fd3e6-3ca8-4dca-96f9-e872c3c675c8", "name": "SBOM of every released version", "tests": [
+      "scripts/test/supply-chain.test.ts › the SBOM of every released version (scripts/sbom.mjs) › writes CycloneDX 1.5 with every installed package, its purl and licence, and the dependency graph",
+      "scripts/test/supply-chain.test.ts › the SBOM of every released version (scripts/sbom.mjs) › lists the released versions an advisory reaches from their SBOMs alone",
+      "scripts/test/supply-chain.test.ts › the SBOM of every released version (scripts/sbom.mjs) › describes a package of this repository with the workspace packages and libraries it installs"
+    ] },
+    { "element": "d9857fb5-3b18-497f-912e-6d9f2bde2d10", "name": "Provenance on every publish", "tests": [
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › refuses a publish job that builds and publishes its folder, without provenance, outside release.yml",
+      "scripts/test/workflows.test.ts › the packed tarball is what is published › publishes in release.yml the tarballs of the job pack, with provenance, through OIDC"
+    ] },
+    { "element": "b986706e-6191-478d-8094-4fb12efa50ec", "name": "Actions, images and downloads pinned", "tests": [
+      "scripts/test/workflows.test.ts › actions, images and downloads pinned › refuses an action used by its tag, an image by its tag and a download piped into a shell, naming each",
+      "scripts/test/workflows.test.ts › actions, images and downloads pinned › asks for the version beside the SHA, and a checksum for a download",
+      "scripts/test/workflows.test.ts › the workflows of the repository (scripts/check-workflows.mjs) › finds no problem in .github/workflows and templates/github/workflows"
+    ] },
+    { "element": "c6eead34-738d-42c7-8830-e159edd19c24", "name": "No finding past its deadline", "tests": [
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › counts a critical advisory open 8 days and a high one open 31 days as past their deadline, not younger ones",
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › takes an advisory with a reviewed not-affected statement out of the blocking and overdue ones"
+    ] },
+    { "element": "dd3921fe-6a21-4469-812c-c022beec20e0", "name": "Vulnerable dependency check", "tests": [
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › blocks a critical advisory with a fixed version, and only warns of a low one or one without a fix",
+      "scripts/test/supply-chain.test.ts › vulnerable dependencies blocked (scripts/audit.mjs) › takes an advisory with a reviewed not-affected statement out of the blocking and overdue ones"
+    ] },
+    { "element": "36d790af-9182-4a21-84fe-034c4d123c73", "name": "Small icon button caught", "tests": [
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › counts a 16 × 16 CSS px icon button beside another button as a small target"
+    ] },
+    { "element": "af990894-ec3d-41e9-94f3-ad9c24d354e2", "name": "Targets of the pages large enough", "tests": [
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at 320 CSS px",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at iPhone 15",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at Pixel 7",
+      "apps/website/e2e/layout.spec.ts › the website on phones and in narrow windows › every target of every page is at least 24 × 24 CSS px at 1280 px desktop",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the content of the working copy, nested",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the content as a graph",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the content as a table",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the views",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the model",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the model in the smallest window, 1024 × 768 CSS px",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the changes",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the review request of a change",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in a search for anything that finds nothing",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the dialog that starts a change",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the search for anything",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the conflicts of a change that merges cleanly"
+    ] },
+    { "element": "4f1f3ac7-c03f-4845-bbe3-dbcf2c40c585", "name": "Breaking change raises major", "tests": [
+      "scripts/test/release.test.ts › semantic versions follow their notes › raises MAJOR for a breaking change, MINOR for a feature and PATCH for a fix, MINOR for a break while 0.x",
+      "scripts/test/release.test.ts › semantic versions follow their notes › refuses a release numbered other than its notes call for: after 2.3.1 a breaking change is 3.0.0, not 2.4.0, 2.3.2 or 4.0.0"
+    ] },
+    { "element": "49139a00-4f96-417b-8829-c59d4915fd12", "name": "Missing change found", "tests": [
+      "scripts/test/release.test.ts › the notes list every typed commit › names the feat, fix and perf commits the notes leave out, by pull request number or short SHA",
+      "scripts/test/release.test.ts › the notes list every typed commit › on a repository with release tags › fails when a release leaves out a fix commit merged since the release before, and passes once its notes name it"
+    ] },
+    { "element": "2dcfe7d3-3744-4c68-b98b-1a00c61e5700", "name": "Old line gets no release", "tests": [
+      "scripts/test/release.test.ts › only the newest line is supported › takes a line as one MAJOR from 1.0.0 on and one MINOR before",
+      "scripts/test/release.test.ts › only the newest line is supported › passes SECURITY.md listing only 3.x when 3.x is newest, and refuses a 2.4.1 published after 3.0.0",
+      "scripts/test/release.test.ts › only the newest line is supported › refuses SECURITY.md supporting an older line beside the newest, or not the newest one",
+      "scripts/test/release.test.ts › the releases of this repository (scripts/check-release.mjs) › finds the packages on one valid semantic version, each with a changelog of it, and SECURITY.md supporting its line"
+    ] },
+    { "element": "da6db53c-752e-4e4c-8912-dd8f46f304e6", "name": "Version released once", "tests": [
+      "scripts/test/release.test.ts › semantic versions follow their notes › refuses a version released twice, one that is not a semantic version, and a section that lists nothing",
+      "scripts/test/release.test.ts › release tags are semantic versions › passes <component>-v<version> tags, and refuses a malformed tag, an unknown component and a version tagged twice"
+    ] },
+    { "element": "aff93a0c-331c-45fb-84d2-8b02d7967bc8", "name": "Malformed tag refused", "tests": [
+      "scripts/test/release.test.ts › release tags are semantic versions › passes <component>-v<version> tags, and refuses a malformed tag, an unknown component and a version tagged twice",
+      "scripts/test/release.test.ts › semantic versions follow their notes › refuses a version released twice, one that is not a semantic version, and a section that lists nothing"
+    ] },
+    { "element": "b574848b-1f3f-4ac2-a2df-21a36109461d", "name": "Build names its version", "tests": [
+      "packages/cli/test/version.test.ts › foligraph --version › prints the version the command was built and released as, and nothing else",
+      "apps/studio/e2e/version.spec.ts › the running Studio names its build › shows the version it was built as in its generator tag and on the page"
+    ] },
+    { "element": "c71cefb1-0694-407d-9709-f2f6d28b4d58", "name": "Notes list every typed commit", "tests": [
+      "scripts/test/release.test.ts › the notes list every typed commit › names the feat, fix and perf commits the notes leave out, by pull request number or short SHA",
+      "scripts/test/release.test.ts › the notes list every typed commit › on a repository with release tags › fails when a release leaves out a fix commit merged since the release before, and passes once its notes name it"
+    ] },
+    { "element": "26bac80b-95b4-4981-b043-94b0337f079f", "name": "Semantic versions follow their notes", "tests": [
+      "scripts/test/release.test.ts › semantic versions follow their notes › raises MAJOR for a breaking change, MINOR for a feature and PATCH for a fix, MINOR for a break while 0.x",
+      "scripts/test/release.test.ts › semantic versions follow their notes › refuses a release numbered other than its notes call for: after 2.3.1 a breaking change is 3.0.0, not 2.4.0, 2.3.2 or 4.0.0",
+      "scripts/test/release.test.ts › semantic versions follow their notes › refuses a version released twice, one that is not a semantic version, and a section that lists nothing",
+      "scripts/test/release.test.ts › release tags are semantic versions › passes <component>-v<version> tags, and refuses a malformed tag, an unknown component and a version tagged twice",
+      "scripts/test/release.test.ts › the releases of this repository (scripts/check-release.mjs) › finds the packages on one valid semantic version, each with a changelog of it, and SECURITY.md supporting its line"
+    ] },
+    { "element": "ad85253f-97fe-452e-bbe7-2088c86682fd", "name": "Only the newest line supported", "tests": [
+      "scripts/test/release.test.ts › only the newest line is supported › takes a line as one MAJOR from 1.0.0 on and one MINOR before",
+      "scripts/test/release.test.ts › only the newest line is supported › passes SECURITY.md listing only 3.x when 3.x is newest, and refuses a 2.4.1 published after 3.0.0",
+      "scripts/test/release.test.ts › only the newest line is supported › refuses SECURITY.md supporting an older line beside the newest, or not the newest one",
+      "scripts/test/release.test.ts › the releases of this repository (scripts/check-release.mjs) › finds the packages on one valid semantic version, each with a changelog of it, and SECURITY.md supporting its line"
+    ] },
+    { "element": "7937a4ef-3d0c-42ab-97a2-25f4d40336f6", "name": "Builds name their version", "tests": [
+      "packages/cli/test/version.test.ts › foligraph --version › prints the version the command was built and released as, and nothing else",
+      "apps/studio/e2e/version.spec.ts › the running Studio names its build › shows the version it was built as in its generator tag and on the page"
+    ] },
+    { "element": "5eee3683-a976-4d28-a799-35334f8d9ebe", "name": "Broken phone layout caught", "tests": [
+      "apps/website/e2e/screens.spec.ts › the website on phones looks as approved › a block wider than the phone makes the home page differ from its approved screenshot",
+      "apps/website/e2e/screens.spec.ts › the website on phones looks as approved › the home page looks as approved",
+      "apps/website/e2e/screens.spec.ts › the website on phones looks as approved › the page of an address that does not exist looks as approved"
+    ] },
+    { "element": "a2fe4c69-ae64-4712-9e10-623df4753849", "name": "Pages and screens pass axe-core", "tests": [
+      "apps/website/e2e/accessibility.spec.ts › the website meets WCAG 2.2 level AA › axe-core finds no violation on / on a 1280 px desktop",
+      "apps/website/e2e/accessibility.spec.ts › the website meets WCAG 2.2 level AA › axe-core finds no violation on / on Pixel 7",
+      "apps/website/e2e/accessibility.spec.ts › the website meets WCAG 2.2 level AA › axe-core finds no violation on /no-such-page/ on a 1280 px desktop",
+      "apps/website/e2e/accessibility.spec.ts › the website meets WCAG 2.2 level AA › axe-core finds no violation on /no-such-page/ on Pixel 7",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the content of the working copy, nested",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the content as a graph",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the content as a table",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the views",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the model",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the model in the smallest window, 1024 × 768 CSS px",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in a search for anything that finds nothing",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the dialog that starts a change",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the search for anything",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the changes",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the review request of a change",
+      "apps/studio/e2e/accessibility.spec.ts › the Studio meets WCAG 2.2 level AA › axe-core finds no violation in the conflicts of a change that merges cleanly"
+    ] },
+    { "element": "ceb8edd9-9101-4541-ac23-c39d23371175", "name": "Main journey by keyboard", "tests": [
+      "apps/studio/e2e/keyboard.spec.ts › the Studio with the keyboard alone › starts a change, renames \"Acme\" and sends the change for review, with every focused control visible"
+    ] },
+    { "element": "e51f00fd-bd20-4181-90e1-6b0c35dda4e8", "name": "Violation named in the test", "tests": [
+      "apps/website/e2e/accessibility.spec.ts › the website meets WCAG 2.2 level AA › names the rule and the element of an image button without an accessible name"
+    ] },
+    { "element": "53ca804b-052f-4c17-92ac-543e5a5f7b86", "name": "Main journey by keyboard", "tests": [
+      "apps/studio/e2e/keyboard.spec.ts › the Studio with the keyboard alone › starts a change, renames \"Acme\" and sends the change for review, with every focused control visible"
+    ] },
+    { "element": "35e675da-68e4-4d0d-b1c3-fe49f3275e80", "name": "No accessibility violations", "tests": [
+      "apps/website/e2e/accessibility.spec.ts",
+      "apps/studio/e2e/accessibility.spec.ts"
+    ] },
+    { "element": "9a218ac6-a469-43a9-bfe7-3b91c0fd0cc1", "name": "Empty views explain themselves", "tests": [
+      "apps/studio/e2e/empty-views.spec.ts"
+    ] },
+    { "element": "0f9ccf9b-bc70-41a1-b81b-62570adf80d4", "name": "Empty views of the Studio guide", "tests": [
+      "apps/studio/e2e/empty-views.spec.ts › the Studio's empty views say why and offer the next step › a working copy with no changes yet says so and offers to start one",
+      "apps/studio/e2e/empty-views.spec.ts › the Studio's empty views say why and offer the next step › the review request screen with no change picked says so and leads to the changes",
+      "apps/studio/e2e/empty-views.spec.ts › the Studio's empty views say why and offer the next step › the conflicts screen with no change picked says so and leads to the changes",
+      "apps/studio/e2e/empty-views.spec.ts › the Studio's empty views say why and offer the next step › a change that merges cleanly says it has no conflicts and leads back to its review request",
+      "apps/studio/e2e/empty-views.spec.ts › the Studio's empty views say why and offer the next step › a search that finds nothing says so and offers to make it new"
+    ] }
+  ]
+}

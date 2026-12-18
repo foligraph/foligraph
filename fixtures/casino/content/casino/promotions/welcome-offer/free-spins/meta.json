@@ -1,0 +1,18 @@
+{
+  "type": "Bonus",
+  "order": 2,
+  "fields": {
+    "title": "50 free spins on Frost Fortune",
+    "bonusCode": "WELCOMESPINS",
+    "kind": "free-spins",
+    "conditions": "New players, first deposit of €20 or more. Use the spins within 7 days; winnings have wagering 30x. 18+. Terms apply."
+  },
+  "relations": {
+    "eligibleGames": [
+      "casino/games/slots/frost-fortune"
+    ],
+    "terms": [
+      "casino/promotions/welcome-offer/terms"
+    ]
+  }
+}

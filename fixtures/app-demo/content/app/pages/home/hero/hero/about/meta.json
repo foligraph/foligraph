@@ -1,0 +1,13 @@
+{
+  "type": "Button",
+  "order": 1,
+  "fields": {
+    "label": "About us",
+    "style": "secondary"
+  },
+  "relations": {
+    "page": [
+      "app/pages/about"
+    ]
+  }
+}

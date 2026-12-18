@@ -1,0 +1,9 @@
+{
+  "type": "Card",
+  "order": 1,
+  "fields": {
+    "title": "Basic",
+    "subtitle": "$19 / month",
+    "variant": "outlined"
+  }
+}

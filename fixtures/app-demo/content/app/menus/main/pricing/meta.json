@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 3,
+  "fields": {
+    "label": "Pricing"
+  },
+  "relations": {
+    "page": [
+      "app/pages/pricing"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Logo",
+  "label": "Logo",
+  "description": "The brand's logo, linking to the home page.",
+  "group": "widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "image",
+      "type": "asset"
+    }
+  ]
+}

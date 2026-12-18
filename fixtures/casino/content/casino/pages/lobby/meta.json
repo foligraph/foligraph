@@ -1,0 +1,23 @@
+{
+  "type": "Page",
+  "order": 1,
+  "fields": {
+    "title": "Lobby",
+    "route": "/",
+    "seoTitle": "Kestrel Lane Casino: slots and live tables",
+    "seoDescription": "Slots, live tables and jackpots at a fictional online casino. 18+. Play responsibly."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ],
+    "content": [
+      "casino/sections/lobby/opening",
+      "casino/sections/lobby/start",
+      "casino/sections/lobby/games",
+      "casino/sections/lobby/live-and-jackpots",
+      "casino/sections/lobby/offers",
+      "casino/sections/lobby/about"
+    ]
+  }
+}

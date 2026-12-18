@@ -1,0 +1,16 @@
+{
+  "type": "Section",
+  "order": 2,
+  "fields": {
+    "title": "For members"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/tables-for-members",
+      "casino/widgets/lists/for-members"
+    ],
+    "shownTo": [
+      "casino/audiences/vip"
+    ]
+  }
+}

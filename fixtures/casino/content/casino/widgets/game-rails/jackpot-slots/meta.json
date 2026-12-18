@@ -1,0 +1,15 @@
+{
+  "type": "GameRail",
+  "order": 6,
+  "fields": {
+    "title": "Jackpot slots",
+    "layout": "carousel",
+    "source": "most-played",
+    "maxItems": 12
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/jackpot-slots"
+    ]
+  }
+}

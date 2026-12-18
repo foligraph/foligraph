@@ -1,0 +1,7 @@
+{
+  "type": "Region",
+  "order": 1,
+  "fields": {
+    "name": "main"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "Site",
+  "order": 2,
+  "fields": {
+    "name": "Kestrel Lane Help",
+    "address": "help.kestrel-lane.example",
+    "tagline": "Answers, limits and support.",
+    "locale": "en",
+    "supportEmail": "support@kestrel-lane.example",
+    "theme": {
+      "colors": {
+        "primary": "#0f766e",
+        "accent": "#f59e0b",
+        "surface": "#0b1220",
+        "text": "#f8fafc"
+      },
+      "font": "Inter",
+      "radius": 12
+    }
+  },
+  "relations": {
+    "homePage": [
+      "casino/pages/help"
+    ],
+    "pages": [
+      "casino/pages/help",
+      "casino/pages/safer-gambling",
+      "casino/pages/terms",
+      "casino/pages/privacy",
+      "casino/pages/safer-gambling-policy"
+    ]
+  }
+}

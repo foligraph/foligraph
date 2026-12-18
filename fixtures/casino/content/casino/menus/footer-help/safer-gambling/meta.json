@@ -1,0 +1,13 @@
+{
+  "type": "MenuItem",
+  "order": 2,
+  "fields": {
+    "label": "Safer gambling",
+    "icon": "shield"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/safer-gambling"
+    ]
+  }
+}

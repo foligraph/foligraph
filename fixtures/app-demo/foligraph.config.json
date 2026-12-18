@@ -1,0 +1,12 @@
+{
+  "$schema": "../../packages/core/schemas/config.json",
+  "contentDir": "content",
+  "typesDir": "model/types",
+  "viewsDir": "views",
+  "assets": {
+    "gracePeriodDays": 7
+  },
+  "publish": {
+    "preview": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Layout",
+  "label": "Layout",
+  "description": "A page frame made of regions; the region with a Slot shows the page's sections.",
+  "group": "app",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "description",
+      "type": "text"
+    },
+    {
+      "name": "grid",
+      "type": "select",
+      "options": [
+        "single",
+        "sidebar-left",
+        "sidebar-right",
+        "full-bleed"
+      ],
+      "required": true
+    },
+    {
+      "name": "maxWidth",
+      "type": "select",
+      "options": [
+        "md",
+        "lg",
+        "xl",
+        "none"
+      ]
+    }
+  ]
+}

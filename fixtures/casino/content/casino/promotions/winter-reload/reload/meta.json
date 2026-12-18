@@ -1,0 +1,20 @@
+{
+  "type": "Bonus",
+  "order": 1,
+  "fields": {
+    "title": "50% reload up to €50",
+    "bonusCode": "WINTER50",
+    "kind": "reload",
+    "conditions": "One bonus each Monday, deposit of €20 or more. Wagering 25x within 7 days, highest bet €5. 18+. Terms apply."
+  },
+  "relations": {
+    "eligibleGames": [
+      "casino/games/slots/comet-trail",
+      "casino/games/slots/frost-fortune",
+      "casino/games/slots/copper-canyon"
+    ],
+    "terms": [
+      "casino/promotions/winter-reload/terms"
+    ]
+  }
+}

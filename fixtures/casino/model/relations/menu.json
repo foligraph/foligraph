@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "menu",
+  "label": "Shows menu",
+  "required": true,
+  "inverse": "navigation",
+  "inverseLabel": "Shown in",
+  "allow": [
+    {
+      "from": [
+        "Nav"
+      ],
+      "to": [
+        "Menu"
+      ]
+    }
+  ]
+}

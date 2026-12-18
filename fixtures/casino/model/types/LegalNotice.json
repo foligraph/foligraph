@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "LegalNotice",
+  "label": "Legal notice",
+  "description": "Licence, age limit and safer-gambling line; the body is the text. The licences it lists follow the player's market.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "showClock",
+      "type": "boolean",
+      "description": "Shows the time and the length of the session."
+    }
+  ]
+}

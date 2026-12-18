@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Tab",
+  "label": "Tab",
+  "description": "One tab of Tabs.",
+  "group": "widget-parts",
+  "fields": [
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "LegalPage",
+  "order": 11,
+  "fields": {
+    "title": "Terms and conditions",
+    "route": "/legal/terms",
+    "version": "4.1",
+    "effectiveDate": "2026-01-01"
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ]
+  }
+}

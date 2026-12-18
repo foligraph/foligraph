@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "shownTo",
+  "label": "Shown to",
+  "description": "Only these audiences see it; none: everyone.",
+  "many": true,
+  "condition": true,
+  "inverse": "sees",
+  "inverseLabel": "Sees",
+  "allow": [
+    {
+      "from": [
+        "Section",
+        "Widget",
+        "MenuItem",
+        "Promotion"
+      ],
+      "to": [
+        "Audience"
+      ]
+    }
+  ]
+}

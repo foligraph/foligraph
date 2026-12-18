@@ -1,0 +1,28 @@
+{
+  "type": "LiveTable",
+  "order": 5,
+  "fields": {
+    "title": "Quayside Blackjack",
+    "slug": "quayside-blackjack",
+    "gameId": "tidewater:quayside-blackjack",
+    "summary": "A faster table for those who know the game.",
+    "thumbnail": "743f6e88088fb707712cd2e8608602ca7d9238ef50d08cf87150ed2971ea5394.svg",
+    "gameType": "blackjack"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/live-blackjack"
+    ],
+    "provider": [
+      "casino/providers/tidewater"
+    ]
+  }
+}

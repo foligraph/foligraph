@@ -1,0 +1,14 @@
+{
+  "type": "Nav",
+  "order": 5,
+  "fields": {
+    "title": "Play",
+    "orientation": "vertical",
+    "showTitle": true
+  },
+  "relations": {
+    "menu": [
+      "casino/menus/footer-play"
+    ]
+  }
+}

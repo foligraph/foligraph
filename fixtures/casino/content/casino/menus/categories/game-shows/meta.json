@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 6,
+  "fields": {
+    "label": "Game shows"
+  },
+  "relations": {
+    "opens": [
+      "casino/categories/game-shows"
+    ]
+  }
+}

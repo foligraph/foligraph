@@ -1,0 +1,8 @@
+{
+  "type": "Heading",
+  "order": 1,
+  "fields": {
+    "text": "About Acme",
+    "level": "h1"
+  }
+}

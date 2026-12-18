@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Columns",
+  "label": "Columns",
+  "description": "Columns side by side, stacked on small screens.",
+  "group": "widgets",
+  "arrange": "row",
+  "fields": [
+    {
+      "name": "gap",
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    {
+      "name": "stackBelow",
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "never"
+      ]
+    },
+    {
+      "name": "align",
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ]
+    }
+  ]
+}

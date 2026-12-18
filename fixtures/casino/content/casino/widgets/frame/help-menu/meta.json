@@ -1,0 +1,14 @@
+{
+  "type": "Nav",
+  "order": 6,
+  "fields": {
+    "title": "Help",
+    "orientation": "vertical",
+    "showTitle": true
+  },
+  "relations": {
+    "menu": [
+      "casino/menus/footer-help"
+    ]
+  }
+}

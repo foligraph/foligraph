@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Author",
+  "label": "Author",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "bio",
+      "type": "markdown"
+    }
+  ]
+}

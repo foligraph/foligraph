@@ -1,0 +1,14 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Featured slots"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/new-slots",
+      "casino/widgets/game-rails/jackpot-slots",
+      "casino/widgets/game-rails/classic-slots"
+    ]
+  }
+}

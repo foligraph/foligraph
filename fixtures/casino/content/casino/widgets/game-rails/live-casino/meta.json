@@ -1,0 +1,20 @@
+{
+  "type": "GameRail",
+  "order": 4,
+  "fields": {
+    "title": "Live casino",
+    "layout": "carousel",
+    "source": "by-hand"
+  },
+  "relations": {
+    "shows": [
+      {
+        "to": "casino/games/live/harbour-roulette",
+        "badge": "exclusive"
+      },
+      "casino/games/live/classic-blackjack-7",
+      "casino/games/live/grand-wheel",
+      "casino/games/live/baccarat-salon"
+    ]
+  }
+}

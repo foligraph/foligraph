@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 3,
+  "fields": {
+    "title": "Classic slots",
+    "slug": "classic-slots",
+    "icon": "star"
+  }
+}

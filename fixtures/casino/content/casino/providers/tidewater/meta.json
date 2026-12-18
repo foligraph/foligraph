@@ -1,0 +1,10 @@
+{
+  "type": "GameProvider",
+  "order": 3,
+  "fields": {
+    "name": "Tidewater Live",
+    "website": "https://tidewater.example",
+    "founded": 2014,
+    "logo": "e0efd8269874b71015b3703dd973971bd8b608ff1f87cfab45d63e59d3f338af.svg"
+  }
+}

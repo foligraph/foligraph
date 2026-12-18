@@ -1,0 +1,9 @@
+{
+  "type": "Layout",
+  "fields": {
+    "title": "Landing",
+    "description": "No header; full-width sections.",
+    "grid": "full-bleed",
+    "maxWidth": "none"
+  }
+}

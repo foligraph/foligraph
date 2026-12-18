@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Card",
+  "label": "Card",
+  "description": "A card: title, image and link, holding further widgets.",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "role": "title"
+    },
+    {
+      "name": "subtitle",
+      "type": "text"
+    },
+    {
+      "name": "image",
+      "type": "asset"
+    },
+    {
+      "name": "href",
+      "type": "text"
+    },
+    {
+      "name": "variant",
+      "type": "select",
+      "options": [
+        "plain",
+        "outlined",
+        "elevated"
+      ]
+    }
+  ]
+}

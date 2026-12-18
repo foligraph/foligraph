@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "SaferGamblingTool",
+  "label": "Safer gambling tool",
+  "description": "A tool players use to stay in control; the body explains it. A player's own limits are in their account, not here.",
+  "group": "compliance",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "kind",
+      "type": "select",
+      "options": [
+        "deposit-limit",
+        "loss-limit",
+        "session-reminder",
+        "time-out",
+        "self-exclusion",
+        "reality-check"
+      ],
+      "required": true
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "maxLength": 160
+    }
+  ]
+}

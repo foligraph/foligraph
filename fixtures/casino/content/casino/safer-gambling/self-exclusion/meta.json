@@ -1,0 +1,9 @@
+{
+  "type": "SaferGamblingTool",
+  "order": 5,
+  "fields": {
+    "name": "Self-exclusion",
+    "kind": "self-exclusion",
+    "summary": "Close your account for at least 6 months."
+  }
+}

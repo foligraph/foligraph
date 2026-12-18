@@ -1,0 +1,20 @@
+{
+  "type": "Page",
+  "order": 7,
+  "fields": {
+    "title": "Welcome offer",
+    "route": "/welcome",
+    "hidden": true,
+    "seoTitle": "Your welcome offer at Kestrel Lane",
+    "seoDescription": "100% up to €100 and 50 free spins for new players. 18+. Terms apply."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/landing"
+    ],
+    "content": [
+      "casino/sections/welcome/opening",
+      "casino/sections/welcome/offer"
+    ]
+  }
+}

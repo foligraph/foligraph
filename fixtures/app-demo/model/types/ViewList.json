@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "ViewList",
+  "label": "View list",
+  "description": "Lists the entries of a published Foligraph view (data-driven).",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "view",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "variant",
+      "type": "text"
+    },
+    {
+      "name": "template",
+      "type": "select",
+      "options": [
+        "cards",
+        "list",
+        "table"
+      ],
+      "required": true
+    },
+    {
+      "name": "limit",
+      "type": "number"
+    },
+    {
+      "name": "emptyText",
+      "type": "text"
+    }
+  ]
+}

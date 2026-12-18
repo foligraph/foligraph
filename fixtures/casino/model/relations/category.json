@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "category",
+  "label": "Belongs to",
+  "description": "The categories a game is found in.",
+  "many": true,
+  "inverse": "gamesInIt",
+  "inverseLabel": "Contains",
+  "allow": [
+    {
+      "from": [
+        "Game"
+      ],
+      "to": [
+        "GameCategory"
+      ]
+    }
+  ]
+}

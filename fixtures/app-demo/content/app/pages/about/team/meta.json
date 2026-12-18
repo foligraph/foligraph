@@ -1,0 +1,8 @@
+{
+  "type": "Section",
+  "order": 2,
+  "fields": {
+    "title": "Team",
+    "variant": "muted"
+  }
+}

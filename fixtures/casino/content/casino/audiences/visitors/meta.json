@@ -1,0 +1,9 @@
+{
+  "type": "Audience",
+  "order": 1,
+  "fields": {
+    "title": "Visitors",
+    "rule": "logged-out",
+    "marketingAllowed": true
+  }
+}

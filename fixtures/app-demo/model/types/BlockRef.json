@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "BlockRef",
+  "label": "Shared block",
+  "description": "Shows a reusable block.",
+  "group": "widgets",
+  "fields": []
+}

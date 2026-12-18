@@ -1,0 +1,30 @@
+{
+  "type": "Slot",
+  "order": 4,
+  "fields": {
+    "title": "Deep Harbour",
+    "slug": "deep-harbour",
+    "gameId": "copperline:deep-harbour",
+    "summary": "Wrecks, divers and a shared jackpot.",
+    "thumbnail": "2381244ee3f54da88906e89182b1509250670940174f088c672d1c2356d57b04.svg",
+    "theme": "adventure"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/westmere",
+        "launchDate": "2026-08-01"
+      }
+    ],
+    "category": [
+      "casino/categories/slots",
+      "casino/categories/jackpot-slots"
+    ],
+    "jackpot": [
+      "casino/jackpots/northern-lights"
+    ],
+    "provider": [
+      "casino/providers/copperline"
+    ]
+  }
+}

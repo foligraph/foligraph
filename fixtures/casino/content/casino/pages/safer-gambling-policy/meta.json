@@ -1,0 +1,15 @@
+{
+  "type": "LegalPage",
+  "order": 13,
+  "fields": {
+    "title": "Safer gambling policy",
+    "route": "/legal/safer-gambling-policy",
+    "version": "3.0",
+    "effectiveDate": "2026-02-01"
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ]
+  }
+}

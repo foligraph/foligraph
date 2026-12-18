@@ -1,0 +1,8 @@
+{
+  "type": "Heading",
+  "order": 1,
+  "fields": {
+    "text": "Blog",
+    "level": "h1"
+  }
+}

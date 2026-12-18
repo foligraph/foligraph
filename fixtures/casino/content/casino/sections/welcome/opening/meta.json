@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Opening"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/heroes/welcome"
+    ]
+  }
+}

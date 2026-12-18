@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "AccountButtons",
+  "label": "Account buttons",
+  "description": "The words on the buttons: log in and register for a visitor, deposit for a player who is logged in. The balance comes from the player's account.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "loginLabel",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "registerLabel",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "depositLabel",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "showBalance",
+      "type": "boolean"
+    }
+  ]
+}

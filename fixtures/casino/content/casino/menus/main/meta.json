@@ -1,0 +1,7 @@
+{
+  "type": "Menu",
+  "order": 1,
+  "fields": {
+    "title": "Main menu"
+  }
+}

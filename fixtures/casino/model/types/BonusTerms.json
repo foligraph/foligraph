@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "BonusTerms",
+  "label": "Bonus terms",
+  "group": "promotions",
+  "description": "Terms and conditions of a bonus or tournament: the body is the full text.",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "version",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "effectiveDate",
+      "type": "date",
+      "required": true
+    }
+  ]
+}

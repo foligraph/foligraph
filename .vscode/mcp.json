@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "radical": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${workspaceFolder}/radical.sh",
+        "mcp",
+        "--folder",
+        "${workspaceFolder}/.radical/model"
+      ]
+    }
+  }
+}

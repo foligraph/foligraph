@@ -1,0 +1,16 @@
+{
+  "type": "Post",
+  "fields": {
+    "title": "New rockets",
+    "summary": "New rockets — read all about it.",
+    "date": "2026-04-02",
+    "tags": [
+      "news"
+    ]
+  },
+  "relations": {
+    "author": [
+      "app/data/authors/jane"
+    ]
+  }
+}

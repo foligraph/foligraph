@@ -1,0 +1,20 @@
+{
+  "type": "CasinoBanner",
+  "order": 7,
+  "fields": {
+    "title": "100% up to €100 and 50 free spins",
+    "text": "18+. New players. Minimum deposit €20, wagering 30x. Terms apply.",
+    "ctaLabel": "Create an account",
+    "image": "195b71445d4b662da140d0df2c75d08f07ef5513d05fe32e9abfedc8c9287e90.svg",
+    "showSaferGamblingNote": true
+  },
+  "relations": {
+    "promotes": [
+      "casino/promotions/welcome-offer"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players"
+    ]
+  }
+}

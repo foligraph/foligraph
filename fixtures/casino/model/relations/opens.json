@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "opens",
+  "label": "Opens",
+  "description": "What a menu item opens.",
+  "inverse": "inMenus",
+  "inverseLabel": "Opened by",
+  "allow": [
+    {
+      "from": [
+        "MenuItem"
+      ],
+      "to": [
+        "Page",
+        "GameCategory"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "Bonus",
+  "order": 1,
+  "fields": {
+    "title": "10% cashback",
+    "bonusCode": "WEEKEND10",
+    "kind": "cashback",
+    "conditions": "10% of net losses on live tables from Friday to Sunday, up to €200, paid on Monday as cash. No wagering. 18+. Terms apply."
+  },
+  "relations": {
+    "eligibleGames": [
+      "casino/games/live/harbour-roulette",
+      "casino/games/live/classic-blackjack-7",
+      "casino/games/live/baccarat-salon",
+      "casino/games/live/quayside-blackjack"
+    ],
+    "terms": [
+      "casino/promotions/weekend-cashback/terms"
+    ]
+  }
+}

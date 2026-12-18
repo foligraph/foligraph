@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Menu",
+  "label": "Menu",
+  "description": "A menu: its items in order.",
+  "group": "widget-parts",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    }
+  ]
+}

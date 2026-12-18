@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 5,
+  "fields": {
+    "title": "Live blackjack",
+    "slug": "live-blackjack",
+    "icon": "live"
+  }
+}

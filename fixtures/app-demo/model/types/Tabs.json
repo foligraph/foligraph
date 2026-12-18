@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Tabs",
+  "label": "Tabs",
+  "description": "Tabs; one tab shown at a time.",
+  "group": "widgets",
+  "arrange": "row",
+  "fields": [
+    {
+      "name": "label",
+      "type": "text",
+      "description": "Accessible name of the tab list.",
+      "role": "title"
+    }
+  ]
+}

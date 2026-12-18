@@ -1,0 +1,4 @@
+{
+  "type": "Author",
+  "fields": { "name": "Jane Doe", "bio": "Writes about **everything**." }
+}

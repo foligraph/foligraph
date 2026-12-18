@@ -1,0 +1,9 @@
+{
+  "type": "SaferGamblingTool",
+  "order": 4,
+  "fields": {
+    "name": "Time-out",
+    "kind": "time-out",
+    "summary": "A break from 24 hours to 6 weeks."
+  }
+}

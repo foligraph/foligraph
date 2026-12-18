@@ -1,0 +1,31 @@
+{
+  "type": "GameRail",
+  "order": 2,
+  "fields": {
+    "title": "New games",
+    "layout": "carousel",
+    "source": "by-hand",
+    "maxItems": 12
+  },
+  "relations": {
+    "shows": [
+      {
+        "to": "casino/games/slots/comet-trail",
+        "badge": "new",
+        "pinnedUntil": "2027-01-15"
+      },
+      {
+        "to": "casino/games/slots/deep-harbour",
+        "badge": "new"
+      },
+      {
+        "to": "casino/games/slots/lantern-festival",
+        "badge": "new"
+      },
+      {
+        "to": "casino/games/slots/frost-fortune",
+        "badge": "jackpot"
+      }
+    ]
+  }
+}

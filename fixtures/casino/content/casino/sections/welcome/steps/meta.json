@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 3,
+  "fields": {
+    "title": "How it works"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/texts/welcome-steps"
+    ]
+  }
+}

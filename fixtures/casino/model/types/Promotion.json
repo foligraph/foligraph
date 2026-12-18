@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Promotion",
+  "label": "Promotion",
+  "group": "promotions",
+  "description": "A campaign for players; its bonuses and terms are its child entries, its audiences say who sees it.",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "maxLength": 160
+    },
+    {
+      "name": "startsAt",
+      "type": "datetime",
+      "required": true
+    },
+    {
+      "name": "endsAt",
+      "type": "datetime"
+    },
+    {
+      "name": "image",
+      "type": "asset"
+    }
+  ]
+}

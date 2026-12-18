@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Questions"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/questions/payments",
+      "casino/widgets/questions/account"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "Leaderboard",
+  "order": 7,
+  "fields": {
+    "title": "Spring spin race",
+    "places": 10,
+    "showFrom": "2027-04-01T10:00:00Z",
+    "showUntil": "2027-04-14T22:00:00Z"
+  },
+  "relations": {
+    "lists": [
+      "casino/promotions/spring-spin-race"
+    ],
+    "onlyIn": [
+      "casino/markets/nordhavn"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://foligraph.com/schemas/meta.json",
+  "title": "Content entry metadata (meta.json)",
+  "type": "object",
+  "required": [
+    "type",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "order": {
+      "type": "number"
+    },
+    "basedOn": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The path of the entry this one is based on: what is not said here comes from it"
+    },
+    "abstract": {
+      "type": "boolean",
+      "description": "A prototype: a pattern for the entries based on it, which applications do not get"
+    },
+    "fields": {
+      "type": "object"
+    },
+    "relations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "required": [
+                "to"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "By relation: what becomes of the targets that come from the base",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hide": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Targets of the base left out here"
+          },
+          "replace": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "A target of the base → the own target in its place"
+          },
+          "after": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "An own target → the target of the base it stands after (\"\" = before the first)"
+          }
+        }
+      }
+    },
+    "locked": {
+      "type": "object",
+      "description": "What the entries based on this one may not change",
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

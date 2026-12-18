@@ -1,0 +1,17 @@
+{
+  "type": "Layout",
+  "order": 1,
+  "fields": {
+    "title": "Standard",
+    "description": "Header, the page, footer. For most pages.",
+    "maxWidth": "xl"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/frame/header",
+      "casino/sections/frame/page-content",
+      "casino/sections/frame/footer",
+      "casino/sections/frame/tab-bar"
+    ]
+  }
+}

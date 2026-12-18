@@ -1,0 +1,13 @@
+{
+  "type": "HeroCarousel",
+  "order": 3,
+  "fields": {
+    "title": "Welcome hero",
+    "height": "tall"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/banners/your-welcome-offer"
+    ]
+  }
+}

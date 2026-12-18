@@ -1,0 +1,21 @@
+{
+  "type": "Bonus",
+  "order": 1,
+  "fields": {
+    "title": "100% deposit match up to €100",
+    "bonusCode": "WELCOME100",
+    "kind": "deposit-match",
+    "conditions": "New players, first deposit of €20 or more. Wagering 30x within 30 days, highest bet €5. 18+. Terms apply."
+  },
+  "relations": {
+    "eligibleGames": [
+      "casino/games/slots/copper-canyon",
+      "casino/games/slots/starfall-sevens",
+      "casino/games/slots/midnight-tram",
+      "casino/games/table/european-roulette"
+    ],
+    "terms": [
+      "casino/promotions/welcome-offer/terms"
+    ]
+  }
+}

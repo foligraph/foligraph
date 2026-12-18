@@ -1,0 +1,7 @@
+{
+  "type": "FaqList",
+  "order": 1,
+  "fields": {
+    "title": "About bonuses"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "Button",
+  "order": 2,
+  "fields": {
+    "label": "Choose Basic",
+    "style": "secondary"
+  },
+  "relations": {
+    "page": [
+      "app/pages/contact"
+    ]
+  }
+}

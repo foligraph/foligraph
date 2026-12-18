@@ -1,0 +1,346 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://foligraph.com/schemas/view-definition.json",
+  "title": "View definition",
+  "type": "object",
+  "required": [
+    "name",
+    "root"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "anyOf": [
+      {
+        "required": [
+          "follow"
+        ]
+      },
+      {
+        "required": [
+          "where"
+        ]
+      }
+    ]
+  },
+  "then": {
+    "required": [
+      "follow"
+    ],
+    "properties": {
+      "relations": false,
+      "depth": false,
+      "referenceDepth": false,
+      "referenceChildren": false
+    }
+  },
+  "else": {
+    "required": [
+      "relations",
+      "depth"
+    ]
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deep": {
+          "const": true
+        },
+        "where": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "relation"
+                ]
+              }
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "is": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "contains": {
+                "type": "string",
+                "minLength": 1
+              },
+              "not": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "follow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "where": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "required": [
+              "field"
+            ]
+          },
+          {
+            "required": [
+              "relation"
+            ]
+          }
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "is": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "contains": {
+            "type": "string",
+            "minLength": 1
+          },
+          "not": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "follow": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "root": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "entry"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "entry": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            }
+          }
+        }
+      ]
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32
+    },
+    "referenceDepth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "referenceChildren": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          }
+        }
+      ]
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "fragments": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "by"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "by": {
+                "const": "subtree"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "by"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "by": {
+                "const": "depth"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "by",
+              "groups"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "by": {
+                "const": "fields"
+              },
+              "groups": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

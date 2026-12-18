@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "terms",
+  "label": "Has terms",
+  "required": true,
+  "inverse": "appliesTo",
+  "inverseLabel": "Applies to",
+  "allow": [
+    {
+      "from": [
+        "Bonus",
+        "Tournament"
+      ],
+      "to": [
+        "BonusTerms"
+      ]
+    }
+  ]
+}

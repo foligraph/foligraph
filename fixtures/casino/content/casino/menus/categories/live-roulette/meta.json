@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 4,
+  "fields": {
+    "label": "Live roulette"
+  },
+  "relations": {
+    "opens": [
+      "casino/categories/live-roulette"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Columns",
+  "label": "Columns",
+  "description": "A section whose parts stand side by side.",
+  "group": "sections",
+  "extends": "Section",
+  "arrange": "row",
+  "fields": []
+}

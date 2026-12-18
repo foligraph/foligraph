@@ -1,0 +1,9 @@
+{
+  "type": "Button",
+  "order": 2,
+  "fields": {
+    "label": "Subscribe",
+    "href": "https://acme.example/subscribe",
+    "style": "primary"
+  }
+}

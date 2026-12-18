@@ -1,0 +1,13 @@
+{
+  "type": "Nav",
+  "order": 3,
+  "fields": {
+    "title": "Mobile tabs",
+    "orientation": "horizontal"
+  },
+  "relations": {
+    "menu": [
+      "casino/menus/mobile"
+    ]
+  }
+}

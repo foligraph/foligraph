@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "posts",
+  "description": "News posts with their authors, for ViewList widgets.",
+  "root": {
+    "type": "Post"
+  },
+  "relations": [
+    "author"
+  ],
+  "depth": 0,
+  "variants": {
+    "teaser": {
+      "fields": [
+        "title",
+        "summary",
+        "date",
+        "cover"
+      ],
+      "relations": []
+    },
+    "list": {
+      "fields": [
+        "title",
+        "date"
+      ],
+      "relations": []
+    }
+  }
+}

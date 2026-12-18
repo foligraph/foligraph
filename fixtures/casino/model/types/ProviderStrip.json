@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "ProviderStrip",
+  "label": "Provider strip",
+  "description": "The logos of game providers, each opening its games.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": []
+}

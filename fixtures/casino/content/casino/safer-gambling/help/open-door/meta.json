@@ -1,0 +1,11 @@
+{
+  "type": "HelpOrganisation",
+  "order": 2,
+  "fields": {
+    "name": "Open Door Counselling (fictional)",
+    "phone": "0800 111 111 (placeholder)",
+    "website": "https://open-door.example",
+    "hours": "Mon–Fri 9:00–21:00",
+    "freeOfCharge": true
+  }
+}

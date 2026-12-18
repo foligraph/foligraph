@@ -1,0 +1,13 @@
+{
+  "type": "Columns",
+  "order": 4,
+  "fields": {
+    "title": "Live tables beside the jackpots"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/lobby/live",
+      "casino/sections/shared/jackpots"
+    ]
+  }
+}

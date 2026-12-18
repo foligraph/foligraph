@@ -1,0 +1,8 @@
+{
+  "type": "FaqItem",
+  "order": 2,
+  "fields": {
+    "question": "How can I pay?",
+    "topic": "payments"
+  }
+}

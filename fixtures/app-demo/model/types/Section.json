@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Section",
+  "label": "Section",
+  "description": "A horizontal band of a page holding widgets.",
+  "group": "pages",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "description": "Editor's label; not shown.",
+      "role": "title"
+    },
+    {
+      "name": "variant",
+      "type": "select",
+      "options": [
+        "default",
+        "muted",
+        "inverted",
+        "accent"
+      ]
+    },
+    {
+      "name": "width",
+      "type": "select",
+      "options": [
+        "narrow",
+        "default",
+        "wide",
+        "full"
+      ]
+    },
+    {
+      "name": "spacing",
+      "type": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    {
+      "name": "anchor",
+      "type": "text"
+    }
+  ]
+}

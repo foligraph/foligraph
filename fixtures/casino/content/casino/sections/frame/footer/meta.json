@@ -1,0 +1,13 @@
+{
+  "type": "Footer",
+  "order": 3,
+  "fields": {
+    "title": "Footer"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/frame/footer-menus",
+      "casino/sections/frame/footer-legal"
+    ]
+  }
+}

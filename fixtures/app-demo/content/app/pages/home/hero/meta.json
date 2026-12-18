@@ -1,0 +1,10 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Hero",
+    "variant": "accent",
+    "width": "full",
+    "spacing": "lg"
+  }
+}

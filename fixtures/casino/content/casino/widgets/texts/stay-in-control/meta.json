@@ -1,0 +1,8 @@
+{
+  "type": "TextBlock",
+  "order": 7,
+  "fields": {
+    "title": "Stay in control",
+    "width": "narrow"
+  }
+}

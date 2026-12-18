@@ -1,0 +1,18 @@
+{
+  "type": "GameRail",
+  "order": 14,
+  "fields": {
+    "title": "Tables for members",
+    "layout": "carousel",
+    "source": "by-hand"
+  },
+  "relations": {
+    "shows": [
+      {
+        "to": "casino/games/live/harbour-roulette",
+        "badge": "exclusive"
+      },
+      "casino/games/live/quayside-blackjack"
+    ]
+  }
+}

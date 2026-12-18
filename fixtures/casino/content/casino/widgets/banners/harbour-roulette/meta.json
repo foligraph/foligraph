@@ -1,0 +1,16 @@
+{
+  "type": "CasinoBanner",
+  "order": 5,
+  "fields": {
+    "title": "Harbour Roulette",
+    "text": "Our own table, with dealers in English and German. 18+.",
+    "ctaLabel": "See the table",
+    "image": "607e7ec8f5f795dd5d6ba639af5c11305be7b7784845fcce022968e7711da4af.svg",
+    "showSaferGamblingNote": true
+  },
+  "relations": {
+    "promotes": [
+      "casino/games/live/harbour-roulette"
+    ]
+  }
+}

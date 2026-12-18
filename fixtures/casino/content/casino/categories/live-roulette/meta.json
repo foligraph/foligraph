@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 4,
+  "fields": {
+    "title": "Live roulette",
+    "slug": "live-roulette",
+    "icon": "live"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "Market",
+  "order": 1,
+  "fields": {
+    "name": "Nordhavn",
+    "code": "NH",
+    "currency": "EUR",
+    "locale": "en-NH",
+    "minAge": 18,
+    "regulator": "Nordhavn Gaming Authority (fictional)",
+    "licenceNumber": "NGA/0000/EXAMPLE",
+    "status": "live"
+  },
+  "relations": {
+    "helpLines": [
+      "casino/safer-gambling/help/playsafe-line"
+    ],
+    "saferTools": [
+      {
+        "to": "casino/safer-gambling/deposit-limit",
+        "mandatory": true
+      },
+      {
+        "to": "casino/safer-gambling/reality-check",
+        "mandatory": true
+      },
+      {
+        "to": "casino/safer-gambling/time-out"
+      },
+      {
+        "to": "casino/safer-gambling/self-exclusion",
+        "mandatory": true
+      }
+    ]
+  }
+}

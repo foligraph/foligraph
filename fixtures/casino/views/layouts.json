@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "layouts",
+  "title": "Layouts",
+  "description": "Every layout composed: its header, footer and other sections with their menus, the licences, and the place where the page goes. One fragment per layout.",
+  "root": {
+    "type": "Layout"
+  },
+  "follow": [
+    {
+      "relation": "parts",
+      "deep": true,
+      "follow": [
+        {
+          "relation": "menu",
+          "follow": [
+            {
+              "relation": "contains",
+              "deep": true,
+              "follow": [
+                {
+                  "relation": "opens"
+                },
+                {
+                  "relation": "shownTo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relation": "lists"
+        },
+        {
+          "relation": "licences",
+          "follow": [
+            {
+              "relation": "helpLines"
+            }
+          ]
+        },
+        {
+          "relation": "shownTo"
+        },
+        {
+          "relation": "onlyIn"
+        }
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 4,
+  "fields": {
+    "label": "Blog"
+  },
+  "relations": {
+    "page": [
+      "app/pages/blog"
+    ]
+  }
+}

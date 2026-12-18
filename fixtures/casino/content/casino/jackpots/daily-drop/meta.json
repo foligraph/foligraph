@@ -1,0 +1,9 @@
+{
+  "type": "Jackpot",
+  "order": 2,
+  "fields": {
+    "name": "Daily Drop",
+    "jackpotId": "daily-drop",
+    "kind": "daily-drop"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "GameProvider",
+  "label": "Game provider",
+  "group": "game-data",
+  "description": "The studio that makes games; it lists them through the inverse \"games\".",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "website",
+      "type": "text"
+    },
+    {
+      "name": "founded",
+      "type": "number"
+    },
+    {
+      "name": "logo",
+      "type": "asset"
+    }
+  ]
+}

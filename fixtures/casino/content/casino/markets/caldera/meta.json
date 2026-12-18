@@ -1,0 +1,18 @@
+{
+  "type": "Market",
+  "order": 3,
+  "fields": {
+    "name": "Caldera",
+    "code": "CA",
+    "currency": "USD",
+    "locale": "en-CA",
+    "minAge": 21,
+    "regulator": "Caldera Gaming Board (fictional)",
+    "status": "planned"
+  },
+  "relations": {
+    "helpLines": [
+      "casino/safer-gambling/help/open-door"
+    ]
+  }
+}

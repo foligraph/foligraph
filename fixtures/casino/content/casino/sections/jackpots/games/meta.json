@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Slots with a jackpot"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/jackpot-slots"
+    ]
+  }
+}

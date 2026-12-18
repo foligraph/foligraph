@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 2,
+  "fields": {
+    "label": "Privacy notice"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/privacy"
+    ]
+  }
+}

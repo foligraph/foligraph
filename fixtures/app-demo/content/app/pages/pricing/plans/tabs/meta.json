@@ -1,0 +1,7 @@
+{
+  "type": "Tabs",
+  "order": 2,
+  "fields": {
+    "label": "Billing period"
+  }
+}

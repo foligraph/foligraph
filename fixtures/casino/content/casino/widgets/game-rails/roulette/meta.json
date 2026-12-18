@@ -1,0 +1,14 @@
+{
+  "type": "GameRail",
+  "order": 9,
+  "fields": {
+    "title": "Roulette",
+    "layout": "carousel",
+    "source": "most-played"
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/live-roulette"
+    ]
+  }
+}

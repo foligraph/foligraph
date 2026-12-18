@@ -1,0 +1,4500 @@
+[
+  {
+    "folder": "Conceptual",
+    "id": "98cd2995-ae3c-44de-820e-d24caa786326",
+    "kind": "table",
+    "name": "Traceability",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "need"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "requirement"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "derives"
+              }
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "scenario"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "verifies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "traceability"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "9830fc77-0102-4e0d-b8d1-2ee5f7f69710",
+    "kind": "wiki",
+    "name": "Specification",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "need"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "requirement"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "derives"
+              }
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "scenario"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "verifies"
+              }
+            },
+            {
+              "types": [
+                "mockup"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "illustrates"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "specification",
+    "wikiDepth": 5,
+    "wikiPageMode": "multi"
+  },
+  {
+    "folder": "Governance",
+    "id": "e4dcfc2d-d8e8-40d2-8bb1-31194aa728c0",
+    "kind": "table",
+    "name": "Requirement coverage",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "requirement"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "via": {
+                "direction": "in",
+                "relationType": "satisfies"
+              }
+            },
+            {
+              "types": [
+                "scenario"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "verifies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "requirement-coverage"
+  },
+  {
+    "folder": "Governance",
+    "id": "cca444ae-016a-448a-b15e-22460c26ef5c",
+    "kind": "table",
+    "name": "Requirement gaps",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "direction": "in",
+              "has": false,
+              "kind": "relation",
+              "relationType": "verifies"
+            },
+            {
+              "direction": "in",
+              "has": false,
+              "join": "or",
+              "kind": "relation",
+              "relationType": "satisfies"
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "requirement"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "requirement-gaps"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "e639e97e-3651-4dbb-bfd6-8e70bc094592",
+    "kind": "static",
+    "name": "Entities of a domain",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "domain",
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "references"
+              }
+            },
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "part-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "domain-entities"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "c329506c-ab58-4fa5-86aa-74ddd1f96f7b",
+    "kind": "static",
+    "name": "Domain map",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "domain"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "6ccef936-4655-4973-8ac0-4c460b951e54": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 0
+      },
+      "73087ec4-95a7-4a57-972a-8f125d6b7ddf": {
+        "height": 220,
+        "width": 1180,
+        "x": 510,
+        "y": 841
+      },
+      "7669736c-2555-48ab-9e5d-18c1aa51d439": {
+        "height": 220,
+        "width": 360,
+        "x": 510,
+        "y": 0
+      },
+      "d5a03d70-d636-471c-b9d8-1c0712f7daf2": {
+        "height": 220,
+        "width": 800,
+        "x": 870,
+        "y": 300
+      },
+      "f683db77-6938-4d64-975c-29f6e8db457b": {
+        "height": 220,
+        "width": 610,
+        "x": 510,
+        "y": 580
+      }
+    },
+    "viewpoint": "domain-map"
+  },
+  {
+    "folder": "Logical",
+    "id": "5a0ba7a8-8933-425b-8625-6c312accc969",
+    "kind": "table",
+    "name": "Domain realisation",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "domain"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "contains": true
+              }
+            },
+            {
+              "via": {
+                "direction": "in",
+                "relationType": "realises"
+              }
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "via": {
+                "direction": "in",
+                "relationType": "realises"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "domain-realisation"
+  },
+  {
+    "expandedNodeIds": [
+      "7669736c-2555-48ab-9e5d-18c1aa51d439"
+    ],
+    "folder": "Conceptual",
+    "id": "d6027cc6-75e5-4800-97d9-d7762a443c64",
+    "kind": "static",
+    "name": "Content Authoring",
+    "nodeIds": [],
+    "partOf": "e639e97e-3651-4dbb-bfd6-8e70bc094592",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "7669736c-2555-48ab-9e5d-18c1aa51d439",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "domain",
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "references"
+              }
+            },
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "part-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "0ce24680-7e75-406c-b65b-422bd65cbfb6": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "2575d2c3-46a6-4adc-b0e9-84af296bd191": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 120
+      },
+      "6ccef936-4655-4973-8ac0-4c460b951e54": {
+        "height": 220,
+        "width": 360,
+        "x": 428.25,
+        "y": 82
+      },
+      "7669736c-2555-48ab-9e5d-18c1aa51d439": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 0
+      },
+      "98cb625e-8327-43c0-8f30-60c2ad044d00": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "d5a03d70-d636-471c-b9d8-1c0712f7daf2": {
+        "height": 220,
+        "width": 360,
+        "x": 428.25,
+        "y": 188.25
+      }
+    },
+    "subject": "7669736c-2555-48ab-9e5d-18c1aa51d439",
+    "viewpoint": "domain-entities"
+  },
+  {
+    "expandedNodeIds": [
+      "d5a03d70-d636-471c-b9d8-1c0712f7daf2"
+    ],
+    "folder": "Conceptual",
+    "id": "a761975f-5196-4f4a-b9bf-cadd99cc7e8a",
+    "kind": "static",
+    "name": "Content Modeling",
+    "nodeIds": [],
+    "partOf": "e639e97e-3651-4dbb-bfd6-8e70bc094592",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "d5a03d70-d636-471c-b9d8-1c0712f7daf2",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "domain",
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "references"
+              }
+            },
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "part-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "0485125a-5a55-40b2-a774-8f4ae4689d13": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 316.25
+      },
+      "581027a5-d984-4a41-b7bc-027f04205f32": {
+        "height": 56,
+        "width": 170,
+        "x": 248.25,
+        "y": 218.125
+      },
+      "98cb625e-8327-43c0-8f30-60c2ad044d00": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 218.125
+      },
+      "d5a03d70-d636-471c-b9d8-1c0712f7daf2": {
+        "height": 402.25,
+        "width": 448.25,
+        "x": 0,
+        "y": 0
+      },
+      "f7a4db42-0e49-42fb-bdbb-b5d1c9d7f20a": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 120
+      }
+    },
+    "subject": "d5a03d70-d636-471c-b9d8-1c0712f7daf2",
+    "viewpoint": "domain-entities"
+  },
+  {
+    "expandedNodeIds": [
+      "f683db77-6938-4d64-975c-29f6e8db457b"
+    ],
+    "folder": "Conceptual",
+    "id": "534a2fae-6f6a-48ba-b873-e6f187e24406",
+    "kind": "static",
+    "name": "Content Lifecycle",
+    "nodeIds": [],
+    "partOf": "e639e97e-3651-4dbb-bfd6-8e70bc094592",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "f683db77-6938-4d64-975c-29f6e8db457b",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "domain",
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "references"
+              }
+            },
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "part-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "0ce24680-7e75-406c-b65b-422bd65cbfb6": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "2575d2c3-46a6-4adc-b0e9-84af296bd191": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "528ced31-b258-4236-8258-1de3d013ce92": {
+        "height": 56,
+        "width": 170,
+        "x": 145.6669921875,
+        "y": 224.25
+      },
+      "6ccef936-4655-4973-8ac0-4c460b951e54": {
+        "height": 220,
+        "width": 360,
+        "x": 259.0166015625,
+        "y": 165.625
+      },
+      "73087ec4-95a7-4a57-972a-8f125d6b7ddf": {
+        "height": 220,
+        "width": 360,
+        "x": 366,
+        "y": 289.875
+      },
+      "7669736c-2555-48ab-9e5d-18c1aa51d439": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 49.875
+      },
+      "76725d4d-d6fc-413f-be82-61c3f66087db": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 120
+      },
+      "98cb625e-8327-43c0-8f30-60c2ad044d00": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "d52b42c8-60f0-4f81-b900-a15ac1922a39": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 301.25
+      },
+      "d5a03d70-d636-471c-b9d8-1c0712f7daf2": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 289.875
+      },
+      "e0e78ea0-6bc5-44ec-9e79-4df598a47f00": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "f683db77-6938-4d64-975c-29f6e8db457b": {
+        "height": 387.25,
+        "width": 360,
+        "x": 579.689453125,
+        "y": 0
+      }
+    },
+    "subject": "f683db77-6938-4d64-975c-29f6e8db457b",
+    "viewpoint": "domain-entities"
+  },
+  {
+    "expandedNodeIds": [
+      "73087ec4-95a7-4a57-972a-8f125d6b7ddf"
+    ],
+    "folder": "Conceptual",
+    "id": "6db03cd8-7254-4152-9bd1-3a9aa8198df5",
+    "kind": "static",
+    "name": "Content Delivery",
+    "nodeIds": [],
+    "partOf": "e639e97e-3651-4dbb-bfd6-8e70bc094592",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "73087ec4-95a7-4a57-972a-8f125d6b7ddf",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "domain",
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "references"
+              }
+            },
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "part-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "0196fcb3-aa1c-4a12-b136-21a6ba2a349b": {
+        "height": 56,
+        "width": 170,
+        "x": 236,
+        "y": 432.75
+      },
+      "0db72656-b610-4033-b94c-447db3fe2449": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 328.5
+      },
+      "2575d2c3-46a6-4adc-b0e9-84af296bd191": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "2597203e-8bb0-47a4-aadd-3fc622cdffa9": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 432.75
+      },
+      "73087ec4-95a7-4a57-972a-8f125d6b7ddf": {
+        "height": 518.75,
+        "width": 436,
+        "x": 557.4541015625,
+        "y": 0
+      },
+      "7669736c-2555-48ab-9e5d-18c1aa51d439": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 166.03125
+      },
+      "76725d4d-d6fc-413f-be82-61c3f66087db": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "866a8cc7-4d04-4928-8455-6a2eee788f50": {
+        "height": 56,
+        "width": 170,
+        "x": 236,
+        "y": 224.25
+      },
+      "98cb625e-8327-43c0-8f30-60c2ad044d00": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "d5a03d70-d636-471c-b9d8-1c0712f7daf2": {
+        "height": 220,
+        "width": 360,
+        "x": 319.2041015625,
+        "y": 0
+      },
+      "e0e78ea0-6bc5-44ec-9e79-4df598a47f00": {
+        "height": 56,
+        "width": 170,
+        "x": 133,
+        "y": 120
+      },
+      "f2f382b4-2d70-41f5-8bd8-5fae11821f69": {
+        "height": 56,
+        "width": 170,
+        "x": 236,
+        "y": 328.5
+      },
+      "f683db77-6938-4d64-975c-29f6e8db457b": {
+        "height": 220,
+        "width": 360,
+        "x": 319.2041015625,
+        "y": 166.03125
+      }
+    },
+    "subject": "73087ec4-95a7-4a57-972a-8f125d6b7ddf",
+    "viewpoint": "domain-entities"
+  },
+  {
+    "expandedNodeIds": [
+      "6ccef936-4655-4973-8ac0-4c460b951e54"
+    ],
+    "folder": "Conceptual",
+    "id": "cf9c42fc-d520-4790-8060-9c756e06573b",
+    "kind": "static",
+    "name": "Asset Storage",
+    "nodeIds": [],
+    "partOf": "e639e97e-3651-4dbb-bfd6-8e70bc094592",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "6ccef936-4655-4973-8ac0-4c460b951e54",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "domain",
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "references"
+              }
+            },
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "part-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "0ce24680-7e75-406c-b65b-422bd65cbfb6": {
+        "height": 56,
+        "width": 170,
+        "x": 30,
+        "y": 120
+      },
+      "6ccef936-4655-4973-8ac0-4c460b951e54": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "subject": "6ccef936-4655-4973-8ac0-4c460b951e54",
+    "viewpoint": "domain-entities"
+  },
+  {
+    "folder": "Governance",
+    "id": "463fbc28-06ae-415a-8c7a-e64726a4d23f",
+    "kind": "table",
+    "name": "Fitness functions",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "fitness-fn"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "adr"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "implements"
+              }
+            },
+            {
+              "via": {
+                "direction": "out",
+                "relationType": "constrains"
+              }
+            }
+          ]
+        }
+      ],
+      "sort": {
+        "by": "property",
+        "key": "characteristic"
+      }
+    },
+    "positions": {},
+    "viewpoint": "fitness-functions"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "ceb93b3a-d761-4d33-b2b9-370d30ad72d7",
+    "kind": "static",
+    "name": "State machine",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "state-machine",
+                "state",
+                "pseudostate",
+                "event"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "lifecycle-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "state-machine"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "c697f43a-10a2-472d-95a6-38ee48b5ccb3",
+    "kind": "table",
+    "name": "Entity lifecycles",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "direction": "in",
+              "has": true,
+              "kind": "relation",
+              "relationType": "lifecycle-of"
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "state-machine"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "lifecycle-of"
+              }
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "via": {
+                "direction": "in",
+                "relationType": "implements"
+              }
+            },
+            {
+              "types": [
+                "scenario"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "verifies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "entity-lifecycles"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "762866df-a788-427d-8d3f-249c477c10e2",
+    "kind": "table",
+    "name": "Event catalogue",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "event"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "via": {
+                "direction": "in",
+                "relationType": "emits"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "event-catalogue"
+  },
+  {
+    "expandedNodeIds": [
+      "8e80bddd-befd-4c33-b307-24c4f9a663b5"
+    ],
+    "folder": "Conceptual",
+    "id": "d797e853-48fe-4612-b6b3-986ecd77b031",
+    "kind": "static",
+    "name": "Change Lifecycle",
+    "nodeIds": [],
+    "partOf": "ceb93b3a-d761-4d33-b2b9-370d30ad72d7",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "8e80bddd-befd-4c33-b307-24c4f9a663b5",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "state-machine",
+                "state",
+                "pseudostate",
+                "event"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "lifecycle-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "1a432fb0-0866-4f2c-a585-142731a9bd5f": {
+        "height": 52,
+        "width": 170,
+        "x": 220,
+        "y": 192
+      },
+      "1e8fe6b2-1818-4c6e-9c25-3e5bbb35f5c8": {
+        "height": 36,
+        "width": 36,
+        "x": 30,
+        "y": 120
+      },
+      "1f144610-23a7-4bef-8456-0f95434f08b3": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 120
+      },
+      "1fe7d705-957d-48c0-a3f2-b7244f9993de": {
+        "height": 220,
+        "width": 320,
+        "x": 1274,
+        "y": 120
+      },
+      "27a276c4-22b7-4bdc-953c-b641ac7abeb1": {
+        "height": 220,
+        "width": 320,
+        "x": 442,
+        "y": 120
+      },
+      "29549fc3-7647-48b6-9e01-ca78c911505e": {
+        "height": 370,
+        "width": 776,
+        "x": 842,
+        "y": 120
+      },
+      "2c732be2-aa34-48d9-af57-7ee579cf14d2": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 552
+      },
+      "36217d22-e068-4f0c-8412-e35250f696f0": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 480
+      },
+      "3f312433-0dd0-434f-961e-732b5af2c07b": {
+        "height": 36,
+        "width": 36,
+        "x": 30,
+        "y": 120
+      },
+      "3ffe9baa-eb05-4019-bb84-489e78b20adc": {
+        "height": 220,
+        "width": 320,
+        "x": 1274,
+        "y": 486.8466796875
+      },
+      "4ddc548a-1a1e-4d0c-8a57-8b191a6d6b21": {
+        "height": 36,
+        "width": 36,
+        "x": 1127,
+        "y": 752.306640625
+      },
+      "4ed83082-c2d5-4d38-8028-8f186cc10ec1": {
+        "height": 1008,
+        "width": 1648,
+        "x": 371,
+        "y": 120
+      },
+      "55512dd7-ac11-4d43-aa9d-2d2bf0ab67b7": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 264
+      },
+      "5b6decef-cd0c-4483-8f75-45071d3154c4": {
+        "height": 36,
+        "width": 36,
+        "x": 173,
+        "y": 398.8466796875
+      },
+      "68de0a78-ac84-430f-9ddc-1db10cae70dc": {
+        "height": 52,
+        "width": 170,
+        "x": 220,
+        "y": 264
+      },
+      "6fbfd0a4-da2b-496c-8d9d-a4ffd5eb70ba": {
+        "height": 1158,
+        "width": 2049,
+        "x": 410,
+        "y": 847.1533203125
+      },
+      "76725d4d-d6fc-413f-be82-61c3f66087db": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "7bedc5df-1e03-4a4f-ade0-f57423fd8fbc": {
+        "height": 370,
+        "width": 792,
+        "x": 30,
+        "y": 120
+      },
+      "7cd221cb-587f-478d-8e68-7be9ece0607b": {
+        "height": 52,
+        "width": 170,
+        "x": 220,
+        "y": 480
+      },
+      "7e70b199-8512-4846-8b51-402692bb81d3": {
+        "height": 52,
+        "width": 170,
+        "x": 220,
+        "y": 120
+      },
+      "8dd5b2ca-4136-48cd-acaa-2996d580f4da": {
+        "height": 220,
+        "width": 320,
+        "x": 426,
+        "y": 120
+      },
+      "8e80bddd-befd-4c33-b307-24c4f9a663b5": {
+        "height": 2035.1533203125,
+        "width": 2489,
+        "x": 248.8466796875,
+        "y": 0
+      },
+      "a488bf4d-2b2d-4fa9-a7f7-6e26580c6ca4": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 408
+      },
+      "a519b0a1-1316-47b0-89b4-c5abd1b89d36": {
+        "height": 220,
+        "width": 320,
+        "x": 742,
+        "y": 192
+      },
+      "aa19ca5f-281b-4d6c-bbaf-05a4a315ae5b": {
+        "height": 52,
+        "width": 170,
+        "x": 220,
+        "y": 336
+      },
+      "ad5e19aa-4636-4117-ac12-397803199797": {
+        "height": 220,
+        "width": 320,
+        "x": 31,
+        "y": 120
+      },
+      "aecef6d6-7311-4de9-8b80-3728ba813177": {
+        "height": 220,
+        "width": 320,
+        "x": 86,
+        "y": 120
+      },
+      "cf732d17-b183-486f-91b0-031e814348b0": {
+        "height": 220,
+        "width": 320,
+        "x": 30,
+        "y": 192
+      },
+      "e6462436-ccf4-4499-8b2a-0a7abd33902e": {
+        "height": 52,
+        "width": 170,
+        "x": 1349,
+        "y": 376
+      },
+      "ea85f5c5-8004-4f4e-9537-7158d2be9f80": {
+        "height": 220,
+        "width": 320,
+        "x": 30,
+        "y": 514
+      },
+      "ead986e2-15b1-4b30-a3a2-fc9a37b732e6": {
+        "height": 36,
+        "width": 36,
+        "x": 528,
+        "y": 120
+      },
+      "ebdadf04-d578-414a-a977-fc880f0d4373": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 336
+      },
+      "edf0585e-5b3e-4a74-8259-e86872ebf2b8": {
+        "height": 52,
+        "width": 170,
+        "x": 220,
+        "y": 408
+      },
+      "ef0977ba-4ed8-4d6b-ab49-00e3f6874977": {
+        "height": 220,
+        "width": 320,
+        "x": 386,
+        "y": 192
+      },
+      "f35b31fc-0d35-484f-b791-2206dfecf271": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 192
+      },
+      "f3a7d745-1592-4a63-a7eb-ec3676d50b0b": {
+        "height": 442,
+        "width": 1092,
+        "x": 277.5556640625,
+        "y": 536
+      },
+      "f683db77-6938-4d64-975c-29f6e8db457b": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 989.576171875
+      },
+      "fb1cd902-8c19-46a6-9076-248191a1a66b": {
+        "height": 220,
+        "width": 320,
+        "x": 86,
+        "y": 120
+      }
+    },
+    "subject": "8e80bddd-befd-4c33-b307-24c4f9a663b5",
+    "viewpoint": "state-machine"
+  },
+  {
+    "expandedNodeIds": [
+      "f70c9ac7-ae22-459a-ab0e-eeccd50ebfec"
+    ],
+    "folder": "Conceptual",
+    "id": "4a0f6758-52af-4a1b-9534-b62862cdf49a",
+    "kind": "static",
+    "name": "Publication Lifecycle",
+    "nodeIds": [],
+    "partOf": "ceb93b3a-d761-4d33-b2b9-370d30ad72d7",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "f70c9ac7-ae22-459a-ab0e-eeccd50ebfec",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "state-machine",
+                "state",
+                "pseudostate",
+                "event"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "entity"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "lifecycle-of"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "069f31c0-602a-4b26-b47e-543eeb9f1f47": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 264
+      },
+      "0c91d5e2-ead1-4e04-b154-7aa03bdbc32b": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 192
+      },
+      "0db72656-b610-4033-b94c-447db3fe2449": {
+        "height": 56,
+        "width": 170,
+        "x": 0,
+        "y": 0
+      },
+      "10b34990-aaad-4545-a8ed-e3bfe947bcdc": {
+        "height": 36,
+        "width": 36,
+        "x": 362,
+        "y": 920.9990234375
+      },
+      "1b9ba1f7-10f5-4692-8174-32096adc73bd": {
+        "height": 220,
+        "width": 320,
+        "x": 677.654296875,
+        "y": 360.9990234375
+      },
+      "394cd7f5-4aae-47aa-96eb-c5524d479b48": {
+        "height": 220,
+        "width": 320,
+        "x": 1447.341796875,
+        "y": 360.9990234375
+      },
+      "4910875e-02df-4063-af97-67a063ea089d": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 120
+      },
+      "4ab6e752-6c3c-4787-8e4b-d8ee37fcd11e": {
+        "height": 220,
+        "width": 320,
+        "x": 603.482421875,
+        "y": 120
+      },
+      "4b442402-cbcf-47f9-b0af-d5f5e6d3081c": {
+        "height": 220,
+        "width": 320,
+        "x": 220,
+        "y": 640.9990234375
+      },
+      "73087ec4-95a7-4a57-972a-8f125d6b7ddf": {
+        "height": 220,
+        "width": 360,
+        "x": 0,
+        "y": 465.4990234375
+      },
+      "b2999954-6861-481b-85b6-bff75b63d324": {
+        "height": 220,
+        "width": 320,
+        "x": 922.412109375,
+        "y": 640.9990234375
+      },
+      "bb120146-170c-4d24-82a6-0c80f4c93443": {
+        "height": 52,
+        "width": 170,
+        "x": 1007.859375,
+        "y": 204
+      },
+      "cd278498-23b6-4930-92cc-16090a26aeb8": {
+        "height": 220,
+        "width": 320,
+        "x": 1241.341796875,
+        "y": 120
+      },
+      "ddb4003a-ad1b-4b8d-baae-053e7c6dc15c": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 408
+      },
+      "ef4bed3f-3c69-4996-a80e-74b7297313cf": {
+        "height": 52,
+        "width": 170,
+        "x": 30,
+        "y": 336
+      },
+      "f70c9ac7-ae22-459a-ab0e-eeccd50ebfec": {
+        "height": 986.9990234375,
+        "width": 1797.341796875,
+        "x": 253.482421875,
+        "y": 0
+      }
+    },
+    "subject": "f70c9ac7-ae22-459a-ab0e-eeccd50ebfec",
+    "viewpoint": "state-machine"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "4624fafe-570c-46c3-821e-706f0526371d",
+    "kind": "warnier",
+    "name": "Process",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "process",
+                "step"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "process"
+  },
+  {
+    "expandedNodeIds": [
+      "2dfbb02d-8eb3-4bc6-b8d0-be836d7fb888"
+    ],
+    "folder": "Conceptual",
+    "id": "476042c7-1ad0-4fa6-abca-4d7984ff7802",
+    "kind": "warnier",
+    "name": "Deliver a content change",
+    "nodeIds": [],
+    "partOf": "4624fafe-570c-46c3-821e-706f0526371d",
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "2dfbb02d-8eb3-4bc6-b8d0-be836d7fb888",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "process",
+                "step"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "subject": "2dfbb02d-8eb3-4bc6-b8d0-be836d7fb888",
+    "viewpoint": "process"
+  },
+  {
+    "expandedNodeIds": [
+      "10b3c618-4c1e-4a3e-83fe-bfea333aafa0"
+    ],
+    "folder": "Conceptual",
+    "id": "ee53ea82-cf62-4165-86fe-66692a2c0262",
+    "kind": "warnier",
+    "name": "Publish views",
+    "nodeIds": [],
+    "partOf": "4624fafe-570c-46c3-821e-706f0526371d",
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "10b3c618-4c1e-4a3e-83fe-bfea333aafa0",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "process",
+                "step"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "subject": "10b3c618-4c1e-4a3e-83fe-bfea333aafa0",
+    "viewpoint": "process"
+  },
+  {
+    "expandedNodeIds": [
+      "66b0d877-ebda-4e3c-ae7a-d0c4cb58bd50"
+    ],
+    "folder": "Conceptual",
+    "id": "9421dd59-0ef9-4477-88ed-e189cda40b2d",
+    "kind": "warnier",
+    "name": "Change the metamodel",
+    "nodeIds": [],
+    "partOf": "4624fafe-570c-46c3-821e-706f0526371d",
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "66b0d877-ebda-4e3c-ae7a-d0c4cb58bd50",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "process",
+                "step"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "subject": "66b0d877-ebda-4e3c-ae7a-d0c4cb58bd50",
+    "viewpoint": "process"
+  },
+  {
+    "expandedNodeIds": [
+      "94da46a7-cb27-4384-bb72-33dc9e179f4b"
+    ],
+    "folder": "Conceptual",
+    "id": "4c4bdd55-08df-48eb-821e-35de174af84d",
+    "kind": "warnier",
+    "name": "Collect orphaned assets",
+    "nodeIds": [],
+    "partOf": "4624fafe-570c-46c3-821e-706f0526371d",
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "94da46a7-cb27-4384-bb72-33dc9e179f4b",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "process",
+                "step"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "subject": "94da46a7-cb27-4384-bb72-33dc9e179f4b",
+    "viewpoint": "process"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "e4654784-98b0-4f60-8091-53e48d25e43c",
+    "kind": "static",
+    "name": "Screen flow",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "mockup"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "04a7bae2-1ac8-489b-a06e-1cf545eb0cb8": {
+        "height": 190,
+        "width": 220,
+        "x": 720,
+        "y": 280
+      },
+      "09ff30b4-12d8-424e-bfc2-bf0157446df5": {
+        "height": 190,
+        "width": 220,
+        "x": 360,
+        "y": 280
+      },
+      "32650b76-084e-4a1c-8a61-29ac8cd132f2": {
+        "height": 190,
+        "width": 220,
+        "x": 720,
+        "y": 0
+      },
+      "95afa3ce-bf54-49af-aabb-74c549602286": {
+        "height": 190,
+        "width": 220,
+        "x": 360,
+        "y": 0
+      },
+      "c3111bc6-0cf8-46fb-ac82-d92c2c4be8c6": {
+        "height": 190,
+        "width": 220,
+        "x": 1080,
+        "y": 0
+      },
+      "d3ad6072-d266-41f6-b94a-e027f9425615": {
+        "height": 190,
+        "width": 220,
+        "x": 0,
+        "y": 0
+      },
+      "d9138e83-f32c-4a35-ab09-60cdf282e15c": {
+        "height": 190,
+        "width": 220,
+        "x": 0,
+        "y": 280
+      }
+    },
+    "viewpoint": "screen-flow"
+  },
+  {
+    "folder": "Conceptual",
+    "id": "6684ea8e-f7f4-4c1e-a561-613024af9c13",
+    "kind": "table",
+    "name": "Screens",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "mockup"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "via": {
+                "direction": "out",
+                "relationType": "illustrates"
+              }
+            },
+            {
+              "via": {
+                "direction": "out",
+                "relationType": "presented-by"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "screens"
+  },
+  {
+    "folder": "Concerns",
+    "id": "ce3ae62d-d0e3-47ee-b268-2b52835d8c3f",
+    "kind": "static",
+    "name": "Frontend stack",
+    "nodeIds": [
+      "bf6a6a78-0300-450a-b86e-edb10753236c",
+      "5827975e-9c23-480e-8bca-6e5b331f8c3c",
+      "6e737a2d-818a-4d5d-9bad-61ad81e0c97a",
+      "53b9203b-a883-4373-996a-386495cf4c02",
+      "72f22c62-a430-49ad-bc1f-8769f98fd228",
+      "21dff378-bca8-4b3f-93f9-12c60784b935",
+      "9d2f7f5c-46f7-4403-9efc-7619df288a22",
+      "10f8e308-b486-48e8-9323-45e7ff2bc8c8",
+      "7fadf90e-c49d-4372-975f-d4e1e251568a",
+      "5eb840ac-d87e-4e20-be73-1b3c0345a656",
+      "6d1d6284-ae69-4992-948c-89f4d6ada33e"
+    ],
+    "positions": {
+      "10f8e308-b486-48e8-9323-45e7ff2bc8c8": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "21dff378-bca8-4b3f-93f9-12c60784b935": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      },
+      "53b9203b-a883-4373-996a-386495cf4c02": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 260
+      },
+      "5827975e-9c23-480e-8bca-6e5b331f8c3c": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "5eb840ac-d87e-4e20-be73-1b3c0345a656": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 650
+      },
+      "6d1d6284-ae69-4992-948c-89f4d6ada33e": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 910
+      },
+      "6e737a2d-818a-4d5d-9bad-61ad81e0c97a": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "72f22c62-a430-49ad-bc1f-8769f98fd228": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "7fadf90e-c49d-4372-975f-d4e1e251568a": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "9d2f7f5c-46f7-4403-9efc-7619df288a22": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 260
+      },
+      "bf6a6a78-0300-450a-b86e-edb10753236c": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Logical",
+    "id": "8521bf63-9a66-4c73-ab7b-779d24b61f0a",
+    "kind": "static",
+    "name": "Containers of a system",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "system-containers"
+  },
+  {
+    "folder": "Logical",
+    "id": "4367ffc7-1df4-4e2c-b00c-8c5b4a746729",
+    "kind": "static",
+    "name": "System context",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "06597feb-e41f-4139-bcc9-8701916ad041": {
+        "height": 260,
+        "width": 360,
+        "x": 0,
+        "y": 125
+      },
+      "6d06f55d-0094-4b26-a0e4-c03ba5765145": {
+        "height": 170,
+        "width": 150,
+        "x": 1191,
+        "y": 0
+      },
+      "d6faaa37-fe47-420c-b063-eec33caf30cb": {
+        "height": 260,
+        "width": 360,
+        "x": 0,
+        "y": 488.9287109375
+      },
+      "e42074e0-973b-4e05-bfdb-dade4887e71e": {
+        "height": 170,
+        "width": 150,
+        "x": 675,
+        "y": 0
+      },
+      "f0849437-29c8-4d0d-9661-5fe17cfa41bc": {
+        "height": 260,
+        "width": 360,
+        "x": 1086,
+        "y": 642.1435546875
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": 610,
+        "y": 316.072265625
+      },
+      "fd662428-d480-4d99-9b30-b1c1d9a94426": {
+        "height": 260,
+        "width": 360,
+        "x": 1086,
+        "y": 276.072265625
+      }
+    },
+    "viewpoint": "system-context"
+  },
+  {
+    "folder": "Logical",
+    "id": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "kind": "static",
+    "name": "Components of a container",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "container-components"
+  },
+  {
+    "folder": "Logical",
+    "id": "9e4b6683-62e4-4cdb-899d-3aaae72e86a4",
+    "kind": "table",
+    "name": "Responsibilities",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "filters": [
+            {
+              "direction": "out",
+              "has": true,
+              "kind": "relation",
+              "relationType": "satisfies"
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "system",
+                "container",
+                "webapp",
+                "component",
+                "database",
+                "queue"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "requirement"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "satisfies"
+              }
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "scenario"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "verifies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "responsibilities"
+  },
+  {
+    "expandedNodeIds": [
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "folder": "Logical",
+    "id": "5b735c90-8f29-4ed8-92ce-0b239e4c6745",
+    "kind": "static",
+    "name": "Foligraph",
+    "nodeIds": [],
+    "partOf": "8521bf63-9a66-4c73-ab7b-779d24b61f0a",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "04220e6a-c870-48e2-ad78-4c5a63f489b6": {
+        "height": 130,
+        "width": 190,
+        "x": 855.1669921875,
+        "y": 355
+      },
+      "06597feb-e41f-4139-bcc9-8701916ad041": {
+        "height": 260,
+        "width": 360,
+        "x": 273,
+        "y": 1031.4453125
+      },
+      "309dad25-ab42-4635-bf62-d5daf5515ec5": {
+        "height": 260,
+        "width": 460,
+        "x": 661,
+        "y": 525.9990234375
+      },
+      "57e1e9d8-5b12-4f33-9292-01fdd996298f": {
+        "height": 260,
+        "width": 680,
+        "x": 405.083984375,
+        "y": 340
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 420.083984375,
+        "y": 130
+      },
+      "7a4c129a-4e51-4993-a4ee-59bc5096fbf5": {
+        "height": 130,
+        "width": 190,
+        "x": 1117.4462890625,
+        "y": 540.9990234375
+      },
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10": {
+        "height": 260,
+        "width": 900,
+        "x": 830.1669921875,
+        "y": 120
+      },
+      "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a": {
+        "height": 200,
+        "width": 300,
+        "x": 1244.3330078125,
+        "y": 320
+      },
+      "b82f9bcb-c807-4cef-94ad-e53306f5ab24": {
+        "height": 130,
+        "width": 190,
+        "x": 30,
+        "y": 135
+      },
+      "d6faaa37-fe47-420c-b063-eec33caf30cb": {
+        "height": 260,
+        "width": 360,
+        "x": 1986,
+        "y": 220
+      },
+      "e42074e0-973b-4e05-bfdb-dade4887e71e": {
+        "height": 170,
+        "width": 150,
+        "x": 712.1669921875,
+        "y": 0
+      },
+      "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3": {
+        "height": 260,
+        "width": 1120,
+        "x": 1274.3330078125,
+        "y": 120
+      },
+      "f0849437-29c8-4d0d-9661-5fe17cfa41bc": {
+        "height": 260,
+        "width": 360,
+        "x": 1986,
+        "y": 660.72265625
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 715.9990234375,
+        "width": 1574.3330078125,
+        "x": 0,
+        "y": 220
+      },
+      "fd662428-d480-4d99-9b30-b1c1d9a94426": {
+        "height": 260,
+        "width": 360,
+        "x": 1214.3330078125,
+        "y": 1031.4453125
+      }
+    },
+    "subject": "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+    "viewpoint": "system-containers"
+  },
+  {
+    "expandedNodeIds": [
+      "61267752-aabe-4f7e-bb35-9d23efd08249"
+    ],
+    "folder": "Logical",
+    "id": "5fbfbff5-e18e-41ae-8cec-9a818387e9ce",
+    "kind": "static",
+    "name": "Studio",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "61267752-aabe-4f7e-bb35-9d23efd08249",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "04220e6a-c870-48e2-ad78-4c5a63f489b6": {
+        "height": 130,
+        "width": 190,
+        "x": 431,
+        "y": 246.2001953125
+      },
+      "57e1e9d8-5b12-4f33-9292-01fdd996298f": {
+        "height": 260,
+        "width": 680,
+        "x": 842,
+        "y": 0
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 0,
+        "y": 10
+      },
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10": {
+        "height": 260,
+        "width": 900,
+        "x": 406,
+        "y": 0
+      },
+      "e42074e0-973b-4e05-bfdb-dade4887e71e": {
+        "height": 170,
+        "width": 150,
+        "x": 30,
+        "y": 0
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 406.2001953125,
+        "width": 1112,
+        "x": 0,
+        "y": 254.75
+      }
+    },
+    "subject": "61267752-aabe-4f7e-bb35-9d23efd08249",
+    "viewpoint": "container-components"
+  },
+  {
+    "expandedNodeIds": [
+      "57e1e9d8-5b12-4f33-9292-01fdd996298f"
+    ],
+    "folder": "Logical",
+    "id": "efe143cc-bcf4-4d71-9855-6ef5131cee69",
+    "kind": "static",
+    "name": "Studio Helper",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "57e1e9d8-5b12-4f33-9292-01fdd996298f",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "04220e6a-c870-48e2-ad78-4c5a63f489b6": {
+        "height": 130,
+        "width": 190,
+        "x": 817,
+        "y": 329.4267578125
+      },
+      "11a96a9e-f585-4a9b-8ae2-8df566bed43e": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "57e1e9d8-5b12-4f33-9292-01fdd996298f": {
+        "height": 540,
+        "width": 240,
+        "x": 406,
+        "y": 0
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 0,
+        "y": 324.4267578125
+      },
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10": {
+        "height": 260,
+        "width": 900,
+        "x": 131,
+        "y": 876
+      },
+      "8fc12389-3f9f-4a24-b918-ee2c50c68b33": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 400
+      },
+      "b82f9bcb-c807-4cef-94ad-e53306f5ab24": {
+        "height": 130,
+        "width": 190,
+        "x": 406,
+        "y": 705
+      },
+      "b9cf2ffd-4673-4020-af02-15959429173b": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 260
+      },
+      "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3": {
+        "height": 260,
+        "width": 1120,
+        "x": 792,
+        "y": 690
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1066,
+        "width": 1062,
+        "x": 0,
+        "y": 0
+      },
+      "fd662428-d480-4d99-9b30-b1c1d9a94426": {
+        "height": 260,
+        "width": 360,
+        "x": 1261,
+        "y": 210
+      }
+    },
+    "subject": "57e1e9d8-5b12-4f33-9292-01fdd996298f",
+    "viewpoint": "container-components"
+  },
+  {
+    "expandedNodeIds": [
+      "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3"
+    ],
+    "folder": "Logical",
+    "id": "267dcf11-2366-41a5-bc9a-ffd1a2c4af91",
+    "kind": "static",
+    "name": "CLI",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "04220e6a-c870-48e2-ad78-4c5a63f489b6": {
+        "height": 130,
+        "width": 190,
+        "x": 1055.646484375,
+        "y": 246.2001953125
+      },
+      "34f34e4b-0d1a-49a0-a5fa-884f3e07e96f": {
+        "height": 120,
+        "width": 200,
+        "x": 370,
+        "y": 260
+      },
+      "3751d885-844d-416c-8f6f-29465f987870": {
+        "height": 120,
+        "width": 200,
+        "x": 370,
+        "y": 120
+      },
+      "57e1e9d8-5b12-4f33-9292-01fdd996298f": {
+        "height": 260,
+        "width": 680,
+        "x": 1030.646484375,
+        "y": 0
+      },
+      "6a8a18e1-affa-40e6-ac58-46ad2e2ff98d": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "7a4c129a-4e51-4993-a4ee-59bc5096fbf5": {
+        "height": 130,
+        "width": 190,
+        "x": 1222,
+        "y": 880.533203125
+      },
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10": {
+        "height": 658.7001953125,
+        "width": 240,
+        "x": 0,
+        "y": 158.7333984375
+      },
+      "9a331f31-33df-4c32-b3e1-cd78a002f252": {
+        "height": 120,
+        "width": 200,
+        "x": 150,
+        "y": 260
+      },
+      "aa310208-f3be-4554-8e06-a5d90e507c1f": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "acf8a6cd-8439-46d9-a10d-8a10d848e660": {
+        "height": 120,
+        "width": 200,
+        "x": 370,
+        "y": 450.599609375
+      },
+      "b82f9bcb-c807-4cef-94ad-e53306f5ab24": {
+        "height": 130,
+        "width": 190,
+        "x": 636,
+        "y": 246.2001953125
+      },
+      "e42074e0-973b-4e05-bfdb-dade4887e71e": {
+        "height": 170,
+        "width": 150,
+        "x": 156,
+        "y": 0
+      },
+      "ec2ca9eb-e556-47f7-ae7a-466198f50036": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 518.7001953125
+      },
+      "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3": {
+        "height": 590.599609375,
+        "width": 590,
+        "x": 436,
+        "y": 434.93359375
+      },
+      "eeaea05c-ae42-4f04-b001-bb9b2ef4d6fd": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 328.1005859375
+      },
+      "f0849437-29c8-4d0d-9661-5fe17cfa41bc": {
+        "height": 260,
+        "width": 360,
+        "x": 1466.646484375,
+        "y": 855.900390625
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1055.533203125,
+        "width": 1442,
+        "x": 0,
+        "y": 255.6669921875
+      },
+      "fd662428-d480-4d99-9b30-b1c1d9a94426": {
+        "height": 260,
+        "width": 360,
+        "x": 1466.646484375,
+        "y": 436.8671875
+      }
+    },
+    "subject": "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3",
+    "viewpoint": "container-components"
+  },
+  {
+    "expandedNodeIds": [
+      "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a"
+    ],
+    "folder": "Logical",
+    "id": "8e8234ca-07cd-4cf8-9c78-3c43b0e74d7f",
+    "kind": "static",
+    "name": "MCP Server",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "04220e6a-c870-48e2-ad78-4c5a63f489b6": {
+        "height": 130,
+        "width": 190,
+        "x": 491,
+        "y": 0
+      },
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10": {
+        "height": 260,
+        "width": 900,
+        "x": 0,
+        "y": 236.2001953125
+      },
+      "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a": {
+        "height": 200,
+        "width": 300,
+        "x": 436,
+        "y": 216.2001953125
+      },
+      "d6faaa37-fe47-420c-b063-eec33caf30cb": {
+        "height": 260,
+        "width": 360,
+        "x": 932,
+        "y": 435.2001953125
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 446.2001953125,
+        "width": 766,
+        "x": 0,
+        "y": 0
+      },
+      "fd662428-d480-4d99-9b30-b1c1d9a94426": {
+        "height": 260,
+        "width": 360,
+        "x": 932,
+        "y": 73.7001953125
+      }
+    },
+    "subject": "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a",
+    "viewpoint": "container-components"
+  },
+  {
+    "expandedNodeIds": [
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10"
+    ],
+    "folder": "Logical",
+    "id": "7539849f-44b1-4c60-9262-df196f128d5c",
+    "kind": "static",
+    "name": "Core Package",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "814f9a5c-ed1f-4190-8c5b-72393a186b10",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "3751d885-844d-416c-8f6f-29465f987870": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "57e1e9d8-5b12-4f33-9292-01fdd996298f": {
+        "height": 260,
+        "width": 680,
+        "x": 826,
+        "y": 616.2001953125
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 195,
+        "y": 626.2001953125
+      },
+      "6a8a18e1-affa-40e6-ac58-46ad2e2ff98d": {
+        "height": 120,
+        "width": 200,
+        "x": 900,
+        "y": 120
+      },
+      "814f9a5c-ed1f-4190-8c5b-72393a186b10": {
+        "height": 540,
+        "width": 600,
+        "x": 0,
+        "y": 0
+      },
+      "9a331f31-33df-4c32-b3e1-cd78a002f252": {
+        "height": 120,
+        "width": 200,
+        "x": 503.2958984375,
+        "y": 120
+      },
+      "aa310208-f3be-4554-8e06-a5d90e507c1f": {
+        "height": 120,
+        "width": 200,
+        "x": 116.7041015625,
+        "y": 400
+      },
+      "abcdcb3d-897d-4452-a1db-60c4d3243ba9": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "acf8a6cd-8439-46d9-a10d-8a10d848e660": {
+        "height": 120,
+        "width": 200,
+        "x": 240,
+        "y": 120
+      },
+      "aec9fe91-d6a1-4ac3-9d4b-25c3a0e4784a": {
+        "height": 200,
+        "width": 300,
+        "x": 796,
+        "y": 0
+      },
+      "ec2ca9eb-e556-47f7-ae7a-466198f50036": {
+        "height": 120,
+        "width": 200,
+        "x": 380,
+        "y": 400
+      },
+      "ed2aa9bc-fb14-4489-98e4-e6df9eef97c3": {
+        "height": 260,
+        "width": 1120,
+        "x": 640,
+        "y": 280
+      },
+      "eeaea05c-ae42-4f04-b001-bb9b2ef4d6fd": {
+        "height": 120,
+        "width": 200,
+        "x": 380,
+        "y": 120
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 806.2001953125,
+        "width": 1790,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "subject": "814f9a5c-ed1f-4190-8c5b-72393a186b10",
+    "viewpoint": "container-components"
+  },
+  {
+    "expandedNodeIds": [
+      "309dad25-ab42-4635-bf62-d5daf5515ec5"
+    ],
+    "folder": "Logical",
+    "id": "dcbe90db-a13c-4309-bf71-29eb8a8a5a60",
+    "kind": "static",
+    "name": "Client SDK",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "309dad25-ab42-4635-bf62-d5daf5515ec5",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "06597feb-e41f-4139-bcc9-8701916ad041": {
+        "height": 260,
+        "width": 360,
+        "x": 716,
+        "y": 0
+      },
+      "309dad25-ab42-4635-bf62-d5daf5515ec5": {
+        "height": 466.2001953125,
+        "width": 240,
+        "x": 0,
+        "y": 0
+      },
+      "6bf9a321-3cc0-4c2a-9ce9-e5e53c6050f2": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 326.2001953125
+      },
+      "7a4c129a-4e51-4993-a4ee-59bc5096fbf5": {
+        "height": 130,
+        "width": 190,
+        "x": 436,
+        "y": 168.099609375
+      },
+      "ef881a09-2453-417b-a72a-b9b49044f30f": {
+        "height": 120,
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 496.2001953125,
+        "width": 656,
+        "x": 0,
+        "y": 1.900390625
+      }
+    },
+    "subject": "309dad25-ab42-4635-bf62-d5daf5515ec5",
+    "viewpoint": "container-components"
+  },
+  {
+    "folder": "Logical",
+    "id": "c3cf31a7-6378-4e03-b489-26db1fb7e789",
+    "kind": "matrix",
+    "name": "Container dependencies",
+    "nodeIds": [],
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "database",
+                "queue"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "container-dependencies"
+  },
+  {
+    "folder": "Governance",
+    "id": "3901f3a2-93ba-4233-bcf0-e2332902ee97",
+    "kind": "table",
+    "name": "Decisions",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "adr"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "fitness-fn"
+              ],
+              "via": {
+                "direction": "in",
+                "relationType": "implements"
+              }
+            },
+            {
+              "via": {
+                "direction": "out",
+                "relationType": "constrains"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {},
+    "viewpoint": "decisions"
+  },
+  {
+    "folder": "Governance",
+    "id": "86637727-3ef0-486a-87af-9181244c8cd6",
+    "kind": "wiki",
+    "name": "Decision log",
+    "nodeIds": [],
+    "pipeline": {
+      "levels": [
+        {
+          "ways": [
+            {
+              "types": [
+                "adr"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "adr"
+              ],
+              "via": {
+                "direction": "out",
+                "relationType": "supersedes"
+              }
+            }
+          ]
+        }
+      ],
+      "sort": {
+        "by": "property",
+        "desc": true,
+        "key": "date"
+      }
+    },
+    "positions": {},
+    "viewpoint": "decision-log",
+    "wikiDepth": 5,
+    "wikiPageMode": "multi"
+  },
+  {
+    "folder": "Concerns",
+    "id": "3a52b2bd-3f04-4253-8d1b-485b6a2b1290",
+    "kind": "static",
+    "name": "Accessibility",
+    "nodeIds": [
+      "aee51dbb-1514-4952-839f-0a28324f300e",
+      "b21dcd6c-ccbe-4a34-a703-163f6606a083",
+      "0cda21e2-ce5b-4a0b-960a-b7971222c62e",
+      "db109d51-30e6-40b8-9813-cef5e42f3ae6",
+      "a2fe4c69-ae64-4712-9e10-623df4753849",
+      "ceb8edd9-9101-4541-ac23-c39d23371175",
+      "e51f00fd-bd20-4181-90e1-6b0c35dda4e8",
+      "158267d0-b0e0-4760-b42d-2242d57780fa",
+      "35e675da-68e4-4d0d-b1c3-fe49f3275e80",
+      "53ca804b-052f-4c17-92ac-543e5a5f7b86",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+      "61267752-aabe-4f7e-bb35-9d23efd08249"
+    ],
+    "positions": {
+      "0cda21e2-ce5b-4a0b-960a-b7971222c62e": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "158267d0-b0e0-4760-b42d-2242d57780fa": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "35e675da-68e4-4d0d-b1c3-fe49f3275e80": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "53ca804b-052f-4c17-92ac-543e5a5f7b86": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 780
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 30,
+        "y": 480
+      },
+      "a2fe4c69-ae64-4712-9e10-623df4753849": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "aee51dbb-1514-4952-839f-0a28324f300e": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "b21dcd6c-ccbe-4a34-a703-163f6606a083": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "ceb8edd9-9101-4541-ac23-c39d23371175": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      },
+      "db109d51-30e6-40b8-9813-cef5e42f3ae6": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 520
+      },
+      "e51f00fd-bd20-4181-90e1-6b0c35dda4e8": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 520
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "768d0753-b51c-41d9-be06-a5b5fc477eca",
+    "kind": "static",
+    "name": "API evolution",
+    "nodeIds": [
+      "51dbe5e9-9e79-41bc-ab38-a3ec7da7a4df",
+      "dcd47914-43c0-4f79-9846-81fafe9fe976",
+      "eda134fb-e797-446d-8c54-cdcc8da1abd8",
+      "b65b06b8-058d-432d-8be8-ff82f5e05e08",
+      "cee18d38-9480-40c4-939c-d5e019683218",
+      "176e1878-bc3c-44ea-8c34-a985c60eb2e2",
+      "9873c11d-3052-4f9c-a79d-1a2842121082",
+      "84ced07c-19d9-4cf7-8d73-ef6244c41443",
+      "a9efff0f-429c-4756-97b0-26bce76add34",
+      "66aeaa9c-bd8e-443e-8f77-c3f4cc7abce6",
+      "4ba1f5b3-4f7c-4632-8023-d5b2c68c79a8",
+      "588a0b70-c788-46e9-b5db-f002f6a8d034",
+      "9059fd6b-1e81-448f-976d-f6f04a4a45d1",
+      "1332f1e8-b9ac-4b0b-82a7-635f84694a35",
+      "3705d918-9093-4daa-970d-ed836b4c744b",
+      "7d6b5976-91d0-4927-8baf-94ce997d8ec4",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "1332f1e8-b9ac-4b0b-82a7-635f84694a35": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 390
+      },
+      "176e1878-bc3c-44ea-8c34-a985c60eb2e2": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1300
+      },
+      "3705d918-9093-4daa-970d-ed836b4c744b": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 910
+      },
+      "4ba1f5b3-4f7c-4632-8023-d5b2c68c79a8": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1300
+      },
+      "51dbe5e9-9e79-41bc-ab38-a3ec7da7a4df": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "588a0b70-c788-46e9-b5db-f002f6a8d034": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "66aeaa9c-bd8e-443e-8f77-c3f4cc7abce6": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 780
+      },
+      "7d6b5976-91d0-4927-8baf-94ce997d8ec4": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1170
+      },
+      "84ced07c-19d9-4cf7-8d73-ef6244c41443": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      },
+      "9059fd6b-1e81-448f-976d-f6f04a4a45d1": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "9873c11d-3052-4f9c-a79d-1a2842121082": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "a9efff0f-429c-4756-97b0-26bce76add34": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 260
+      },
+      "b65b06b8-058d-432d-8be8-ff82f5e05e08": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 260
+      },
+      "cee18d38-9480-40c4-939c-d5e019683218": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 780
+      },
+      "dcd47914-43c0-4f79-9846-81fafe9fe976": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "eda134fb-e797-446d-8c54-cdcc8da1abd8": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "4cfdc4d5-34c8-474c-9ad1-a6e729a06dee",
+    "kind": "static",
+    "name": "Caching",
+    "nodeIds": [
+      "96ee8b30-b3b1-465c-af11-b15914b75f48",
+      "17af77e7-dedb-48cf-8cd2-ba1c4968fc77",
+      "4211b31b-45eb-4d33-9da2-f556e0ce555a",
+      "66f2c308-9ebf-4d73-9b1a-3345cf373e56",
+      "fc75cb98-f29b-4f5f-bae3-225774d5704c",
+      "e7d8657f-3396-44a0-bfbf-bd2a0244486d",
+      "aa9e5f76-c330-44ed-8e39-e83a6f5a4560",
+      "19ebd97a-fa9c-4a2e-8b62-aa5ed2b2fc2b",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "17af77e7-dedb-48cf-8cd2-ba1c4968fc77": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "19ebd97a-fa9c-4a2e-8b62-aa5ed2b2fc2b": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "4211b31b-45eb-4d33-9da2-f556e0ce555a": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "66f2c308-9ebf-4d73-9b1a-3345cf373e56": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "96ee8b30-b3b1-465c-af11-b15914b75f48": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "aa9e5f76-c330-44ed-8e39-e83a6f5a4560": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "e7d8657f-3396-44a0-bfbf-bd2a0244486d": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 390
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      },
+      "fc75cb98-f29b-4f5f-bae3-225774d5704c": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "7b17bb93-dfce-4653-8b57-8f28ea84110b",
+    "kind": "static",
+    "name": "CI/CD pipeline",
+    "nodeIds": [
+      "e253f7aa-bade-48a8-829a-0ef64f9cb309",
+      "2ab4562e-fd21-44e2-a4ee-93bd2a000115",
+      "3bc3bdd7-4f86-4642-89c2-52dbb6ae6435",
+      "a3a8a90d-8e37-4d39-b6f8-7f40d3404944",
+      "3002fe38-4ff6-4c7a-8ae4-0099f913c152",
+      "32eeae2d-c02b-4498-9937-e10433c0df35",
+      "1dce5aa1-7f26-44cc-8470-ace84d8ec822",
+      "896b61cb-718c-4d24-9241-ad841f0b369a",
+      "9e2f4061-b840-40a7-b52a-8edd73718854",
+      "176aced0-6b02-4b55-872b-0e1c6cd69e2e",
+      "70e64cb5-f775-41ab-9a49-3a72e1035d7d",
+      "893b8f87-0a15-48d7-9219-033d0c57416b",
+      "1075a35e-2dac-4dba-a10e-33cb8efdb948",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "1075a35e-2dac-4dba-a10e-33cb8efdb948": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 910
+      },
+      "176aced0-6b02-4b55-872b-0e1c6cd69e2e": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "1dce5aa1-7f26-44cc-8470-ace84d8ec822": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1040
+      },
+      "2ab4562e-fd21-44e2-a4ee-93bd2a000115": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "3002fe38-4ff6-4c7a-8ae4-0099f913c152": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "32eeae2d-c02b-4498-9937-e10433c0df35": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 780
+      },
+      "3bc3bdd7-4f86-4642-89c2-52dbb6ae6435": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 780
+      },
+      "70e64cb5-f775-41ab-9a49-3a72e1035d7d": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "893b8f87-0a15-48d7-9219-033d0c57416b": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 650
+      },
+      "896b61cb-718c-4d24-9241-ad841f0b369a": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "9e2f4061-b840-40a7-b52a-8edd73718854": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 260
+      },
+      "a3a8a90d-8e37-4d39-b6f8-7f40d3404944": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1040
+      },
+      "e253f7aa-bade-48a8-829a-0ef64f9cb309": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "f66fe416-207c-44fb-abe4-b7c181d23c1c",
+    "kind": "static",
+    "name": "Data consistency",
+    "nodeIds": [
+      "6ab55380-63d0-406e-8758-96a869969153",
+      "e5658938-cf8f-4cd1-b73f-286911917b61",
+      "90af76c0-75ed-47f3-a15f-99b0a7b0087a",
+      "92b8488a-9369-4d49-abce-71aaea3c3d6d",
+      "c031ddd0-b2ff-4bea-8821-9e01f157438e",
+      "f52890e3-24a8-48f9-9fd6-da3283ce80f5",
+      "0ce0babc-2e26-40fd-a3e0-e263c1194f09",
+      "c53e7868-a923-4981-ab15-4aaeaf606174",
+      "e8738b1c-0d68-492b-86cb-728d8d3b00ac",
+      "8b245cc4-d957-49ce-939c-ae1dc397beed",
+      "990f4cf0-152a-4eb6-aa1a-b04ccc7596d6",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "0ce0babc-2e26-40fd-a3e0-e263c1194f09": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 390
+      },
+      "6ab55380-63d0-406e-8758-96a869969153": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "8b245cc4-d957-49ce-939c-ae1dc397beed": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 520
+      },
+      "90af76c0-75ed-47f3-a15f-99b0a7b0087a": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 520
+      },
+      "92b8488a-9369-4d49-abce-71aaea3c3d6d": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      },
+      "990f4cf0-152a-4eb6-aa1a-b04ccc7596d6": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 650
+      },
+      "c031ddd0-b2ff-4bea-8821-9e01f157438e": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 520
+      },
+      "c53e7868-a923-4981-ab15-4aaeaf606174": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "e5658938-cf8f-4cd1-b73f-286911917b61": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "e8738b1c-0d68-492b-86cb-728d8d3b00ac": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      },
+      "f52890e3-24a8-48f9-9fd6-da3283ce80f5": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 130
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "353e5a35-ca08-451a-a807-43e91513fcb0",
+    "kind": "static",
+    "name": "Dependency hygiene",
+    "nodeIds": [
+      "b92f9378-fef7-450c-b5a0-7b0ca13fcda2",
+      "da418af3-05e7-4ccf-a766-4fc4d12c5a5a",
+      "0731d476-9002-4ffd-85fe-24cc716fc9a6",
+      "2ac18ad0-695b-434e-8a32-2abc5210fa12",
+      "9b9bf3c8-d534-40d9-92c6-1de30099ab7a",
+      "063e173b-abe2-408e-b0df-0a2d21bcbe3f",
+      "37fe708b-6b5b-4926-b2a9-ac0cd4bb3c98",
+      "88e7015c-bbe8-4687-b30f-d346e2610b2f",
+      "9e480389-b785-4768-a3fd-1dab6b5df5bb",
+      "7d9de09e-c10d-4bf4-a383-95b0a82b8219",
+      "c54b7d7e-ca40-41db-9b01-96045b67ba88",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "063e173b-abe2-408e-b0df-0a2d21bcbe3f": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 390
+      },
+      "0731d476-9002-4ffd-85fe-24cc716fc9a6": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 390
+      },
+      "2ac18ad0-695b-434e-8a32-2abc5210fa12": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 520
+      },
+      "37fe708b-6b5b-4926-b2a9-ac0cd4bb3c98": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 520
+      },
+      "7d9de09e-c10d-4bf4-a383-95b0a82b8219": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 390
+      },
+      "88e7015c-bbe8-4687-b30f-d346e2610b2f": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "9b9bf3c8-d534-40d9-92c6-1de30099ab7a": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "9e480389-b785-4768-a3fd-1dab6b5df5bb": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "b92f9378-fef7-450c-b5a0-7b0ca13fcda2": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "c54b7d7e-ca40-41db-9b01-96045b67ba88": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 520
+      },
+      "da418af3-05e7-4ccf-a766-4fc4d12c5a5a": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "e6b2859c-8fe8-4163-badd-5cbf13cec193",
+    "kind": "static",
+    "name": "Integration resilience",
+    "nodeIds": [
+      "fe61ace8-ee1b-4b7f-98ff-55f117e9b256",
+      "18fb29e4-7c2f-416a-b9e3-4ecb42654940",
+      "68b6acc5-8136-4713-a28b-c1aa3eb4173c",
+      "fd8276ba-2868-49b1-b845-f67f0733c349",
+      "05fedad0-f6b3-4d28-8da0-b930586a7ebc",
+      "e7fc449a-7fb8-4000-979d-1e561b3c0045",
+      "f3f49de0-71d0-4de3-b8a4-f2e6e9eeda13",
+      "996feb30-a439-47b0-8ac6-fb41136a9c82",
+      "0f31ec5a-ff7b-483c-8c5d-0af0d074f394",
+      "10612d4d-0fe9-4fe1-bbc5-c5f3c284d740",
+      "638a02e7-f551-4328-9e30-a9c9f7606d39",
+      "b2a7e193-979c-404f-a3fd-ffa04b6fe3a8",
+      "12957a49-e6de-4f87-8ebf-a60b6fa2af48",
+      "c02b69b5-cfda-4564-9a15-59ce5df95de2",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "05fedad0-f6b3-4d28-8da0-b930586a7ebc": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1040
+      },
+      "0f31ec5a-ff7b-483c-8c5d-0af0d074f394": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1040
+      },
+      "10612d4d-0fe9-4fe1-bbc5-c5f3c284d740": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "12957a49-e6de-4f87-8ebf-a60b6fa2af48": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 390
+      },
+      "18fb29e4-7c2f-416a-b9e3-4ecb42654940": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "638a02e7-f551-4328-9e30-a9c9f7606d39": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "68b6acc5-8136-4713-a28b-c1aa3eb4173c": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "996feb30-a439-47b0-8ac6-fb41136a9c82": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 390
+      },
+      "b2a7e193-979c-404f-a3fd-ffa04b6fe3a8": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "c02b69b5-cfda-4564-9a15-59ce5df95de2": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 780
+      },
+      "e7fc449a-7fb8-4000-979d-1e561b3c0045": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      },
+      "f3f49de0-71d0-4de3-b8a4-f2e6e9eeda13": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      },
+      "fd8276ba-2868-49b1-b845-f67f0733c349": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 390
+      },
+      "fe61ace8-ee1b-4b7f-98ff-55f117e9b256": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "81a90a23-c7a0-44b2-8da5-52e0901bee87",
+    "kind": "static",
+    "name": "Mobile and perceived performance",
+    "nodeIds": [
+      "a3a00dd5-2779-472a-88d2-d30b6ff16ec2",
+      "5b9eb820-84d3-4e1f-975b-4e1e8a2f1709",
+      "237d72fc-80c8-44fc-8c70-8d9735b76055",
+      "d89ae620-83cc-4faf-a694-2b6152cc23fa",
+      "50d15759-6c8f-407a-8d56-466fb65a35e0",
+      "374a0046-bb40-4ec0-bf27-42ee39ea6d96",
+      "73e4b8a0-4437-4ff9-9899-9c9fb3dd7b95",
+      "36d790af-9182-4a21-84fe-034c4d123c73",
+      "5eee3683-a976-4d28-a799-35334f8d9ebe",
+      "74d1f20e-e594-42f9-b8f8-1c09a9d76620",
+      "bc2311c0-ff28-4fe2-a8a9-3baab5cb6975",
+      "01414534-b657-44a7-af11-bfa85531cc99",
+      "df394759-68bb-45f5-9aff-687716503dff",
+      "7058980d-e469-4ed1-8907-60afd6e34943",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+      "61267752-aabe-4f7e-bb35-9d23efd08249"
+    ],
+    "positions": {
+      "01414534-b657-44a7-af11-bfa85531cc99": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "237d72fc-80c8-44fc-8c70-8d9735b76055": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 390
+      },
+      "36d790af-9182-4a21-84fe-034c4d123c73": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 520
+      },
+      "374a0046-bb40-4ec0-bf27-42ee39ea6d96": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "50d15759-6c8f-407a-8d56-466fb65a35e0": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 650
+      },
+      "5b9eb820-84d3-4e1f-975b-4e1e8a2f1709": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "5eee3683-a976-4d28-a799-35334f8d9ebe": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 650
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 30,
+        "y": 480
+      },
+      "7058980d-e469-4ed1-8907-60afd6e34943": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 910
+      },
+      "73e4b8a0-4437-4ff9-9899-9c9fb3dd7b95": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 390
+      },
+      "74d1f20e-e594-42f9-b8f8-1c09a9d76620": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "a3a00dd5-2779-472a-88d2-d30b6ff16ec2": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "bc2311c0-ff28-4fe2-a8a9-3baab5cb6975": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 130
+      },
+      "d89ae620-83cc-4faf-a694-2b6152cc23fa": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 520
+      },
+      "df394759-68bb-45f5-9aff-687716503dff": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 650
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "aeb8ce0f-4a14-4b1e-afe5-666dd97674ce",
+    "kind": "static",
+    "name": "Module boundaries",
+    "nodeIds": [
+      "7f99d7d2-bd02-4eee-b4db-4e9d9345dcb5",
+      "0ccc40db-41e8-4365-b4d2-3a3c0eb35bcd",
+      "205ca6cb-3890-48f2-9d27-8525c2f9e97b",
+      "301586e0-bd52-4351-bdc8-95f7facf6cce",
+      "0aec65a3-be3f-48f4-a6c3-1d4b9ef465be",
+      "630ecc08-5a42-4398-b50d-5a89dafd6b07",
+      "4540239e-64b2-431f-a326-8081870e8178",
+      "fbd98861-7140-48b5-8689-b67bf060a7d3",
+      "de3c41f5-c83d-4ca1-95d7-4ba1f03d42b7",
+      "e5d5c9a2-bd58-4fdb-9ba5-1a58646e4cfb",
+      "80b19206-a46f-42da-8ab0-fe29db149003",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "0aec65a3-be3f-48f4-a6c3-1d4b9ef465be": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "0ccc40db-41e8-4365-b4d2-3a3c0eb35bcd": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "205ca6cb-3890-48f2-9d27-8525c2f9e97b": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 260
+      },
+      "301586e0-bd52-4351-bdc8-95f7facf6cce": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 390
+      },
+      "4540239e-64b2-431f-a326-8081870e8178": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 390
+      },
+      "630ecc08-5a42-4398-b50d-5a89dafd6b07": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 260
+      },
+      "7f99d7d2-bd02-4eee-b4db-4e9d9345dcb5": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "80b19206-a46f-42da-8ab0-fe29db149003": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 260
+      },
+      "de3c41f5-c83d-4ca1-95d7-4ba1f03d42b7": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "e5d5c9a2-bd58-4fdb-9ba5-1a58646e4cfb": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      },
+      "fbd98861-7140-48b5-8689-b67bf060a7d3": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "5031c707-1902-47a4-9c19-8e7afc1fe3a8",
+    "kind": "static",
+    "name": "Release and versioning",
+    "nodeIds": [
+      "7d9b437e-2532-41da-b4b0-78d8f90c5f2b",
+      "cccd71e7-56a0-4d24-a609-f265d6f2fcd7",
+      "e19fc1ee-0f3d-4465-a12f-39a745ffc74d",
+      "ada368c9-c703-4b06-ad61-0d636a4ef2bd",
+      "392ee914-1fd9-4153-8658-b588300e9fe7",
+      "49ab6ee5-de3e-48f8-b950-c639ff2bc78d",
+      "6344180c-1d5c-4154-a90b-6882bd4941f3",
+      "b574848b-1f3f-4ac2-a2df-21a36109461d",
+      "aff93a0c-331c-45fb-84d2-8b02d7967bc8",
+      "4f1f3ac7-c03f-4845-bbe3-dbcf2c40c585",
+      "da6db53c-752e-4e4c-8912-dd8f46f304e6",
+      "49139a00-4f96-417b-8829-c59d4915fd12",
+      "2dcfe7d3-3744-4c68-b98b-1a00c61e5700",
+      "93d64875-5935-4e88-9638-0d94aed74831",
+      "9f0e325f-fafa-4395-a45d-fea981cd6485",
+      "3692d6a8-7faf-4d0c-9e8a-4f09719716b8",
+      "7937a4ef-3d0c-42ab-97a2-25f4d40336f6",
+      "26bac80b-95b4-4981-b043-94b0337f079f",
+      "c71cefb1-0694-407d-9709-f2f6d28b4d58",
+      "ad85253f-97fe-452e-bbe7-2088c86682fd",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "26bac80b-95b4-4981-b043-94b0337f079f": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 390
+      },
+      "2dcfe7d3-3744-4c68-b98b-1a00c61e5700": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1560
+      },
+      "3692d6a8-7faf-4d0c-9e8a-4f09719716b8": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 780
+      },
+      "392ee914-1fd9-4153-8658-b588300e9fe7": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 910
+      },
+      "49139a00-4f96-417b-8829-c59d4915fd12": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1170
+      },
+      "49ab6ee5-de3e-48f8-b950-c639ff2bc78d": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1170
+      },
+      "4f1f3ac7-c03f-4845-bbe3-dbcf2c40c585": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 650
+      },
+      "6344180c-1d5c-4154-a90b-6882bd4941f3": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1560
+      },
+      "7937a4ef-3d0c-42ab-97a2-25f4d40336f6": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "7d9b437e-2532-41da-b4b0-78d8f90c5f2b": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "93d64875-5935-4e88-9638-0d94aed74831": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "9f0e325f-fafa-4395-a45d-fea981cd6485": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 390
+      },
+      "ad85253f-97fe-452e-bbe7-2088c86682fd": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1170
+      },
+      "ada368c9-c703-4b06-ad61-0d636a4ef2bd": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 650
+      },
+      "aff93a0c-331c-45fb-84d2-8b02d7967bc8": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 520
+      },
+      "b574848b-1f3f-4ac2-a2df-21a36109461d": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "c71cefb1-0694-407d-9709-f2f6d28b4d58": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 780
+      },
+      "cccd71e7-56a0-4d24-a609-f265d6f2fcd7": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "da6db53c-752e-4e4c-8912-dd8f46f304e6": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 910
+      },
+      "e19fc1ee-0f3d-4465-a12f-39a745ffc74d": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 520
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "8ab54fd1-c508-4396-a476-8c5417c4f82a",
+    "kind": "static",
+    "name": "Software supply chain",
+    "nodeIds": [
+      "e93fdd16-1d82-4afc-9ab6-d0704bdaaea7",
+      "2d1f2a54-29d7-4be0-ba51-94071237e622",
+      "5e739d39-e2fa-4866-8c77-0130697d58d4",
+      "8f37b080-73bf-4241-9929-9837a5bd5801",
+      "43c6c198-5b33-4a02-8512-0a95dc01aa4c",
+      "99d7dd78-85c6-4069-9898-8c1fd5826681",
+      "66b07291-be27-4631-9844-1eb3a531b76f",
+      "0892caaa-ab58-4754-ae30-e6770b14559c",
+      "2d895df1-2604-4187-9143-2de5ef14ca31",
+      "faa3e2b8-1df2-4642-a64f-98c6966e9232",
+      "f24405b5-b4cd-4bbf-ac7e-4acb950f35b9",
+      "f1618ea2-e539-4df4-bd4c-26af610b69a1",
+      "10ec2aaa-0103-4bcb-bd97-7b273f4261d1",
+      "8a70bfbe-ae71-4c2b-b1e1-771a5ac32bdf",
+      "5dcf9521-6c19-4936-baa6-405f71d6b784",
+      "35a0cfa4-5d33-4494-b7f4-90dd7f4da7c5",
+      "f2e0f0a7-78ef-4d33-9c28-bc874b0ea136",
+      "d48e680a-f48f-415c-a0be-12c744d6a057",
+      "dd3921fe-6a21-4469-812c-c022beec20e0",
+      "c6eead34-738d-42c7-8830-e159edd19c24",
+      "b986706e-6191-478d-8094-4fb12efa50ec",
+      "d9857fb5-3b18-497f-912e-6d9f2bde2d10",
+      "b25fd3e6-3ca8-4dca-96f9-e872c3c675c8",
+      "64c196eb-6770-4c67-9b5d-d02131e5bf25",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "0892caaa-ab58-4754-ae30-e6770b14559c": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1430
+      },
+      "10ec2aaa-0103-4bcb-bd97-7b273f4261d1": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 910
+      },
+      "2d1f2a54-29d7-4be0-ba51-94071237e622": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "2d895df1-2604-4187-9143-2de5ef14ca31": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "35a0cfa4-5d33-4494-b7f4-90dd7f4da7c5": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "43c6c198-5b33-4a02-8512-0a95dc01aa4c": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 520
+      },
+      "5dcf9521-6c19-4936-baa6-405f71d6b784": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1430
+      },
+      "5e739d39-e2fa-4866-8c77-0130697d58d4": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "64c196eb-6770-4c67-9b5d-d02131e5bf25": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1560
+      },
+      "66b07291-be27-4631-9844-1eb3a531b76f": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1170
+      },
+      "8a70bfbe-ae71-4c2b-b1e1-771a5ac32bdf": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1170
+      },
+      "8f37b080-73bf-4241-9929-9837a5bd5801": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 390
+      },
+      "99d7dd78-85c6-4069-9898-8c1fd5826681": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 910
+      },
+      "b25fd3e6-3ca8-4dca-96f9-e872c3c675c8": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1300
+      },
+      "b986706e-6191-478d-8094-4fb12efa50ec": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 520
+      },
+      "c6eead34-738d-42c7-8830-e159edd19c24": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 390
+      },
+      "d48e680a-f48f-415c-a0be-12c744d6a057": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "d9857fb5-3b18-497f-912e-6d9f2bde2d10": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1040
+      },
+      "dd3921fe-6a21-4469-812c-c022beec20e0": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "e93fdd16-1d82-4afc-9ab6-d0704bdaaea7": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "f1618ea2-e539-4df4-bd4c-26af610b69a1": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 520
+      },
+      "f24405b5-b4cd-4bbf-ac7e-4acb950f35b9": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 390
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      },
+      "f2e0f0a7-78ef-4d33-9c28-bc874b0ea136": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 390
+      },
+      "faa3e2b8-1df2-4642-a64f-98c6966e9232": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "34dae07d-bedb-4777-8cfd-e78b7ebfa159",
+    "kind": "static",
+    "name": "Test strategy",
+    "nodeIds": [
+      "459ecf58-d763-4c0d-8e74-56db50485a2e",
+      "43010922-b7c5-4bad-b713-8404279df107",
+      "35462476-576c-416e-9eaf-39a5e6eb0fc5",
+      "eb451603-f334-41e1-b021-6ca49c46419b",
+      "5f685a15-fa75-4c51-a382-0ffbe12a5214",
+      "add7ab1c-3dfc-41a0-8eca-8e54757cbd97",
+      "3a07343f-19f7-4909-9142-e1ab9c5e5681",
+      "5d32feb1-bd64-461e-aff9-41f8a6960bc9",
+      "53127db8-4751-4a62-a07e-789bbcc7d6ab",
+      "775d2ab9-f6a2-47a0-b96e-3de37d8fe36b",
+      "9cfab6c8-b47b-425e-8550-acb5a8ddf317",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee"
+    ],
+    "positions": {
+      "35462476-576c-416e-9eaf-39a5e6eb0fc5": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 130
+      },
+      "3a07343f-19f7-4909-9142-e1ab9c5e5681": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 390
+      },
+      "43010922-b7c5-4bad-b713-8404279df107": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 0
+      },
+      "459ecf58-d763-4c0d-8e74-56db50485a2e": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "53127db8-4751-4a62-a07e-789bbcc7d6ab": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 0
+      },
+      "5d32feb1-bd64-461e-aff9-41f8a6960bc9": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "5f685a15-fa75-4c51-a382-0ffbe12a5214": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 0
+      },
+      "775d2ab9-f6a2-47a0-b96e-3de37d8fe36b": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 130
+      },
+      "9cfab6c8-b47b-425e-8550-acb5a8ddf317": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 390
+      },
+      "add7ab1c-3dfc-41a0-8eca-8e54757cbd97": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 130
+      },
+      "eb451603-f334-41e1-b021-6ca49c46419b": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 390
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "folder": "Concerns",
+    "id": "397bb63d-e464-44f7-bff3-01e7cc5a4e1e",
+    "kind": "static",
+    "name": "Usability",
+    "nodeIds": [
+      "22ea44aa-ca6a-4fce-8f7c-fc9d77f8934f",
+      "b515a808-7753-4dfa-8984-ca7810cecc9a",
+      "18455660-a2eb-40e8-8460-0d73e964dc14",
+      "0f9ccf9b-bc70-41a1-b81b-62570adf80d4",
+      "0b896f8a-ecf3-4b67-a2bb-6ca37836708e",
+      "19fec13d-b75f-4422-9b71-a1410f379c56",
+      "9a218ac6-a469-43a9-bfe7-3b91c0fd0cc1",
+      "930a7094-76b9-46f5-a781-a20e5c916ffc",
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee",
+      "61267752-aabe-4f7e-bb35-9d23efd08249"
+    ],
+    "positions": {
+      "0b896f8a-ecf3-4b67-a2bb-6ca37836708e": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1560
+      },
+      "0f9ccf9b-bc70-41a1-b81b-62570adf80d4": {
+        "height": 80,
+        "width": 200,
+        "x": 520,
+        "y": 1300
+      },
+      "18455660-a2eb-40e8-8460-0d73e964dc14": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1560
+      },
+      "19fec13d-b75f-4422-9b71-a1410f379c56": {
+        "height": 52,
+        "width": 180,
+        "x": 780,
+        "y": 0
+      },
+      "22ea44aa-ca6a-4fce-8f7c-fc9d77f8934f": {
+        "height": 80,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "61267752-aabe-4f7e-bb35-9d23efd08249": {
+        "height": 140,
+        "width": 210,
+        "x": 30,
+        "y": 480
+      },
+      "930a7094-76b9-46f5-a781-a20e5c916ffc": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1560
+      },
+      "9a218ac6-a469-43a9-bfe7-3b91c0fd0cc1": {
+        "height": 52,
+        "width": 180,
+        "x": 1040,
+        "y": 1300
+      },
+      "b515a808-7753-4dfa-8984-ca7810cecc9a": {
+        "height": 80,
+        "width": 200,
+        "x": 260,
+        "y": 1300
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2520,
+        "x": -2640,
+        "y": 0
+      }
+    }
+  },
+  {
+    "expandedNodeIds": [
+      "294d7eb9-6a8e-4677-a221-5e40af3ab67d"
+    ],
+    "folder": "Logical",
+    "id": "cc46dc33-dcf0-43e4-916f-89ce130d9da1",
+    "kind": "static",
+    "name": "Website",
+    "nodeIds": [],
+    "partOf": "7f5e733c-0722-40e1-94d4-d03a249598e3",
+    "pipeline": {
+      "edges": "all",
+      "levels": [
+        {
+          "filters": [
+            {
+              "kind": "within",
+              "nodeId": "294d7eb9-6a8e-4677-a221-5e40af3ab67d",
+              "self": true
+            }
+          ],
+          "ways": [
+            {
+              "types": [
+                "container",
+                "webapp",
+                "component"
+              ]
+            }
+          ]
+        },
+        {
+          "ways": [
+            {
+              "types": [
+                "person",
+                "system",
+                "container",
+                "webapp",
+                "database",
+                "queue",
+                "component"
+              ],
+              "via": {
+                "anyRelation": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "positions": {
+      "294d7eb9-6a8e-4677-a221-5e40af3ab67d": {
+        "height": 140,
+        "width": 210,
+        "x": 2510,
+        "y": 120
+      },
+      "f28f8398-da0e-4467-ae19-dd545ce0d2ee": {
+        "height": 1050,
+        "width": 2750,
+        "x": 53484,
+        "y": -360
+      }
+    },
+    "subject": "294d7eb9-6a8e-4677-a221-5e40af3ab67d",
+    "viewpoint": "container-components"
+  }
+]

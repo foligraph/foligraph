@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "eligibleGames",
+  "label": "Valid for",
+  "description": "The games that count, to show them beside the offer. How much of a bet counts is said in the terms and applied by the bonus engine.",
+  "many": true,
+  "inverse": "eligibleFor",
+  "inverseLabel": "Eligible for",
+  "allow": [
+    {
+      "from": [
+        "Bonus",
+        "Tournament"
+      ],
+      "to": [
+        "Game"
+      ]
+    }
+  ]
+}

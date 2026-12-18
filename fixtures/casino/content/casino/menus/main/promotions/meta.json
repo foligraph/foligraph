@@ -1,0 +1,20 @@
+{
+  "type": "MenuItem",
+  "order": 6,
+  "fields": {
+    "label": "Promotions",
+    "icon": "gift",
+    "badge": "New"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/promotions"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players",
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

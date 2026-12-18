@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "TextBlock",
+  "label": "Text",
+  "description": "A text: the body (index.md).",
+  "group": "widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "width",
+      "type": "select",
+      "options": [
+        "narrow",
+        "regular",
+        "wide"
+      ]
+    }
+  ]
+}

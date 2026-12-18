@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Folder",
+  "label": "Folder",
+  "description": "Keeps entries of a kind together (pages, widgets, games…). It is for filing only: what a page is made of is said by its parts.",
+  "group": "site",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    }
+  ]
+}

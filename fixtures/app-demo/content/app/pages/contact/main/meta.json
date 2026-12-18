@@ -1,0 +1,8 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "Contact",
+    "width": "narrow"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "PaymentMethod",
+  "label": "Payment method",
+  "description": "A way to pay, as it is presented. Limits and fees come from the cashier.",
+  "group": "compliance",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "kind",
+      "type": "select",
+      "options": [
+        "card",
+        "e-wallet",
+        "bank-transfer",
+        "voucher"
+      ],
+      "required": true
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "maxLength": 140
+    },
+    {
+      "name": "logo",
+      "type": "asset"
+    }
+  ]
+}

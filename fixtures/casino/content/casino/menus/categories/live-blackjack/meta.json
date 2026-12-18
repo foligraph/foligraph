@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 5,
+  "fields": {
+    "label": "Live blackjack"
+  },
+  "relations": {
+    "opens": [
+      "casino/categories/live-blackjack"
+    ]
+  }
+}

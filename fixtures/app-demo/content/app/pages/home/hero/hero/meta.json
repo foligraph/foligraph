@@ -1,0 +1,15 @@
+{
+  "type": "Hero",
+  "order": 1,
+  "fields": {
+    "title": "Everything you need",
+    "subtitle": "Rockets, anvils and everything else — delivered.",
+    "ctaLabel": "See pricing",
+    "align": "center"
+  },
+  "relations": {
+    "ctaPage": [
+      "app/pages/pricing"
+    ]
+  }
+}

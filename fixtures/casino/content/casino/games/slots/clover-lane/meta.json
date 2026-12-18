@@ -1,0 +1,29 @@
+{
+  "type": "Slot",
+  "order": 7,
+  "fields": {
+    "title": "Clover Lane",
+    "slug": "clover-lane",
+    "gameId": "saltmarsh:clover-lane",
+    "summary": "A country lane with a four-leaf twist.",
+    "thumbnail": "f60bf5319e6010d9d8d85ebf1096cd6ecdc1a98c1f31790c83003bfee55f19a0.svg",
+    "theme": "nature"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/slots",
+      "casino/categories/classic-slots"
+    ],
+    "provider": [
+      "casino/providers/saltmarsh"
+    ]
+  }
+}

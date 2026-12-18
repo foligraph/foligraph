@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "PageContent",
+  "label": "Page content",
+  "description": "The place in a layout where the sections of the page go.",
+  "group": "sections",
+  "extends": "Section",
+  "slot": true,
+  "fields": []
+}

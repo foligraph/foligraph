@@ -1,0 +1,13 @@
+{
+  "type": "Button",
+  "order": 2,
+  "fields": {
+    "label": "Choose Pro",
+    "style": "primary"
+  },
+  "relations": {
+    "page": [
+      "app/pages/contact"
+    ]
+  }
+}

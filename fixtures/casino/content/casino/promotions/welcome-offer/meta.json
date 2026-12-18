@@ -1,0 +1,26 @@
+{
+  "type": "Promotion",
+  "order": 1,
+  "fields": {
+    "title": "Welcome offer",
+    "image": "195b71445d4b662da140d0df2c75d08f07ef5513d05fe32e9abfedc8c9287e90.svg",
+    "summary": "A deposit match and free spins for your first deposit.",
+    "startsAt": "2026-01-01T00:00:00Z",
+    "endsAt": "2027-12-31T23:59:59Z"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere",
+        "launchDate": "2026-02-01"
+      }
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players"
+    ]
+  }
+}

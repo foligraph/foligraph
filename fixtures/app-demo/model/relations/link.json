@@ -1,0 +1,15 @@
+{
+  "name": "link",
+  "label": "Links to",
+  "inverseLabel": "Linked from",
+  "allow": [
+    {
+      "from": [
+        "Card"
+      ],
+      "to": [
+        "Page"
+      ]
+    }
+  ]
+}

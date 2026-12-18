@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 1,
+  "fields": {
+    "label": "Terms and conditions"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/terms"
+    ]
+  }
+}

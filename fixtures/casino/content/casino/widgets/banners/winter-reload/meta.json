@@ -1,0 +1,22 @@
+{
+  "type": "CasinoBanner",
+  "order": 2,
+  "fields": {
+    "title": "Winter reload",
+    "text": "50% up to €50 on a deposit every Monday. 18+. Terms apply.",
+    "ctaLabel": "See the offer",
+    "image": "ad56897b6a9ac5c49287986f57e93b4313c6ae9aff7bbb88aa13ad5a8fa9bcf9.svg",
+    "showSaferGamblingNote": true,
+    "showFrom": "2026-12-01T00:00:00Z",
+    "showUntil": "2027-01-31T23:59:59Z"
+  },
+  "relations": {
+    "promotes": [
+      "casino/promotions/winter-reload"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "Columns",
+  "order": 2,
+  "fields": {
+    "title": "How it works, beside the games"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/welcome/steps",
+      "casino/sections/welcome/games"
+    ]
+  }
+}

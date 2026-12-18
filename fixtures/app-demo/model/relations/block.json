@@ -1,0 +1,16 @@
+{
+  "name": "block",
+  "label": "Shows block",
+  "inverseLabel": "Shown by",
+  "allow": [
+    {
+      "from": [
+        "BlockRef"
+      ],
+      "to": [
+        "Block"
+      ]
+    }
+  ],
+  "required": true
+}

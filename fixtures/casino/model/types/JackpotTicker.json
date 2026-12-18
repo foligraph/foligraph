@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "JackpotTicker",
+  "label": "Jackpot ticker",
+  "description": "Where the jackpots show and which ones. The amounts come from the platform.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": []
+}

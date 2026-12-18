@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Leaderboard",
+  "label": "Leaderboard",
+  "description": "Where a tournament's ranking shows. The ranking itself comes from the platform.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "places",
+      "type": "number",
+      "description": "How many places to show."
+    }
+  ]
+}

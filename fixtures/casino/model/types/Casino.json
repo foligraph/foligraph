@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Casino",
+  "label": "Casino",
+  "description": "A site of an online casino: everything a site has, the lowest age of its players and the layout a game is played in.",
+  "group": "casino",
+  "extends": "Site",
+  "fields": [
+    {
+      "name": "minAge",
+      "type": "number",
+      "required": true,
+      "description": "The lowest age a player may have in any market."
+    }
+  ]
+}

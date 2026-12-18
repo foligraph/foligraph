@@ -1,0 +1,16 @@
+{
+  "name": "page",
+  "label": "Opens",
+  "inverseLabel": "Opened by",
+  "allow": [
+    {
+      "from": [
+        "Button",
+        "MenuItem"
+      ],
+      "to": [
+        "Page"
+      ]
+    }
+  ]
+}

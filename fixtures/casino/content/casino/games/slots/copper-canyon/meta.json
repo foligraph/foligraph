@@ -1,0 +1,28 @@
+{
+  "type": "Slot",
+  "order": 2,
+  "fields": {
+    "title": "Copper Canyon",
+    "slug": "copper-canyon",
+    "gameId": "copperline:copper-canyon",
+    "summary": "A mine cart ride through a red canyon.",
+    "thumbnail": "96ac00e2203f9cb367ba1d8a8954d44096f90301f807918a5702ee6cb3e11d3f.svg",
+    "theme": "adventure"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/slots"
+    ],
+    "provider": [
+      "casino/providers/copperline"
+    ]
+  }
+}

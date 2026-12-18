@@ -1,0 +1,28 @@
+{
+  "type": "TableGame",
+  "order": 1,
+  "fields": {
+    "title": "European Roulette",
+    "slug": "european-roulette",
+    "gameId": "copperline:european-roulette",
+    "summary": "One zero, at your own pace.",
+    "thumbnail": "543219b835d62fd3c75dc2318a617e6e65824ca728b04c66b94a6bd969519013.svg",
+    "variant": "single zero"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/table-games"
+    ],
+    "provider": [
+      "casino/providers/copperline"
+    ]
+  }
+}

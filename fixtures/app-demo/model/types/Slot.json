@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Slot",
+  "label": "Slot",
+  "description": "Where a layout shows the sections of the current page.",
+  "group": "app",
+  "slot": true,
+  "fields": [
+    {
+      "name": "description",
+      "type": "text"
+    }
+  ]
+}

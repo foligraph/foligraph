@@ -1,0 +1,16 @@
+{
+  "name": "layout",
+  "label": "Uses layout",
+  "inverseLabel": "Used by",
+  "allow": [
+    {
+      "from": [
+        "Page"
+      ],
+      "to": [
+        "Layout"
+      ]
+    }
+  ],
+  "description": "Omitted: the app's default layout."
+}

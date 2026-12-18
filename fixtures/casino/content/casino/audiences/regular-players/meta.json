@@ -1,0 +1,9 @@
+{
+  "type": "Audience",
+  "order": 3,
+  "fields": {
+    "title": "Regular players",
+    "rule": "active",
+    "marketingAllowed": true
+  }
+}

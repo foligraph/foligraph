@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "new-players",
+  "title": "Offers for new players",
+  "description": "The promotions new players see, with their bonuses, terms and the games that count.",
+  "root": {
+    "type": "Promotion"
+  },
+  "where": [
+    {
+      "relation": "shownTo",
+      "is": "casino/audiences/new-players"
+    }
+  ],
+  "follow": [
+    {
+      "relation": "contains",
+      "where": [
+        {
+          "type": "Bonus"
+        }
+      ],
+      "follow": [
+        {
+          "relation": "terms"
+        },
+        {
+          "relation": "eligibleGames"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "Section",
+  "order": 4,
+  "fields": {
+    "title": "Newsletter",
+    "width": "narrow"
+  }
+}

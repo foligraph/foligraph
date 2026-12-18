@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "provider",
+  "label": "Made by",
+  "description": "The studio that made the game.",
+  "required": true,
+  "inverse": "games",
+  "inverseLabel": "Makes",
+  "allow": [
+    {
+      "from": [
+        "Game"
+      ],
+      "to": [
+        "GameProvider"
+      ]
+    }
+  ]
+}

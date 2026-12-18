@@ -1,0 +1,37 @@
+# OpenSSF Scorecard of the repository, weekly and on every push to main (ADR "Signed provenance verified on
+# publish"); its results go to the repository's code scanning and to the job's artifact.
+name: scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions: read-all
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: scorecard.json
+          results_format: json
+          publish_results: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scorecard
+          path: scorecard.json
+      - name: Scores the ADR asks for
+        run: |
+          jq -e '.score >= 7
+            and ([.checks[] | select(.name | IN("Dangerous-Workflow", "Token-Permissions")) | select(.score < 10)] | length == 0)
+            and ([.checks[] | select(.name == "Branch-Protection") | select(.score < 8)] | length == 0)' scorecard.json

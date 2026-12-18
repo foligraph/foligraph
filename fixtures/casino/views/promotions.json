@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "promotions",
+  "title": "Promotions",
+  "description": "Each promotion with its bonuses, their terms and eligible games, the audiences that see it and the markets it runs in.",
+  "root": {
+    "type": "Promotion"
+  },
+  "follow": [
+    {
+      "relation": "contains",
+      "follow": [
+        {
+          "relation": "terms"
+        },
+        {
+          "relation": "eligibleGames"
+        }
+      ]
+    },
+    {
+      "relation": "availableIn"
+    },
+    {
+      "relation": "shownTo"
+    }
+  ],
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

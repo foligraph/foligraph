@@ -1,0 +1,13 @@
+{
+  "type": "MenuItem",
+  "order": 4,
+  "fields": {
+    "label": "Table games",
+    "icon": "table"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/table-games"
+    ]
+  }
+}

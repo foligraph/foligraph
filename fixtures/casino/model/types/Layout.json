@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Layout",
+  "label": "Layout",
+  "description": "What pages have around them, made of sections in order. One of them, or one inside them, is the page content: there the sections of the page go.",
+  "group": "site",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "description",
+      "type": "text"
+    },
+    {
+      "name": "maxWidth",
+      "type": "select",
+      "options": [
+        "md",
+        "lg",
+        "xl",
+        "none"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "Page",
+  "order": 10,
+  "fields": {
+    "title": "Safer gambling",
+    "route": "/help/safer-gambling",
+    "seoTitle": "Safer gambling at Kestrel Lane"
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ],
+    "content": [
+      "casino/sections/shared/stay-in-control",
+      "casino/sections/help/signs"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "Slot",
+  "order": 5,
+  "fields": {
+    "title": "Starfall Sevens",
+    "slug": "starfall-sevens",
+    "gameId": "aurora:starfall-sevens",
+    "summary": "Sevens, stars and nothing else.",
+    "thumbnail": "061836fdfe2182a0c6766cecdc5a6d40298cce405fe224f1d99c0b33b4022fb6.svg",
+    "theme": "classic"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/slots",
+      "casino/categories/classic-slots"
+    ],
+    "provider": [
+      "casino/providers/aurora"
+    ]
+  }
+}

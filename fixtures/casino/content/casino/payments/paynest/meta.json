@@ -1,0 +1,16 @@
+{
+  "type": "PaymentMethod",
+  "order": 2,
+  "fields": {
+    "name": "PayNest wallet",
+    "kind": "e-wallet",
+    "summary": "Deposit at once; withdrawals within 24 hours.",
+    "logo": "5215c1be98ff94bd2ed425b4f4651c1e3a5056d2fbba729dbda4af1572d23a81.svg"
+  },
+  "relations": {
+    "availableIn": [
+      "casino/markets/nordhavn",
+      "casino/markets/westmere"
+    ]
+  }
+}

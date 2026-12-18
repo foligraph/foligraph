@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Audience",
+  "label": "Audience",
+  "description": "A name for a group of players, to say who a section, a widget, a menu item or a promotion is for. Who is in it is decided by the platform; no player is kept here.",
+  "group": "casino",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "rule",
+      "type": "select",
+      "options": [
+        "logged-out",
+        "registered-no-deposit",
+        "active",
+        "vip",
+        "on-a-break"
+      ],
+      "required": true
+    },
+    {
+      "name": "marketingAllowed",
+      "type": "boolean",
+      "required": true,
+      "description": "Off: nothing that promotes play may be shown to them."
+    }
+  ]
+}

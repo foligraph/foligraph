@@ -1,0 +1,15 @@
+{
+  "name": "ctaPage",
+  "label": "Leads to",
+  "inverseLabel": "Reached from",
+  "allow": [
+    {
+      "from": [
+        "Hero"
+      ],
+      "to": [
+        "Page"
+      ]
+    }
+  ]
+}

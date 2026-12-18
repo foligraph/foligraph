@@ -1,0 +1,9 @@
+{
+  "type": "ViewList",
+  "order": 2,
+  "fields": {
+    "view": "posts",
+    "variant": "list",
+    "template": "list"
+  }
+}

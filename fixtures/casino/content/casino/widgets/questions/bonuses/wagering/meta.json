@@ -1,0 +1,8 @@
+{
+  "type": "FaqItem",
+  "order": 1,
+  "fields": {
+    "question": "What does a wagering requirement mean?",
+    "topic": "bonuses"
+  }
+}

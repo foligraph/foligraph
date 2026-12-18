@@ -1,0 +1,28 @@
+{
+  "type": "TableGame",
+  "order": 3,
+  "fields": {
+    "title": "Punto Banco",
+    "slug": "punto-banco",
+    "gameId": "saltmarsh:punto-banco",
+    "summary": "Player, banker or tie.",
+    "thumbnail": "266a2b2bec265f9b123d6b41fa081bc4d5d3f65c7934cbad5862b875eee67318.svg",
+    "variant": "commission"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/table-games"
+    ],
+    "provider": [
+      "casino/providers/saltmarsh"
+    ]
+  }
+}

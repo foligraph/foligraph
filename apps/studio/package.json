@@ -1,0 +1,33 @@
+{
+  "name": "@foligraph/studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Foligraph Studio: browser application for editors (Next.js static export served by the Studio helper).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4310",
+    "dev:demo": "node scripts/snapshot.mjs && NEXT_PUBLIC_FOLIGRAPH_DEMO=1 next dev -p 4310",
+    "snapshot": "node scripts/snapshot.mjs",
+    "build": "node -e \"process.env.NEXT_PUBLIC_FOLIGRAPH_DEMO==='1'||require('fs').rmSync('public/demo-snapshot.json',{force:true})\" && next build",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@foligraph/core": "workspace:*",
+    "@foligraph/studio-helper": "workspace:*",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@isomorphic-git/lightning-fs": "^4.10.5",
+    "marked": "^15.0.0",
+    "next": "^16.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "webcola": "3.4.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4",
+    "@playwright/test": "^1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

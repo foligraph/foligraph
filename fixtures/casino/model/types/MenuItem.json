@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "MenuItem",
+  "label": "Menu item",
+  "description": "An item of a menu: opens a page, or an address; may hold sub-items.",
+  "group": "widget-parts",
+  "fields": [
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "icon",
+      "type": "select",
+      "options": [
+        "home",
+        "slots",
+        "live",
+        "table",
+        "jackpot",
+        "gift",
+        "star",
+        "help",
+        "shield",
+        "user"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "text",
+      "description": "A short flag beside the label, e.g. New.",
+      "maxLength": 12
+    },
+    {
+      "name": "href",
+      "type": "text",
+      "description": "An address outside the site."
+    }
+  ]
+}

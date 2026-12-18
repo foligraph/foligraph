@@ -1,0 +1,26 @@
+{
+  "type": "LiveTable",
+  "order": 4,
+  "fields": {
+    "title": "Grand Wheel",
+    "slug": "grand-wheel",
+    "gameId": "tidewater:grand-wheel",
+    "summary": "A game show around one big wheel.",
+    "thumbnail": "ff10c6dda7ba6b037061c0ab6aaf13367f346ff6bfca6bf703000f5065a2d9d1.svg",
+    "gameType": "game-show"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn",
+        "launchDate": "2026-10-05"
+      }
+    ],
+    "category": [
+      "casino/categories/game-shows"
+    ],
+    "provider": [
+      "casino/providers/tidewater"
+    ]
+  }
+}

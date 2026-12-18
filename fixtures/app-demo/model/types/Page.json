@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Page",
+  "label": "Page",
+  "description": "A route of the application, made of sections; subpages are its child pages.",
+  "group": "pages",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "route",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "seoTitle",
+      "label": "Search title",
+      "type": "text",
+      "maxLength": 70
+    },
+    {
+      "name": "seoDescription",
+      "label": "Search description",
+      "type": "text",
+      "maxLength": 160
+    },
+    {
+      "name": "ogImage",
+      "type": "asset"
+    },
+    {
+      "name": "hidden",
+      "type": "boolean",
+      "description": "Not listed in menus or sitemaps."
+    }
+  ]
+}

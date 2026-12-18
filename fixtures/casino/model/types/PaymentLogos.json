@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "PaymentLogos",
+  "label": "Payment logos",
+  "description": "The logos of the payment methods offered in the player's market.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": []
+}

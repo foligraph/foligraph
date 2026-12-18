@@ -1,0 +1,25 @@
+{
+  "name": "@foligraph/mcp-server",
+  "version": "0.1.0",
+  "description": "File-based MCP server of Foligraph: gives AI agents the Studio's operations on a local working copy.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "foligraph-mcp": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@foligraph/core": "workspace:*",
+    "@foligraph/studio-helper": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "zod": "^4.6.7"
+  }
+}

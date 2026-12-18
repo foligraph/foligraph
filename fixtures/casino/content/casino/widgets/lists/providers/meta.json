@@ -1,0 +1,15 @@
+{
+  "type": "ProviderStrip",
+  "order": 8,
+  "fields": {
+    "title": "Our game providers"
+  },
+  "relations": {
+    "lists": [
+      "casino/providers/aurora",
+      "casino/providers/copperline",
+      "casino/providers/tidewater",
+      "casino/providers/saltmarsh"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Section",
+  "label": "Section",
+  "description": "A part of a layout, or of the page in it: sections and widgets, one under the other. Several pages may have it.",
+  "group": "sections",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "device",
+      "type": "select",
+      "options": [
+        "desktop",
+        "mobile"
+      ],
+      "condition": true,
+      "description": "The screens it shows on; empty: all."
+    },
+    {
+      "name": "showFrom",
+      "type": "datetime",
+      "label": "From",
+      "condition": true,
+      "description": "Hidden before this time."
+    },
+    {
+      "name": "showUntil",
+      "type": "datetime",
+      "label": "Until",
+      "condition": true,
+      "description": "Hidden after this time."
+    }
+  ]
+}

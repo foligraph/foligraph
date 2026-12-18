@@ -1,0 +1,16 @@
+{
+  "type": "Layout",
+  "order": 4,
+  "fields": {
+    "title": "Game room",
+    "description": "The game fills the screen; the clock and the legal line stay.",
+    "maxWidth": "none"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/frame/compact-header",
+      "casino/sections/frame/page-content",
+      "casino/sections/frame/legal-footer"
+    ]
+  }
+}

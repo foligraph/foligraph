@@ -1,0 +1,33 @@
+{
+  "type": "Market",
+  "order": 2,
+  "fields": {
+    "name": "Westmere",
+    "code": "WM",
+    "currency": "GBP",
+    "locale": "en-WM",
+    "minAge": 18,
+    "regulator": "Westmere Gambling Commission (fictional)",
+    "licenceNumber": "WGC-EXAMPLE-0001",
+    "status": "live"
+  },
+  "relations": {
+    "helpLines": [
+      "casino/safer-gambling/help/playsafe-line",
+      "casino/safer-gambling/help/open-door"
+    ],
+    "saferTools": [
+      {
+        "to": "casino/safer-gambling/deposit-limit",
+        "mandatory": true
+      },
+      {
+        "to": "casino/safer-gambling/loss-limit"
+      },
+      {
+        "to": "casino/safer-gambling/self-exclusion",
+        "mandatory": true
+      }
+    ]
+  }
+}

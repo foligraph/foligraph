@@ -1,0 +1,8 @@
+{
+  "type": "Section",
+  "order": 3,
+  "fields": {
+    "title": "News",
+    "variant": "muted"
+  }
+}

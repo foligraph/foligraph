@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "jackpot",
+  "label": "Feeds",
+  "inverse": "linkedGames",
+  "inverseLabel": "Fed by",
+  "allow": [
+    {
+      "from": [
+        "Slot"
+      ],
+      "to": [
+        "Jackpot"
+      ]
+    }
+  ]
+}

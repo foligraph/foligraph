@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Post",
+  "label": "Post",
+  "description": "A news post.",
+  "group": "data",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "summary",
+      "type": "text"
+    },
+    {
+      "name": "date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "cover",
+      "type": "asset"
+    },
+    {
+      "name": "tags",
+      "type": "text",
+      "many": true
+    }
+  ]
+}

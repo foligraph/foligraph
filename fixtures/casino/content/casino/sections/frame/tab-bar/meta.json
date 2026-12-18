@@ -1,0 +1,13 @@
+{
+  "type": "Columns",
+  "order": 9,
+  "fields": {
+    "title": "Mobile tab bar",
+    "device": "mobile"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/mobile-menu"
+    ]
+  }
+}

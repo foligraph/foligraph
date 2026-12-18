@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "RichText",
+  "label": "Rich text",
+  "description": "Markdown text: the entry's body (index.md).",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "align",
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ]
+    }
+  ]
+}

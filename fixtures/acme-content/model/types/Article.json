@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Article",
+  "label": "Article",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "summary",
+      "type": "text"
+    },
+    {
+      "name": "date",
+      "type": "date"
+    },
+    {
+      "name": "tags",
+      "type": "text",
+      "many": true
+    }
+  ]
+}

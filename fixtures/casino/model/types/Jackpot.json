@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Jackpot",
+  "label": "Jackpot",
+  "description": "A jackpot's name and how it works. The amount is live: the site gets it from the platform.",
+  "group": "game-data",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "jackpotId",
+      "type": "text",
+      "required": true,
+      "description": "The key of the jackpot in the platform. The site asks the platform for everything live by it."
+    },
+    {
+      "name": "kind",
+      "type": "select",
+      "options": [
+        "progressive",
+        "fixed",
+        "daily-drop"
+      ],
+      "required": true
+    }
+  ]
+}

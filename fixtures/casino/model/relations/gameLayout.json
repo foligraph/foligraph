@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "gameLayout",
+  "label": "Shows games in",
+  "inverseLabel": "Shows games of",
+  "description": "The layout a game is played in.",
+  "required": true,
+  "allow": [
+    {
+      "from": [
+        "Casino"
+      ],
+      "to": [
+        "Layout"
+      ]
+    }
+  ]
+}

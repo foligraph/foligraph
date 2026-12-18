@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "PromotionList",
+  "label": "Promotion list",
+  "description": "Cards of promotions and tournaments, in order.",
+  "group": "casino-widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "layout",
+      "type": "select",
+      "options": [
+        "cards",
+        "list"
+      ],
+      "required": true
+    }
+  ]
+}

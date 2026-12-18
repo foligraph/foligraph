@@ -1,0 +1,14 @@
+{
+  "type": "Nav",
+  "order": 4,
+  "fields": {
+    "title": "Categories",
+    "orientation": "vertical",
+    "showTitle": true
+  },
+  "relations": {
+    "menu": [
+      "casino/menus/categories"
+    ]
+  }
+}

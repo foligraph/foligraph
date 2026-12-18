@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Block",
+  "label": "Block",
+  "description": "A reusable group of widgets, shown wherever a BlockRef names it.",
+  "group": "reuse",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "description",
+      "type": "text"
+    }
+  ]
+}

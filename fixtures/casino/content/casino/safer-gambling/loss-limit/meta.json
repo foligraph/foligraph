@@ -1,0 +1,9 @@
+{
+  "type": "SaferGamblingTool",
+  "order": 2,
+  "fields": {
+    "name": "Loss limit",
+    "kind": "loss-limit",
+    "summary": "Cap how much you can lose in a period."
+  }
+}

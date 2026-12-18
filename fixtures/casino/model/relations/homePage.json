@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "homePage",
+  "label": "Has home page",
+  "inverseLabel": "Home page of",
+  "required": true,
+  "allow": [
+    {
+      "from": [
+        "Site"
+      ],
+      "to": [
+        "Page"
+      ]
+    }
+  ]
+}

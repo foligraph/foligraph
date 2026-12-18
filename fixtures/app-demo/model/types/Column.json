@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Column",
+  "label": "Column",
+  "description": "One column; span out of 12.",
+  "group": "widget-parts",
+  "fields": [
+    {
+      "name": "span",
+      "type": "number"
+    }
+  ]
+}

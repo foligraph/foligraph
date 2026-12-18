@@ -1,0 +1,14 @@
+{
+  "type": "HeroCarousel",
+  "order": 2,
+  "fields": {
+    "title": "Live casino hero",
+    "height": "compact"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/banners/harbour-roulette",
+      "casino/widgets/banners/weekend-cashback"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "fromCategory",
+  "label": "Takes from",
+  "description": "The categories a rail takes its games from, or the tiles shown.",
+  "many": true,
+  "inverse": "listedOn",
+  "inverseLabel": "Used by",
+  "allow": [
+    {
+      "from": [
+        "GameRail",
+        "CategoryTiles"
+      ],
+      "to": [
+        "GameCategory"
+      ]
+    }
+  ]
+}

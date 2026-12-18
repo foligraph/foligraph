@@ -1,0 +1,19 @@
+{
+  "type": "GameRail",
+  "order": 11,
+  "fields": {
+    "title": "All live tables",
+    "layout": "grid",
+    "source": "by-hand",
+    "filters": true
+  },
+  "relations": {
+    "shows": [
+      "casino/games/live/harbour-roulette",
+      "casino/games/live/classic-blackjack-7",
+      "casino/games/live/baccarat-salon",
+      "casino/games/live/grand-wheel",
+      "casino/games/live/quayside-blackjack"
+    ]
+  }
+}

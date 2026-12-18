@@ -1,0 +1,13 @@
+{
+  "type": "Columns",
+  "order": 7,
+  "fields": {
+    "title": "Page beside the sidebar"
+  },
+  "relations": {
+    "parts": [
+      "casino/sections/frame/sidebar",
+      "casino/sections/frame/page-content"
+    ]
+  }
+}

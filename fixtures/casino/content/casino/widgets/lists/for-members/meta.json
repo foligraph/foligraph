@@ -1,0 +1,16 @@
+{
+  "type": "PromotionList",
+  "order": 6,
+  "fields": {
+    "title": "Offers for members",
+    "layout": "cards"
+  },
+  "relations": {
+    "lists": [
+      "casino/promotions/weekend-cashback"
+    ],
+    "shownTo": [
+      "casino/audiences/vip"
+    ]
+  }
+}

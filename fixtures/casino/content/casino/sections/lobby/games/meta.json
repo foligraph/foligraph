@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 3,
+  "fields": {
+    "title": "Games"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/new-games",
+      "casino/widgets/game-rails/popular"
+    ]
+  }
+}

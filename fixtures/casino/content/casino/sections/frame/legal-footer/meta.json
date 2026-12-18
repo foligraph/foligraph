@@ -1,0 +1,13 @@
+{
+  "type": "Footer",
+  "order": 6,
+  "fields": {
+    "title": "Legal footer"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/legal-menu",
+      "casino/widgets/frame/legal-notice-with-clock"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 4,
+  "fields": {
+    "title": "About bonuses"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/questions/bonuses"
+    ]
+  }
+}

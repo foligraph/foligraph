@@ -1,0 +1,16 @@
+{
+  "type": "MenuItem",
+  "order": 7,
+  "fields": {
+    "label": "VIP club",
+    "icon": "star"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/vip"
+    ],
+    "shownTo": [
+      "casino/audiences/vip"
+    ]
+  }
+}

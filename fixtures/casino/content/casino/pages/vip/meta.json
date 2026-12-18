@@ -1,0 +1,19 @@
+{
+  "type": "Page",
+  "order": 8,
+  "fields": {
+    "title": "VIP club",
+    "route": "/vip",
+    "loginRequired": true,
+    "seoTitle": "The Kestrel Lane VIP club"
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ],
+    "content": [
+      "casino/sections/vip/about",
+      "casino/sections/vip/members"
+    ]
+  }
+}

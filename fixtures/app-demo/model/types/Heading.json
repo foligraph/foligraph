@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Heading",
+  "label": "Heading",
+  "description": "A heading.",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "text",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "level",
+      "type": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "required": true
+    },
+    {
+      "name": "align",
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ]
+    }
+  ]
+}

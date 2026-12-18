@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 2,
+  "fields": {
+    "title": "Jackpot slots",
+    "slug": "jackpot-slots",
+    "icon": "jackpot"
+  }
+}

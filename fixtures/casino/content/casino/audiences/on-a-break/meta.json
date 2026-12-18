@@ -1,0 +1,9 @@
+{
+  "type": "Audience",
+  "order": 5,
+  "fields": {
+    "title": "Players on a break",
+    "rule": "on-a-break",
+    "marketingAllowed": false
+  }
+}

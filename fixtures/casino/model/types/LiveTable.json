@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "LiveTable",
+  "label": "Live table",
+  "description": "A table with a live dealer. Open seats, stakes and the dealer come from the platform.",
+  "group": "games",
+  "extends": "Game",
+  "fields": [
+    {
+      "name": "gameType",
+      "type": "select",
+      "options": [
+        "roulette",
+        "blackjack",
+        "baccarat",
+        "game-show"
+      ],
+      "required": true
+    }
+  ]
+}

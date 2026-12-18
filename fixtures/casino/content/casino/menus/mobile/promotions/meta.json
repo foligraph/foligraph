@@ -1,0 +1,19 @@
+{
+  "type": "MenuItem",
+  "order": 4,
+  "fields": {
+    "label": "Offers",
+    "icon": "gift"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/promotions"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players",
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

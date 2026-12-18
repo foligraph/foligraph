@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 3,
+  "fields": {
+    "label": "Safer gambling policy"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/safer-gambling-policy"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "Header",
+  "order": 2,
+  "fields": {
+    "title": "Compact header"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/logo",
+      "casino/widgets/frame/account"
+    ]
+  }
+}

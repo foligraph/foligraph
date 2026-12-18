@@ -1,0 +1,15 @@
+{
+  "type": "GameRail",
+  "order": 5,
+  "fields": {
+    "title": "New slots",
+    "layout": "carousel",
+    "source": "newest",
+    "maxItems": 12
+  },
+  "relations": {
+    "fromCategory": [
+      "casino/categories/slots"
+    ]
+  }
+}

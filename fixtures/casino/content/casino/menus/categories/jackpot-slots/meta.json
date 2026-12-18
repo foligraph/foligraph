@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 2,
+  "fields": {
+    "label": "Jackpot slots"
+  },
+  "relations": {
+    "opens": [
+      "casino/categories/jackpot-slots"
+    ]
+  }
+}

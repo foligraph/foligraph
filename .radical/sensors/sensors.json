@@ -1,0 +1,64 @@
+{
+  "sensors": {
+    "fe-framework-support": {
+      "command": "node scripts/sensors/fe-framework-support.mjs"
+    },
+    "fe-js-budget": {
+      "command": "node scripts/sensors/fe-js-budget.mjs"
+    },
+    "fe-lighthouse": {
+      "command": "node scripts/sensors/fe-lighthouse.mjs"
+    },
+    "repo-audit": {
+      "command": "node scripts/sensors/repo-audit.mjs"
+    },
+    "repo-boundaries": {
+      "command": "node scripts/sensors/repo-boundaries.mjs"
+    },
+    "repo-licenses": {
+      "command": "node scripts/sensors/repo-licenses.mjs"
+    },
+    "repo-scorecard": {
+      "command": "node scripts/sensors/repo-scorecard.mjs"
+    },
+    "repo-tests": {
+      "command": "node scripts/sensors/repo-tests.mjs"
+    },
+    "rt-binary-files": {
+      "command": "node scripts/sensors/rt-binary-files.mjs"
+    },
+    "rt-content-folders": {
+      "command": "node scripts/sensors/rt-content-folders.mjs"
+    },
+    "rt-incremental-build": {
+      "command": "node scripts/sensors/rt-incremental-build.mjs"
+    },
+    "rt-main-valid": {
+      "command": "node scripts/sensors/rt-main-valid.mjs"
+    },
+    "rt-mcp-parity": {
+      "command": "node scripts/sensors/rt-mcp-parity.mjs"
+    },
+    "rt-publish-duration": {
+      "command": "node scripts/sensors/rt-publish-duration.mjs"
+    },
+    "rt-published-views": {
+      "command": "node scripts/sensors/rt-published-views.mjs"
+    },
+    "rt-sdk-requests": {
+      "command": "node scripts/sensors/rt-sdk-requests.mjs"
+    },
+    "rt-sdk-size": {
+      "command": "node scripts/sensors/rt-sdk-size.mjs"
+    },
+    "rt-static-delivery": {
+      "command": "node scripts/sensors/rt-static-delivery.mjs"
+    },
+    "rt-studio-loopback": {
+      "command": "node scripts/sensors/rt-studio-loopback.mjs"
+    },
+    "rt-types-drift": {
+      "command": "node scripts/sensors/rt-types-drift.mjs"
+    }
+  }
+}

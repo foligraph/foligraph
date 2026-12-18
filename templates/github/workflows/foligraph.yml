@@ -1,0 +1,93 @@
+# Foligraph pipeline for a content repository on GitHub.
+#  - every pull request from a change branch: the Check Run (blocks the merge when it fails;
+#    make "foligraph / check" a required status check and require reviewers in the branch protection of main)
+#  - every push to a change branch: its live preview (if publish.preview is true in foligraph.config.json)
+#  - every push to main (a merged Review Request): publish main, atomic switch
+#  - a closed pull request: delete the change's preview
+#  - nightly: delete orphaned assets
+# AWS is reached through OIDC federation: no stored keys. Set the repository variables
+# AWS_ROLE_ARN and AWS_REGION; the role may write the views bucket and the assets bucket.
+# Its trust policy trusts token.actions.githubusercontent.com with the audience sts.amazonaws.com
+# and the subject of this repository only (repo:<owner>/<repository>:*), never a wildcard owner.
+name: foligraph
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  push:
+    branches: [main, 'change/**']
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+# Only the jobs that reach AWS may ask GitHub for an OIDC token.
+permissions:
+  contents: read
+
+concurrency:
+  group: foligraph-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - run: npx --yes @foligraph/cli check --format github --report foligraph-check.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: foligraph-check, path: foligraph-check.json }
+
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 } # the incremental build diffs against the previous Publication's commit
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: npx --yes @foligraph/cli publish --branch "${{ github.ref_name }}" --commit "${{ github.sha }}"
+
+  remove-preview:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: npx --yes @foligraph/cli preview remove "${{ github.head_ref }}"
+
+  collect-assets:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: npx --yes @foligraph/cli assets gc

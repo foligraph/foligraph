@@ -1,0 +1,9 @@
+{
+  "type": "BonusTerms",
+  "order": 2,
+  "fields": {
+    "title": "Weekend cashback terms",
+    "version": "1.0",
+    "effectiveDate": "2026-03-06"
+  }
+}

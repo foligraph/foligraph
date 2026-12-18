@@ -1,0 +1,13 @@
+{
+  "type": "LegalNotice",
+  "order": 11,
+  "fields": {
+    "title": "Licences and age limit"
+  },
+  "relations": {
+    "licences": [
+      "casino/markets/nordhavn",
+      "casino/markets/westmere"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "SaferGamblingTool",
+  "order": 3,
+  "fields": {
+    "name": "Reality check",
+    "kind": "reality-check",
+    "summary": "A reminder of how long you have played and your net result."
+  }
+}

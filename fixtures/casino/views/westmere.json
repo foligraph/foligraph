@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "westmere",
+  "title": "Games in Westmere",
+  "description": "The games offered in Westmere, with their launch dates and the rails that show them.",
+  "root": {
+    "type": "Game"
+  },
+  "where": [
+    {
+      "relation": "availableIn",
+      "is": "casino/markets/westmere"
+    }
+  ],
+  "follow": [
+    {
+      "relation": "availableIn",
+      "where": [
+        {
+          "field": "code",
+          "is": "WM"
+        }
+      ]
+    },
+    {
+      "relation": "rails",
+      "fields": [
+        "title"
+      ]
+    }
+  ]
+}

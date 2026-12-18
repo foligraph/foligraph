@@ -1,0 +1,14 @@
+{
+  "type": "Columns",
+  "order": 4,
+  "fields": {
+    "title": "Footer menus"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/frame/play-menu",
+      "casino/widgets/frame/help-menu",
+      "casino/widgets/frame/legal-menu"
+    ]
+  }
+}

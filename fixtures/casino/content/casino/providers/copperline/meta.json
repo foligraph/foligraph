@@ -1,0 +1,10 @@
+{
+  "type": "GameProvider",
+  "order": 2,
+  "fields": {
+    "name": "Copperline Gaming",
+    "website": "https://copperline.example",
+    "founded": 2016,
+    "logo": "a3d810c120898bbdb06cc3d9a0046b30ca6df534e2db4c5f2af3709e4dc1cb01.svg"
+  }
+}

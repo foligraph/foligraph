@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "LegalPage",
+  "label": "Legal page",
+  "description": "A page of terms, privacy or policy: the body is the text, versioned.",
+  "group": "site",
+  "extends": "Page",
+  "fields": [
+    {
+      "name": "version",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "effectiveDate",
+      "type": "date",
+      "required": true
+    }
+  ]
+}

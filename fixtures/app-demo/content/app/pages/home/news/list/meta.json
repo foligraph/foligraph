@@ -1,0 +1,11 @@
+{
+  "type": "ViewList",
+  "order": 2,
+  "fields": {
+    "view": "posts",
+    "variant": "teaser",
+    "template": "cards",
+    "limit": 3,
+    "emptyText": "No news yet."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "home",
+  "description": "The home page with its sections two levels deep and the authors embedded.",
+  "root": {
+    "entry": "home"
+  },
+  "relations": [
+    "contains",
+    "author"
+  ],
+  "depth": 2,
+  "fields": [
+    "title",
+    "summary"
+  ],
+  "variants": {
+    "summary": {
+      "depth": 1
+    },
+    "list": {
+      "depth": 1,
+      "fields": [
+        "title"
+      ],
+      "relations": [
+        "contains"
+      ]
+    }
+  },
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

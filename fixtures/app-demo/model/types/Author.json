@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Author",
+  "label": "Author",
+  "description": "An author of posts.",
+  "group": "data",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "role",
+      "type": "text"
+    }
+  ]
+}

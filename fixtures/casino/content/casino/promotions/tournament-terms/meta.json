@@ -1,0 +1,9 @@
+{
+  "type": "BonusTerms",
+  "order": 5,
+  "fields": {
+    "title": "Tournament terms",
+    "version": "2.0",
+    "effectiveDate": "2026-04-01"
+  }
+}

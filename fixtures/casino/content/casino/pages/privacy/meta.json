@@ -1,0 +1,15 @@
+{
+  "type": "LegalPage",
+  "order": 12,
+  "fields": {
+    "title": "Privacy notice",
+    "route": "/legal/privacy",
+    "version": "2.0",
+    "effectiveDate": "2026-01-01"
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/standard"
+    ]
+  }
+}

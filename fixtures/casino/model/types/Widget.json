@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Widget",
+  "label": "Widget",
+  "description": "What every widget has: a title, and who sees it, where and when. Each kind of widget extends it, and may then stand in any section.",
+  "group": "widgets",
+  "abstract": true,
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "device",
+      "type": "select",
+      "options": [
+        "desktop",
+        "mobile"
+      ],
+      "condition": true,
+      "description": "The screens it shows on; empty: all."
+    },
+    {
+      "name": "showFrom",
+      "type": "datetime",
+      "label": "From",
+      "condition": true,
+      "description": "Hidden before this time."
+    },
+    {
+      "name": "showUntil",
+      "type": "datetime",
+      "label": "Until",
+      "condition": true,
+      "description": "Hidden after this time."
+    }
+  ]
+}

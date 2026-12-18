@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "markets",
+  "title": "Markets",
+  "description": "Each market: licence and age limit, its help lines and safer-gambling tools (mandatory or not), and everything offered there with its launch date.",
+  "root": {
+    "type": "Market"
+  },
+  "follow": [
+    {
+      "relation": "helpLines"
+    },
+    {
+      "relation": "saferTools"
+    },
+    {
+      "relation": "offers"
+    }
+  ]
+}

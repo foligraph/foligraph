@@ -1,0 +1,21 @@
+{
+  "type": "Promotion",
+  "order": 3,
+  "fields": {
+    "title": "Winter reload",
+    "image": "ad56897b6a9ac5c49287986f57e93b4313c6ae9aff7bbb88aa13ad5a8fa9bcf9.svg",
+    "summary": "50% up to €50 on a deposit every Monday.",
+    "startsAt": "2026-12-01T00:00:00Z",
+    "endsAt": "2027-01-31T23:59:59Z"
+  },
+  "relations": {
+    "availableIn": [
+      "casino/markets/nordhavn",
+      "casino/markets/westmere"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

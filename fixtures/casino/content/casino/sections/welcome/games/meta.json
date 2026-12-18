@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 4,
+  "fields": {
+    "title": "Games that count"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/game-rails/games-that-count"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "menu",
+  "label": "Shows menu",
+  "inverseLabel": "Shown in",
+  "allow": [
+    {
+      "from": [
+        "Nav"
+      ],
+      "to": [
+        "Menu"
+      ]
+    }
+  ],
+  "required": true
+}

@@ -1,0 +1,9 @@
+{
+  "type": "Heading",
+  "order": 1,
+  "fields": {
+    "text": "Pricing",
+    "level": "h1",
+    "align": "center"
+  }
+}

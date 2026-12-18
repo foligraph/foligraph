@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "SearchBox",
+  "label": "Search box",
+  "description": "A search of the site.",
+  "group": "widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "placeholder",
+      "type": "text"
+    }
+  ]
+}

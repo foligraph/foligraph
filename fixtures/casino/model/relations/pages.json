@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "pages",
+  "label": "Contains",
+  "description": "The pages of a site. A page may be in several sites.",
+  "kind": "composition",
+  "many": true,
+  "inverse": "sites",
+  "inverseLabel": "Part of",
+  "allow": [
+    {
+      "from": [
+        "Site"
+      ],
+      "to": [
+        "Page"
+      ]
+    }
+  ]
+}

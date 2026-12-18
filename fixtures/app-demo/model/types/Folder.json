@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Folder",
+  "label": "Folder",
+  "description": "Groups entries in the tree (layouts, pages, blocks, menus, data).",
+  "group": "app",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    }
+  ]
+}

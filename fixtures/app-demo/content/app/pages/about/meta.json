@@ -1,0 +1,8 @@
+{
+  "type": "Page",
+  "order": 2,
+  "fields": {
+    "title": "About us",
+    "route": "/about"
+  }
+}

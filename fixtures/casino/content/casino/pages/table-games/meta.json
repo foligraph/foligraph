@@ -1,0 +1,18 @@
+{
+  "type": "Page",
+  "order": 4,
+  "fields": {
+    "title": "Table games",
+    "route": "/table-games",
+    "seoTitle": "Roulette, blackjack and more",
+    "seoDescription": "Digital table games to play at your own pace. 18+. Play responsibly."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/browse"
+    ],
+    "content": [
+      "casino/sections/table-games/all"
+    ]
+  }
+}

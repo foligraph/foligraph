@@ -1,0 +1,8 @@
+{
+  "type": "TextBlock",
+  "order": 2,
+  "fields": {
+    "title": "Learn the rules",
+    "width": "narrow"
+  }
+}

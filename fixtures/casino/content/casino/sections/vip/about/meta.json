@@ -1,0 +1,12 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "What members get"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/texts/what-members-get"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "Region",
+  "order": 1,
+  "fields": {
+    "name": "header",
+    "sticky": true
+  }
+}

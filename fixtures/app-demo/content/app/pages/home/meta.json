@@ -1,0 +1,15 @@
+{
+  "type": "Page",
+  "order": 1,
+  "fields": {
+    "title": "Home",
+    "route": "/",
+    "seoTitle": "Acme — everything you need",
+    "seoDescription": "Rockets, anvils and everything else, delivered."
+  },
+  "relations": {
+    "layout": [
+      "app/layouts/landing"
+    ]
+  }
+}

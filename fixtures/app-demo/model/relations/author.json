@@ -1,0 +1,16 @@
+{
+  "name": "author",
+  "label": "Written by",
+  "allow": [
+    {
+      "from": [
+        "Post"
+      ],
+      "to": [
+        "Author"
+      ]
+    }
+  ],
+  "inverse": "posts",
+  "inverseLabel": "Wrote"
+}

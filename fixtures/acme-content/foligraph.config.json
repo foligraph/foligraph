@@ -1,0 +1,8 @@
+{
+  "$schema": "../../packages/core/schemas/config.json",
+  "contentDir": "content",
+  "typesDir": "model/types",
+  "viewsDir": "views",
+  "assets": { "store": "s3://acme-assets/assets", "gracePeriodDays": 7 },
+  "publish": { "target": "s3://acme-views", "preview": true }
+}

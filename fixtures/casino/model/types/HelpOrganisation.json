@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "HelpOrganisation",
+  "label": "Help organisation",
+  "group": "compliance",
+  "description": "Where players find independent help.",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "phone",
+      "type": "text"
+    },
+    {
+      "name": "website",
+      "type": "text"
+    },
+    {
+      "name": "hours",
+      "type": "text"
+    },
+    {
+      "name": "freeOfCharge",
+      "type": "boolean"
+    }
+  ]
+}

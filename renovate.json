@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "ADR \"Renovate merges patch and minor updates on its own\": one pull request per update, patch and minor updates of packages at 1.0.0 or above merged once the required check ci passes and the release is 3 days old; majors and 0.x packages wait for a person; the lockfile is refreshed weekly in a pull request a person merges.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "labels": ["dependencies"],
+  "rangeStrategy": "replace",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Patch and minor updates of stable packages merge on their own once every required check passed.",
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "description": "Major updates wait for a person.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major-update"]
+    },
+    {
+      "description": "0.x packages promise nothing between minor versions: every update waits for a person.",
+      "matchCurrentVersion": "/^0/",
+      "automerge": false,
+      "addLabels": ["pre-1.0"]
+    },
+    {
+      "description": "The workspace packages are released together by release-please, not updated by Renovate.",
+      "matchPackageNames": ["@foligraph/{/,}**"],
+      "enabled": false
+    }
+  ]
+}

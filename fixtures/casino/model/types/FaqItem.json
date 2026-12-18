@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "FaqItem",
+  "label": "FAQ item",
+  "description": "A question; the answer is the body (index.md).",
+  "group": "widget-parts",
+  "fields": [
+    {
+      "name": "question",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "topic",
+      "type": "select",
+      "options": [
+        "account",
+        "payments",
+        "bonuses",
+        "games",
+        "safer-gambling"
+      ]
+    }
+  ]
+}

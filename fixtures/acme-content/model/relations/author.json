@@ -1,0 +1,29 @@
+{
+  "name": "author",
+  "label": "Written by",
+  "description": "Who wrote the article; an author lists them as \"articles\".",
+  "allow": [
+    {
+      "from": [
+        "Article"
+      ],
+      "to": [
+        "Author"
+      ]
+    }
+  ],
+  "inverse": "articles",
+  "inverseLabel": "Wrote",
+  "props": [
+    {
+      "name": "role",
+      "type": "select",
+      "options": [
+        "author",
+        "co-author",
+        "editor"
+      ],
+      "label": "Role"
+    }
+  ]
+}

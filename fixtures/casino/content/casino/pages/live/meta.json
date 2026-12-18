@@ -1,0 +1,19 @@
+{
+  "type": "Page",
+  "order": 3,
+  "fields": {
+    "title": "Live casino",
+    "route": "/live",
+    "seoTitle": "Live casino tables at Kestrel Lane",
+    "seoDescription": "Roulette, blackjack and baccarat with live dealers. 18+. Play responsibly."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/browse"
+    ],
+    "content": [
+      "casino/sections/live/opening",
+      "casino/sections/live/tables"
+    ]
+  }
+}

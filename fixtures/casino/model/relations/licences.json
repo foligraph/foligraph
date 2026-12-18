@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "licences",
+  "label": "Covers",
+  "description": "The markets whose licence, age limit and help lines the notice gives.",
+  "many": true,
+  "inverse": "namedIn",
+  "inverseLabel": "Covered by",
+  "allow": [
+    {
+      "from": [
+        "LegalNotice"
+      ],
+      "to": [
+        "Market"
+      ]
+    }
+  ]
+}

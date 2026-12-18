@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Button",
+  "label": "Button",
+  "description": "A link styled as a button: to a page of the app or an address.",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "href",
+      "type": "text"
+    },
+    {
+      "name": "style",
+      "type": "select",
+      "options": [
+        "primary",
+        "secondary",
+        "link"
+      ]
+    }
+  ]
+}

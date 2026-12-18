@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "onlyIn",
+  "label": "Shown only in",
+  "description": "Only players of these markets see it; none: every market.",
+  "many": true,
+  "condition": true,
+  "inverse": "localContent",
+  "inverseLabel": "Has local content",
+  "allow": [
+    {
+      "from": [
+        "Section",
+        "Widget"
+      ],
+      "to": [
+        "Market"
+      ]
+    }
+  ]
+}

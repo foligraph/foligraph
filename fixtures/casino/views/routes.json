@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "routes",
+  "title": "Routes",
+  "description": "The route table: every page with its route, layout and SEO fields, no content.",
+  "root": {
+    "type": "Page"
+  },
+  "fields": [
+    "title",
+    "route",
+    "layout",
+    "hidden",
+    "loginRequired",
+    "seoTitle",
+    "seoDescription"
+  ],
+  "follow": []
+}

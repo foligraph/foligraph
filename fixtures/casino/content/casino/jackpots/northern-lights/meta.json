@@ -1,0 +1,9 @@
+{
+  "type": "Jackpot",
+  "order": 1,
+  "fields": {
+    "name": "Northern Lights Jackpot",
+    "jackpotId": "northern-lights",
+    "kind": "progressive"
+  }
+}

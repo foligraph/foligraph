@@ -1,0 +1,8 @@
+{
+  "type": "Page",
+  "order": 3,
+  "fields": {
+    "title": "Pricing",
+    "route": "/pricing"
+  }
+}

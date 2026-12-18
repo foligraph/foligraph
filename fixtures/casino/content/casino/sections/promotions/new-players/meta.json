@@ -1,0 +1,16 @@
+{
+  "type": "Section",
+  "order": 1,
+  "fields": {
+    "title": "For new players"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/lists/for-new-players"
+    ],
+    "shownTo": [
+      "casino/audiences/visitors",
+      "casino/audiences/new-players"
+    ]
+  }
+}

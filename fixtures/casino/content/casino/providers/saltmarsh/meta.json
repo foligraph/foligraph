@@ -1,0 +1,10 @@
+{
+  "type": "GameProvider",
+  "order": 4,
+  "fields": {
+    "name": "Saltmarsh Games",
+    "website": "https://saltmarsh.example",
+    "founded": 2019,
+    "logo": "f7fd9d7798cbb291a82e6ee1403843a0094b98d4c9754f9b48f938e6f77de171.svg"
+  }
+}

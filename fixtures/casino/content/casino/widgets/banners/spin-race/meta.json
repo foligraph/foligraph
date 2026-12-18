@@ -1,0 +1,22 @@
+{
+  "type": "CasinoBanner",
+  "order": 3,
+  "fields": {
+    "title": "Spring spin race",
+    "text": "€5,000 in prizes on three slots. 18+. Terms apply.",
+    "ctaLabel": "Join the race",
+    "image": "a0fa722e202286af9abe0352acac89a5b48470584e525014a1d51c19214b995a.svg",
+    "showSaferGamblingNote": true,
+    "showFrom": "2027-03-25T00:00:00Z",
+    "showUntil": "2027-04-14T22:00:00Z"
+  },
+  "relations": {
+    "promotes": [
+      "casino/promotions/spring-spin-race"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

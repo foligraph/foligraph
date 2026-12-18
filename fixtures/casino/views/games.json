@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "games",
+  "title": "Games",
+  "description": "Every game, slots and tables alike, for its game page: the provider, the jackpot, the categories, the markets with launch dates, and the bonuses and tournaments it counts for.",
+  "root": {
+    "type": "Game"
+  },
+  "follow": [
+    {
+      "relation": "provider"
+    },
+    {
+      "relation": "jackpot"
+    },
+    {
+      "relation": "category"
+    },
+    {
+      "relation": "availableIn"
+    },
+    {
+      "relation": "eligibleFor"
+    }
+  ],
+  "variants": {
+    "card": {
+      "fields": [
+        "title",
+        "slug",
+        "gameId",
+        "summary",
+        "theme",
+        "thumbnail"
+      ],
+      "relations": [
+        "provider"
+      ]
+    }
+  },
+  "fragments": [
+    {
+      "by": "subtree"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Promotion",
+  "order": 2,
+  "fields": {
+    "title": "Weekend cashback",
+    "image": "821eb2f9ba34181137425738048229e28922a6cf52a2b20090c3be62cd90b78b.svg",
+    "summary": "10% of weekend net losses back on Monday, no wagering.",
+    "startsAt": "2026-03-06T00:00:00Z"
+  },
+  "relations": {
+    "availableIn": [
+      "casino/markets/nordhavn"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

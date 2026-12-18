@@ -1,0 +1,23 @@
+{
+  "type": "CasinoBanner",
+  "order": 6,
+  "fields": {
+    "title": "Weekend cashback",
+    "text": "10% of net losses on live tables back on Monday. 18+. Terms apply.",
+    "ctaLabel": "How it works",
+    "image": "821eb2f9ba34181137425738048229e28922a6cf52a2b20090c3be62cd90b78b.svg",
+    "showSaferGamblingNote": true
+  },
+  "relations": {
+    "onlyIn": [
+      "casino/markets/nordhavn"
+    ],
+    "promotes": [
+      "casino/promotions/weekend-cashback"
+    ],
+    "shownTo": [
+      "casino/audiences/regular-players",
+      "casino/audiences/vip"
+    ]
+  }
+}

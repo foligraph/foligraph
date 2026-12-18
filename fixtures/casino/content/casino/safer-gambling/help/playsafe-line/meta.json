@@ -1,0 +1,11 @@
+{
+  "type": "HelpOrganisation",
+  "order": 1,
+  "fields": {
+    "name": "PlaySafe Line (fictional)",
+    "phone": "0800 000 000 (placeholder)",
+    "website": "https://playsafe.example",
+    "hours": "24/7",
+    "freeOfCharge": true
+  }
+}

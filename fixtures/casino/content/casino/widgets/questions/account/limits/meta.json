@@ -1,0 +1,8 @@
+{
+  "type": "FaqItem",
+  "order": 2,
+  "fields": {
+    "question": "How do I set a deposit limit?",
+    "topic": "safer-gambling"
+  }
+}

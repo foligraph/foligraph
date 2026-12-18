@@ -1,0 +1,13 @@
+{
+  "type": "Section",
+  "order": 7,
+  "fields": {
+    "title": "About us"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/lists/providers",
+      "casino/widgets/texts/about-kestrel-lane"
+    ]
+  }
+}

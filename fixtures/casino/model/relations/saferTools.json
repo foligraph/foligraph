@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "saferTools",
+  "label": "Provides tools",
+  "description": "The tools a market requires or offers.",
+  "many": true,
+  "inverse": "offeredIn",
+  "inverseLabel": "Provided in",
+  "props": [
+    {
+      "name": "mandatory",
+      "type": "boolean",
+      "description": "The regulator requires it at sign-up."
+    }
+  ],
+  "allow": [
+    {
+      "from": [
+        "Market"
+      ],
+      "to": [
+        "SaferGamblingTool"
+      ]
+    }
+  ]
+}

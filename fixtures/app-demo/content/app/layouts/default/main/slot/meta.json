@@ -1,0 +1,7 @@
+{
+  "type": "Slot",
+  "order": 1,
+  "fields": {
+    "description": "The page's sections"
+  }
+}

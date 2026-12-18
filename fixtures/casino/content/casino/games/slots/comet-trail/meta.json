@@ -1,0 +1,30 @@
+{
+  "type": "Slot",
+  "order": 6,
+  "fields": {
+    "title": "Comet Trail",
+    "slug": "comet-trail",
+    "gameId": "saltmarsh:comet-trail",
+    "summary": "A comet that leaves wilds behind it.",
+    "thumbnail": "8504985a10a2d44099e0f0fbd86f1803d9ae1b14d1ac0187642517408c898d03.svg",
+    "theme": "myth"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn",
+        "launchDate": "2026-12-10"
+      },
+      {
+        "to": "casino/markets/westmere",
+        "launchDate": "2026-12-10"
+      }
+    ],
+    "category": [
+      "casino/categories/slots"
+    ],
+    "provider": [
+      "casino/providers/saltmarsh"
+    ]
+  }
+}

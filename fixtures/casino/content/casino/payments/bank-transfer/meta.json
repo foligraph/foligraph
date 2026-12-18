@@ -1,0 +1,16 @@
+{
+  "type": "PaymentMethod",
+  "order": 3,
+  "fields": {
+    "name": "Bank transfer",
+    "kind": "bank-transfer",
+    "summary": "For larger amounts; withdrawals take 2–5 business days.",
+    "logo": "bc810aa7a9c081cd4fde2e32b1a6ae215916b915e42d58b358032412f83ea21f.svg"
+  },
+  "relations": {
+    "availableIn": [
+      "casino/markets/nordhavn",
+      "casino/markets/westmere"
+    ]
+  }
+}

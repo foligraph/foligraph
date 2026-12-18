@@ -1,0 +1,16 @@
+{
+  "type": "GameRail",
+  "order": 7,
+  "fields": {
+    "title": "Classic slots",
+    "layout": "carousel",
+    "source": "by-hand"
+  },
+  "relations": {
+    "shows": [
+      "casino/games/slots/starfall-sevens",
+      "casino/games/slots/lantern-festival",
+      "casino/games/slots/clover-lane"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "SearchBox",
+  "order": 8,
+  "fields": {
+    "title": "Search",
+    "placeholder": "Search games and providers"
+  }
+}

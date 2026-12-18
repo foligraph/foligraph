@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://foligraph.com/schemas/content-type.json",
+  "title": "Content type",
+  "type": "object",
+  "required": [
+    "name",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "label": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "type": {
+            "enum": [
+              "text",
+              "markdown",
+              "number",
+              "boolean",
+              "date",
+              "datetime",
+              "select",
+              "reference",
+              "asset",
+              "json"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "many": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "minItems": 1
+          },
+          "maxLength": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "condition": {
+            "type": "boolean"
+          },
+          "role": {
+            "enum": [
+              "title",
+              "slug"
+            ]
+          }
+        }
+      }
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "abstract": {
+      "type": "boolean"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(@[a-z][a-z0-9-]*|[A-Za-z][A-Za-z0-9_-]*)$"
+      }
+    },
+    "group": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "arrange": {
+      "enum": [
+        "row",
+        "column"
+      ]
+    },
+    "slot": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "Casino",
+  "order": 1,
+  "fields": {
+    "name": "Kestrel Lane Casino",
+    "address": "kestrel-lane.example",
+    "tagline": "Slots, live tables and fair play.",
+    "locale": "en",
+    "supportEmail": "support@kestrel-lane.example",
+    "theme": {
+      "colors": {
+        "primary": "#0f766e",
+        "accent": "#f59e0b",
+        "surface": "#0b1220",
+        "text": "#f8fafc"
+      },
+      "font": "Inter",
+      "radius": 12
+    },
+    "minAge": 18
+  },
+  "relations": {
+    "gameLayout": [
+      "casino/layouts/game-room"
+    ],
+    "homePage": [
+      "casino/pages/lobby"
+    ],
+    "pages": [
+      "casino/pages/lobby",
+      "casino/pages/slots",
+      "casino/pages/live",
+      "casino/pages/table-games",
+      "casino/pages/jackpots",
+      "casino/pages/promotions",
+      "casino/pages/welcome",
+      "casino/pages/vip",
+      "casino/pages/help",
+      "casino/pages/safer-gambling",
+      "casino/pages/terms",
+      "casino/pages/privacy",
+      "casino/pages/safer-gambling-policy"
+    ]
+  }
+}

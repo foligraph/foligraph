@@ -1,0 +1,12 @@
+{
+  "type": "MenuItem",
+  "order": 2,
+  "fields": {
+    "label": "Live casino"
+  },
+  "relations": {
+    "opens": [
+      "casino/pages/live"
+    ]
+  }
+}

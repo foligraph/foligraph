@@ -1,0 +1,17 @@
+{
+  "type": "HeroCarousel",
+  "order": 1,
+  "fields": {
+    "title": "Lobby hero",
+    "autoplaySeconds": 7,
+    "height": "regular"
+  },
+  "relations": {
+    "parts": [
+      "casino/widgets/banners/welcome-offer",
+      "casino/widgets/banners/winter-reload",
+      "casino/widgets/banners/spin-race",
+      "casino/widgets/banners/northern-lights"
+    ]
+  }
+}

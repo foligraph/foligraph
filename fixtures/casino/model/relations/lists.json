@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "lists",
+  "label": "Lists",
+  "description": "What a list shows, in order.",
+  "many": true,
+  "inverse": "listedIn",
+  "inverseLabel": "Listed in",
+  "allow": [
+    {
+      "from": [
+        "PromotionList"
+      ],
+      "to": [
+        "Promotion",
+        "Tournament"
+      ]
+    },
+    {
+      "from": [
+        "Leaderboard"
+      ],
+      "to": [
+        "Tournament"
+      ]
+    },
+    {
+      "from": [
+        "JackpotTicker"
+      ],
+      "to": [
+        "Jackpot"
+      ]
+    },
+    {
+      "from": [
+        "ProviderStrip"
+      ],
+      "to": [
+        "GameProvider"
+      ]
+    },
+    {
+      "from": [
+        "PaymentLogos"
+      ],
+      "to": [
+        "PaymentMethod"
+      ]
+    }
+  ]
+}

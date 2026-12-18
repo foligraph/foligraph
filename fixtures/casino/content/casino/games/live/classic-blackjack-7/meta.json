@@ -1,0 +1,28 @@
+{
+  "type": "LiveTable",
+  "order": 2,
+  "fields": {
+    "title": "Classic Blackjack 7",
+    "slug": "classic-blackjack-7",
+    "gameId": "tidewater:classic-blackjack-7",
+    "summary": "Seven seats and the classic rules.",
+    "thumbnail": "3b7d9cdd5f694c8cfa5ded130b5aee766364bd5400daf4895aba47ca80e9ce5b.svg",
+    "gameType": "blackjack"
+  },
+  "relations": {
+    "availableIn": [
+      {
+        "to": "casino/markets/nordhavn"
+      },
+      {
+        "to": "casino/markets/westmere"
+      }
+    ],
+    "category": [
+      "casino/categories/live-blackjack"
+    ],
+    "provider": [
+      "casino/providers/tidewater"
+    ]
+  }
+}

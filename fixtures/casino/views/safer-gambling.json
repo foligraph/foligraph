@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "safer-gambling",
+  "title": "Safer gambling",
+  "description": "The safer-gambling section: every tool with the markets that offer it, and the help organisations.",
+  "root": {
+    "entry": "casino/safer-gambling"
+  },
+  "follow": [
+    {
+      "relation": "contains",
+      "deep": true,
+      "follow": [
+        {
+          "relation": "offeredIn"
+        },
+        {
+          "relation": "servesMarkets"
+        }
+      ]
+    }
+  ]
+}

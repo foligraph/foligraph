@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Page",
+  "label": "Page",
+  "description": "A page: its sections, in order, stand in the page content of its layout. Several sites may have it.",
+  "group": "site",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true,
+      "role": "title"
+    },
+    {
+      "name": "route",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "seoTitle",
+      "label": "Search title",
+      "type": "text",
+      "maxLength": 70
+    },
+    {
+      "name": "seoDescription",
+      "label": "Search description",
+      "type": "text",
+      "maxLength": 160
+    },
+    {
+      "name": "hidden",
+      "type": "boolean",
+      "description": "Not listed in menus or the sitemap."
+    },
+    {
+      "name": "loginRequired",
+      "type": "boolean"
+    }
+  ]
+}

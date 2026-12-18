@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../packages/core/schemas/relation-type.json",
+  "name": "availableIn",
+  "label": "Offered in",
+  "description": "The markets where it is offered; a market lists them as \"offers\".",
+  "many": true,
+  "inverse": "offers",
+  "inverseLabel": "Offers",
+  "props": [
+    {
+      "name": "launchDate",
+      "type": "date"
+    }
+  ],
+  "allow": [
+    {
+      "from": [
+        "Game",
+        "PaymentMethod",
+        "Promotion"
+      ],
+      "to": [
+        "Market"
+      ]
+    }
+  ]
+}

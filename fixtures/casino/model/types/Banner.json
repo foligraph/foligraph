@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Banner",
+  "label": "Banner",
+  "description": "A banner, alone or in a hero carousel: its title is the headline, and it points at what it promotes.",
+  "group": "widgets",
+  "extends": "Widget",
+  "fields": [
+    {
+      "name": "text",
+      "type": "text",
+      "maxLength": 140
+    },
+    {
+      "name": "ctaLabel",
+      "label": "Button text",
+      "type": "text",
+      "maxLength": 24
+    },
+    {
+      "name": "image",
+      "type": "asset"
+    }
+  ]
+}

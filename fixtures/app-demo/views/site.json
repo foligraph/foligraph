@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../packages/core/schemas/view-definition.json",
+  "name": "site",
+  "description": "The app's settings with its default layout (regions and widgets) embedded: the shell a renderer loads first.",
+  "root": {
+    "entry": "app"
+  },
+  "relations": [
+    "defaultLayout",
+    "homePage",
+    "block",
+    "menu",
+    "page"
+  ],
+  "depth": 0,
+  "referenceDepth": 3,
+  "referenceChildren": {
+    "defaultLayout": 8,
+    "block": 8,
+    "menu": 4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Page",
+  "order": 2,
+  "fields": {
+    "title": "Slots",
+    "route": "/slots",
+    "seoTitle": "Slots at Kestrel Lane Casino",
+    "seoDescription": "New, classic and jackpot slots. 18+. Play responsibly."
+  },
+  "relations": {
+    "layout": [
+      "casino/layouts/browse"
+    ],
+    "content": [
+      "casino/sections/slots/featured",
+      "casino/sections/slots/all"
+    ]
+  }
+}

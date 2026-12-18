@@ -1,0 +1,9 @@
+{
+  "type": "GameCategory",
+  "order": 7,
+  "fields": {
+    "title": "Table games",
+    "slug": "table-games",
+    "icon": "table"
+  }
+}

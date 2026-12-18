@@ -1,0 +1,19 @@
+{
+  "type": "Article",
+  "fields": {
+    "title": "Spring sale",
+    "summary": "Everything 20% off.",
+    "date": "2026-03-21",
+    "tags": [
+      "sale"
+    ]
+  },
+  "relations": {
+    "author": [
+      {
+        "to": "home/authors/jane",
+        "role": "author"
+      }
+    ]
+  }
+}

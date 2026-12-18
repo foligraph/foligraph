@@ -1,0 +1,66 @@
+# Foligraph pipeline for a content repository on GitLab (see the GitHub workflow for what each job does).
+# Protect main, require approvals and "Pipelines must succeed" on merge requests.
+# AWS through OIDC, no stored keys: set AWS_ROLE_ARN and AWS_REGION as CI/CD variables;
+# the AWS SDK reads the web identity token file by itself. Set FOLIGRAPH_PUBLISH_TARGET
+# (e.g. s3://acme-views) for remove-preview, which runs without a checkout.
+default:
+  image: node:22
+
+variables:
+  GIT_DEPTH: 0
+
+.aws:
+  id_tokens:
+    AWS_ID_TOKEN: { aud: sts.amazonaws.com }
+  before_script:
+    - echo "$AWS_ID_TOKEN" > /tmp/web-identity-token
+    - export AWS_WEB_IDENTITY_TOKEN_FILE=/tmp/web-identity-token
+
+check:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - npx --yes @foligraph/cli check --report foligraph-check.json
+  artifacts:
+    when: always
+    paths: [foligraph-check.json]
+
+publish-main:
+  extends: .aws
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - npx --yes @foligraph/cli publish --branch main --commit "$CI_COMMIT_SHA"
+
+# A change branch's live preview; GitLab runs remove-preview when the branch is deleted
+# (merged with "delete source branch", or the change discarded).
+publish-preview:
+  extends: .aws
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^change\//
+  script:
+    - npx --yes @foligraph/cli publish --branch "$CI_COMMIT_BRANCH" --commit "$CI_COMMIT_SHA"
+  environment:
+    name: preview/$CI_COMMIT_REF_SLUG
+    on_stop: remove-preview
+
+remove-preview:
+  extends: .aws
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^change\//
+      when: manual
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - npx --yes @foligraph/cli preview remove "$CI_COMMIT_BRANCH" --target "$FOLIGRAPH_PUBLISH_TARGET"
+  environment:
+    name: preview/$CI_COMMIT_REF_SLUG
+    action: stop
+
+collect-assets:
+  extends: .aws
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+    - npx --yes @foligraph/cli assets gc

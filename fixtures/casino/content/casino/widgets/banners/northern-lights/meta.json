@@ -1,0 +1,16 @@
+{
+  "type": "CasinoBanner",
+  "order": 4,
+  "fields": {
+    "title": "Northern Lights Jackpot",
+    "text": "One pool, shared by every linked slot. 18+.",
+    "ctaLabel": "See the games",
+    "image": "c0c82d4752128809b10964aac3bea6eea415b61dceed989155126b5ecac74e22.svg",
+    "showSaferGamblingNote": true
+  },
+  "relations": {
+    "promotes": [
+      "casino/jackpots/northern-lights"
+    ]
+  }
+}

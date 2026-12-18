@@ -1,0 +1,7 @@
+{
+  "type": "Column",
+  "order": 1,
+  "fields": {
+    "span": 8
+  }
+}

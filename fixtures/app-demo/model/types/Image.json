@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../packages/core/schemas/content-type.json",
+  "name": "Image",
+  "label": "Image",
+  "description": "An image from the asset store.",
+  "group": "widgets",
+  "fields": [
+    {
+      "name": "image",
+      "type": "asset",
+      "required": true
+    },
+    {
+      "name": "alt",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "aspect",
+      "type": "select",
+      "options": [
+        "auto",
+        "16:9",
+        "4:3",
+        "1:1"
+      ]
+    },
+    {
+      "name": "caption",
+      "type": "text"
+    }
+  ]
+}
