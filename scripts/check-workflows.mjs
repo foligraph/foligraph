@@ -5,7 +5,8 @@
  *  - pinning: every action is used by a full 40-character commit SHA with its version in a comment, an image by
  *    its sha256 digest; nothing downloaded in a run step is piped into a shell or used without a checksum;
  *  - jobs: every job a job needs exists; ci.yml ends in the gate job ci, which runs always, needs every other job
- *    and fails unless all of them succeeded; its test job stops after at most 10 minutes;
+ *    and fails unless all of them succeeded (or were skipped on a push to main of a tree a pull request passed);
+ *    its test job stops after at most 10 minutes;
  *  - installs: pnpm installs the committed lockfile (--frozen-lockfile), never changes it;
  *  - credentials: no cloud key or npm token is stored: clouds are reached with role-to-assume through GitHub's OIDC
  *    token, and npm through trusted publishing, which needs id-token: write;

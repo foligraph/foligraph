@@ -36,7 +36,7 @@ describe('the tarballs hold only what is meant to ship (scripts/check-tarballs.m
     ]);
     for (const t of tarballs) {
       expect(t.problems).toEqual([]);
-      expect(t.files.every((f: string) => /^(dist|schemas)\//.test(f) || /^(package\.json|README\.md|CHANGELOG\.md)$/.test(f))).toBe(true);
+      expect(t.files.every((f: string) => /^(dist|schemas)\//.test(f) || /^(package\.json|README\.md|CHANGELOG\.md|LICENSE)$/.test(f))).toBe(true);
     }
   }, 60_000);
 });

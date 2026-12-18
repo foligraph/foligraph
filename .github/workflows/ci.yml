@@ -1,5 +1,8 @@
 # The pipeline of every pull request and of every push to main (ADR "Pipeline as code"). Its last job, ci,
 # is the one status check the rules of main require: it fails unless every other job succeeded.
+# A push to main whose tree a pull request of this repository already passed (the commit GitHub tested on the pull
+# request, the pull request merged into main, has the same tree) is not tested again: its jobs are skipped and the
+# gate passes on the record of that run.
 # Actions are pinned by full commit SHA, the version in a comment (ADR "Vulnerable dependencies blocked").
 name: ci
 
@@ -16,8 +19,40 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  tree:
+    name: tree already tested
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tree: ${{ steps.tree.outputs.tree }}
+      tested: ${{ steps.tested.outputs.tested }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - id: tree
+        name: The tree of the commit this run tests
+        env:
+          SHA: ${{ github.sha }}
+        run: echo "tree=$(git rev-parse "$SHA^{tree}")" >> "$GITHUB_OUTPUT"
+      - id: tested
+        if: github.event_name == 'push'
+        name: A pull request of this repository passed ci on this very tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TREE: ${{ steps.tree.outputs.tree }}
+        run: node scripts/ci-tested-tree.mjs "$TREE"
+
   test:
     name: build and test
+    needs: tree
+    if: needs.tree.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,6 +75,8 @@ jobs:
 
   checks:
     name: repository checks
+    needs: tree
+    if: needs.tree.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -61,6 +98,8 @@ jobs:
 
   e2e:
     name: end-to-end
+    needs: tree
+    if: needs.tree.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -83,6 +122,8 @@ jobs:
 
   e2e-website:
     name: end-to-end (website)
+    needs: tree
+    if: needs.tree.outputs.tested != 'true'
     # The approved phone screenshots of the website are taken on macOS (their files end in -darwin.png).
     runs-on: macos-latest
     timeout-minutes: 15
@@ -104,6 +145,8 @@ jobs:
           path: reports/e2e-website.json
 
   actionlint:
+    needs: tree
+    if: needs.tree.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -113,8 +156,8 @@ jobs:
 
   model:
     name: radical check
-    needs: [test, e2e, e2e-website]
-    if: always()
+    needs: [tree, test, e2e, e2e-website]
+    if: always() && needs.tree.result == 'success' && needs.tree.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -135,12 +178,27 @@ jobs:
 
   ci:
     name: ci
-    needs: [test, checks, e2e, e2e-website, actionlint, model]
+    needs: [tree, test, checks, e2e, e2e-website, actionlint, model]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Every job succeeded (a skipped or cancelled job is no pass)
+      - name: Every job succeeded (a skipped or cancelled job is no pass, unless a pull request passed this tree)
         env:
           RESULTS: ${{ toJSON(needs.*.result) }}
-        run: echo "$RESULTS" | jq -e 'length > 0 and all(.[]; . == "success")'
+          TREE_RESULT: ${{ needs.tree.result }}
+          TESTED: ${{ needs.tree.outputs.tested }}
+        run: |
+          echo "$RESULTS" | jq -e --arg tree "$TREE_RESULT" --arg tested "$TESTED" 'length > 0 and (all(.[]; . == "success")
+            or ($tree == "success" and $tested == "true" and all(.[]; . == "success" or . == "skipped")))'
+      - name: Record that this tree passed, for the push to main that merges it
+        if: github.event_name == 'pull_request'
+        env:
+          TREE: ${{ needs.tree.outputs.tree }}
+        run: echo "$TREE" > ci-passed.txt
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-passed-${{ needs.tree.outputs.tree }}
+          path: ci-passed.txt
+          retention-days: 30
