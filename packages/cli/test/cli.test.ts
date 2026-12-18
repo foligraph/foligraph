@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -82,6 +82,12 @@ describe('the old name of the configuration, cms.config.json', () => {
 });
 
 describe('foligraph publish', () => {
+  // The branch comes from CI's variables first; on a pull request's runner GITHUB_HEAD_REF names its branch, so
+  // these tests, which build the branch of their own repository, read it from git.
+  const CI_BRANCH = ['GITHUB_HEAD_REF', 'GITHUB_REF_NAME', 'CI_MERGE_REQUEST_SOURCE_BRANCH_NAME', 'CI_COMMIT_BRANCH'];
+  beforeEach(() => CI_BRANCH.forEach((name) => vi.stubEnv(name, '')));
+  afterEach(() => vi.unstubAllEnvs());
+
   it('publishes main and then only the views a change affects', async () => {
     const store = new FolderStore(views);
     const first = await publish({ root: repo, store });
