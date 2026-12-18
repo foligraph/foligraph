@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { findHostingToken, HostingClient, parseCheckFindings, parseRemoteUrl, type FetchLike } from '../src/index.js';
+import { fencedBlocks } from '../src/hosting-api.js';
 
 interface Call {
   method: string;
@@ -283,5 +284,14 @@ describe('parseCheckFindings', () => {
     expect(parseCheckFindings('[{"message":"m","entry":"home"}]')).toEqual([{ message: 'm', entry: 'home' }]);
     expect(parseCheckFindings('3 errors\n```json\n{"findings":[{"message":"m","field":"title"}]}\n```')).toEqual([{ message: 'm', field: 'title' }]);
     expect(parseCheckFindings('All good')).toBeUndefined();
+  });
+
+  it('reads the fenced blocks in linear time, also of a text of many unclosed fences', () => {
+    expect(fencedBlocks('a\n```json\n[1]\n```\nb\n```\n[2]```')).toEqual(['[1]\n', '[2]']);
+    expect(fencedBlocks('```json')).toEqual([]);
+    const text = '```json'.repeat(50_000);
+    const started = performance.now();
+    expect(parseCheckFindings(text)).toBeUndefined();
+    expect(performance.now() - started).toBeLessThan(200);
   });
 });

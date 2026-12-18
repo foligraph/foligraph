@@ -4,6 +4,7 @@
  * finds the editor's token) and the Studio's browser git both use it.
  */
 import type { Check, Comment, HostingKind, Review, ReviewRequest } from './api.js';
+import { trimSlashes } from '@foligraph/core';
 import { HelperError } from './errors.js';
 
 export interface HostingInfo {
@@ -104,7 +105,8 @@ export function parseRemoteUrl(url: string, kind?: HostingKind): HostingInfo | n
     host = m[1]!;
     path = m[2]!;
   }
-  const segs = path.replace(/^\/+/, '').replace(/\/+$/, '').replace(/\.git$/, '').split('/').filter(Boolean);
+  const trimmed = trimSlashes(path);
+  const segs = (trimmed.endsWith('.git') ? trimmed.slice(0, -4) : trimmed).split('/').filter(Boolean);
   if (segs.length < 2) return null;
   const repo = segs.pop()!;
   const owner = segs.join('/');
@@ -121,9 +123,28 @@ export function parseRemoteUrl(url: string, kind?: HostingKind): HostingInfo | n
  * "findings" array (or the array itself), as the whole text or in a fenced
  * ```json block of the check's output.
  */
+/**
+ * The text of each fenced block (``` and an info string such as json on the first line, up to the next ```),
+ * found with indexOf in linear time; a lazy regular expression backtracks on many unclosed fences.
+ */
+export function fencedBlocks(text: string): string[] {
+  const out: string[] = [];
+  for (let at = 0; ; ) {
+    const open = text.indexOf('```', at);
+    if (open < 0) break;
+    const line = text.indexOf('\n', open + 3);
+    if (line < 0) break;
+    const close = text.indexOf('```', line + 1);
+    if (close < 0) break;
+    out.push(text.slice(line + 1, close));
+    at = close + 3;
+  }
+  return out;
+}
+
 export function parseCheckFindings(text: string | null | undefined): Check['findings'] {
   if (!text) return undefined;
-  const candidates = [text, ...[...text.matchAll(/```(?:json)?[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]!)];
+  const candidates = [text, ...fencedBlocks(text)];
   for (const c of candidates) {
     try {
       const data = JSON.parse(c) as unknown;

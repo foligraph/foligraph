@@ -5,7 +5,7 @@
  * "<sha256 hex>.<ext>" of its content. The asset field holds only that key.
  */
 import { createHash } from 'node:crypto';
-import { ASSET_KEY } from '@foligraph/core';
+import { ASSET_KEY, trimSlashes } from '@foligraph/core';
 import type { AssetUploaded } from './api.js';
 import { HelperError } from './errors.js';
 
@@ -52,7 +52,7 @@ export interface AssetUploaderOptions {
 export function parseAssetStore(store: string): AssetStore {
   const m = /^s3:\/\/([a-z0-9][a-z0-9.-]{1,61}[a-z0-9])(?:\/(.*))?$/.exec(store.trim());
   if (!m) throw new HelperError(`Unsupported asset store "${store}": use s3://bucket/prefix or a folder`, { status: 500, code: 'asset-store' });
-  return { bucket: m[1]!, prefix: (m[2] ?? '').replace(/^\/+|\/+$/g, '') };
+  return { bucket: m[1]!, prefix: trimSlashes(m[2] ?? '') };
 }
 
 /** The lower-case extension of a file name, as asset keys use it ("" if none). */

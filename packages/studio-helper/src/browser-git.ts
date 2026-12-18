@@ -21,6 +21,7 @@ import {
   OLD_CONFIG_FILE,
   readConfig,
   relationsDirOf,
+  trimTrailingSlashes,
   type FoligraphConfig,
 } from '@foligraph/core';
 import type {
@@ -148,7 +149,7 @@ export class BrowserGit {
   private constructor(options: BrowserGitOptions, info: HostingInfo, state: State) {
     this.options = options;
     this.fs = options.fs;
-    this.dir = options.dir.replace(/\/+$/, '');
+    this.dir = trimTrailingSlashes(options.dir);
     this.files = new TreeFileSystem(options.fs, this.dir);
     this.url = options.url;
     this.info = info;
@@ -168,7 +169,7 @@ export class BrowserGit {
   }
 
   private static statePath(dir: string) {
-    return `${dir.replace(/\/+$/, '')}/${STATE_DIR}/state.json`;
+    return `${trimTrailingSlashes(dir)}/${STATE_DIR}/state.json`;
   }
 
   /** Whether the repository's files are in the folder already. */
@@ -186,7 +187,7 @@ export class BrowserGit {
     const info = parseRemoteUrl(options.url, options.hostingKind);
     if (!info) throw new HelperError(`"${options.url}" is not a GitHub or GitLab repository`, { code: 'invalid-request' });
     if (!options.token?.trim()) throw new HelperError(`A token for ${info.host} is required`, { status: 401, code: 'no-token' });
-    const dir = options.dir.replace(/\/+$/, '');
+    const dir = trimTrailingSlashes(options.dir);
     let state: State | null = null;
     try {
       state = JSON.parse((await options.fs.promises.readFile(BrowserGit.statePath(dir), 'utf8')) as string) as State;
@@ -277,7 +278,7 @@ export class BrowserGit {
 
   /** Files edited since the last commit (only below `paths`, if given), with their bytes; null: deleted. */
   async changed(paths?: string[]): Promise<Map<string, Uint8Array | null>> {
-    const under = (f: string) => !paths || paths.some((p) => f === p || f.startsWith(`${p.replace(/\/+$/, '')}/`));
+    const under = (f: string) => !paths || paths.some((p) => f === p || f.startsWith(`${trimTrailingSlashes(p)}/`));
     const here = await this.workingFiles();
     const out = new Map<string, Uint8Array | null>();
     for (const [f, bytes] of here) if (under(f) && this.state.files[f] !== (await blobSha(bytes))) out.set(f, bytes);

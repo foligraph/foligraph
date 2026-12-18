@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 // The tests build a Publication with the core (a devDependency, through its published entry points); the SDK itself does not depend on it.
 import { planPublication, readRepository, POINTER_FILE, PUBLICATION_FORMAT } from '@foligraph/core';
 import { NodeFileSystem } from '@foligraph/core/node';
-import { createClient, FORMATS, NotFoundError, UnsupportedFormatError, type ViewNode } from '../src/index.js';
+import { createClient, FORMATS, NotFoundError, trimSlashes, UnsupportedFormatError, type ViewNode } from '../src/index.js';
 
 const FIXTURE = fileURLToPath(new URL('../../../fixtures/acme-content', import.meta.url));
 
@@ -33,6 +33,19 @@ beforeAll(async () => {
 });
 
 describe('SDK', () => {
+  it('reads from the base URL and prefix with their slashes trimmed, in linear time on many slashes', async () => {
+    const server = staticServer(files);
+    const client = createClient({ baseUrl: 'https://views.test///', prefix: '/main/', fetch: server.fetch });
+    await client.publication();
+    expect(server.log[0]).toMatch(/^https:\/\/views\.test\/main\/[^/]/);
+    expect(trimSlashes('//a/b//')).toBe('a/b');
+    expect(trimSlashes('//a/b//', false)).toBe('//a/b');
+    const text = `${'/'.repeat(200_000)}x`;
+    const started = performance.now();
+    expect(trimSlashes(text)).toBe('x');
+    expect(performance.now() - started).toBeLessThan(100);
+  });
+
   it('reads a variant in 1 request once the pointer is known', async () => {
     const server = staticServer(files);
     const client = createClient({ baseUrl: 'https://views.test', fetch: server.fetch });

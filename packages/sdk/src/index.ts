@@ -167,6 +167,18 @@ export interface Client<V extends ViewTypes<V> = AnyViews> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * The text without the slashes at its end (and at its start, unless start is false), in linear time: a regular
+ * expression such as /\/+$/ takes time quadratic in the length of a text with many slashes not at its end.
+ */
+export function trimSlashes(text: string, start = true): string {
+  let from = 0;
+  let to = text.length;
+  while (start && from < to && text.charCodeAt(from) === 47) from++;
+  while (to > from && text.charCodeAt(to - 1) === 47) to--;
+  return text.slice(from, to);
+}
+
 export function createClient<V extends ViewTypes<V> = AnyViews>(options: ClientOptions): Client<V> {
   const {
     prefix = 'main',
@@ -177,7 +189,7 @@ export function createClient<V extends ViewTypes<V> = AnyViews>(options: ClientO
     cacheSize = 500,
   } = options;
   const doFetch = options.fetch ?? globalThis.fetch.bind(globalThis);
-  const base = `${options.baseUrl.replace(/\/+$/, '')}/${prefix.replace(/^\/+|\/+$/g, '')}/`;
+  const base = `${trimSlashes(options.baseUrl, false)}/${trimSlashes(prefix)}/`;
   const cache = new Map<string, Promise<unknown>>();
   let pointer: { at: number; value: Promise<Pointer> } | undefined;
 

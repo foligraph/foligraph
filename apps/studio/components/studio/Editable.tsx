@@ -8,6 +8,14 @@ import { useEffect, useRef, type CSSProperties, type JSX } from 'react';
 
 type Tag = 'span' | 'div' | 'p' | 'h2' | 'h3';
 
+/**
+ * The text an edit keeps: a browser writes the spaces typed in a row as no-break spaces (U+00A0), which become
+ * plain spaces; one line also folds every run of white space, line breaks included, into one space.
+ */
+export function editedText(typed: string, multiline?: boolean): string {
+  return (multiline ? typed.replace(/\u00a0/g, ' ') : typed.replace(/\s+/g, ' ')).trim();
+}
+
 export function Editable({
   value,
   label,
@@ -53,7 +61,7 @@ export function Editable({
   const save = async () => {
     const el = ref.current;
     if (!el) return;
-    const text = (multiline ? el.innerText.replace(/ /g, ' ') : el.innerText.replace(/\s+/g, ' ')).trim();
+    const text = editedText(el.innerText, multiline);
     if (text === value.trim()) {
       el.textContent = value;
       return;
