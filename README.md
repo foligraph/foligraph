@@ -229,3 +229,7 @@ node packages/cli/dist/bin.js check --root fixtures/acme-content
 ```
 
 The architecture, requirements, scenarios and fitness functions are modelled in [`.radical/model`](.radical/model) (Radical). `.radical/radical.json` maps the model's containers to these folders and binds the tests to the scenarios they verify.
+
+## License
+
+[MIT](LICENSE). Each published package carries the same license file.

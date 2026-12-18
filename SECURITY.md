@@ -19,11 +19,18 @@ as supported.
 
 ## Reporting a vulnerability
 
-Please report a vulnerability privately, through the repository's private vulnerability reporting (Security, then
-"Report a vulnerability"), not in a public issue. Say which package and version it affects and how to reproduce it.
+Please report a vulnerability privately, not in a public issue: open
+<https://github.com/foligraph/foligraph/security/advisories/new> (the repository's private vulnerability reporting:
+Security, then "Report a vulnerability"). Only the maintainers see the report until an advisory is published. Say which package and version it affects and how to reproduce it.
 You get an answer within 7 days; a fix of a critical vulnerability is released within 7 days of its confirmation,
 of a high one within 30 days.
 
 Each release keeps, with its GitHub release, the CycloneDX SBOM of every package (what it was built from), and the
 packages are published from GitHub Actions with npm provenance: `npm audit signatures` verifies that an installed
 version was built from this repository by its release workflow.
+
+## Disclosure
+
+A confirmed vulnerability is fixed in private (a temporary private fork of the advisory), released, and then
+disclosed as a GitHub security advisory with a CVE, crediting the reporter unless they ask not to be named. Please
+keep a report private until its advisory is published, or for 90 days from the report, whichever comes first.
