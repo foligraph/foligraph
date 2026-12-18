@@ -72,7 +72,10 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - run: npx --yes @foligraph/cli preview remove "${{ github.head_ref }}"
+      # The branch name comes from whoever opened the pull request: it reaches the shell as a variable, never as text in the script.
+      - run: npx --yes @foligraph/cli preview remove "$HEAD_REF"
+        env:
+          HEAD_REF: ${{ github.head_ref }}
 
   collect-assets:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

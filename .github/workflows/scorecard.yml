@@ -32,6 +32,7 @@ jobs:
           path: scorecard.json
       - name: Scores the ADR asks for
         run: |
+          jq '{score, checks: [.checks[] | {name, score, reason}]}' scorecard.json
           jq -e '.score >= 7
             and ([.checks[] | select(.name | IN("Dangerous-Workflow", "Token-Permissions")) | select(.score < 10)] | length == 0)
             and ([.checks[] | select(.name == "Branch-Protection") | select(.score < 8)] | length == 0)' scorecard.json

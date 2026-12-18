@@ -77,7 +77,7 @@ describe.each(['github', 'gitlab'] as const)('The Studio in the browser through 
 
   it('refuses a commit when the branch moved on in the git hosting, and leaves the other commit alone', async () => {
     const tip = git(repo.origin, 'rev-parse', 'change/spring').trim();
-    const other = git(repo.origin, 'commit-tree', `${tip}^{tree}`, '-p', tip, '-m', 'Elsewhere').trim();
+    const other = git(repo.origin, '-c', 'user.name=Elsewhere', '-c', 'user.email=elsewhere@example.com', 'commit-tree', `${tip}^{tree}`, '-p', tip, '-m', 'Elsewhere').trim();
     git(repo.origin, 'update-ref', 'refs/heads/change/spring', other);
     const before = await bg.files.readText('content/home/spring/meta.json');
     await bg.files.writeText('content/home/spring/meta.json', '{"type":"Page","fields":{"title":"Spring!"}}\n');

@@ -103,5 +103,6 @@ jobs:
       - name: The published versions install and carry verified registry signatures and provenance
         run: |
           mkdir -p "$RUNNER_TEMP/verify" && cd "$RUNNER_TEMP/verify" && npm init -y > /dev/null
-          npm install --ignore-scripts $(jq -r '.[] | "\(.name)@\(.version)"' "$GITHUB_WORKSPACE/release-artifacts/release.json")
+          mapfile -t released < <(jq -r '.[] | "\(.name)@\(.version)"' "$GITHUB_WORKSPACE/release-artifacts/release.json")
+          npm install --ignore-scripts "${released[@]}"
           npm audit signatures
